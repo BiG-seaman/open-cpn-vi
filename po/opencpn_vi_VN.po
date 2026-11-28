@@ -4439,7 +4439,7 @@ msgstr "Ghi chú người dùng"
 
 #: gui/src/connection_edit.cpp:610
 msgid "Receive Input on this Port"
-msgstr "Nhận dữ liệu vào trên cổng này"
+msgstr "Nhận dữ liệu từ cổng"
 
 #: gui/src/connection_edit.cpp:617
 msgid "Output on this port"
@@ -4447,7 +4447,7 @@ msgstr "Xuất dữ liệu trên cổng này"
 
 #: gui/src/connection_edit.cpp:618
 msgid "as autopilot or NMEA repeater"
-msgstr "dùng cho lái tự động hoặc bộ lặp NMEA"
+msgstr "cho lái tự động/bộ lặp NMEA"
 
 #: gui/src/connection_edit.cpp:628
 msgid "Advanced: "
@@ -4459,7 +4459,7 @@ msgstr "Mã xác thực (Token)"
 
 #: gui/src/connection_edit.cpp:651
 msgid "Use Garmin (GRMN) mode for input"
-msgstr "Dùng chế độ Garmin (GRMN) cho đầu vào"
+msgstr "Đầu vào chế độ Garmin (GRMN)"
 
 #: gui/src/connection_edit.cpp:661
 msgid " UDP Multicast"
@@ -4535,7 +4535,7 @@ msgstr "Có máy chủ Signal K."
 
 #: gui/src/connection_edit.cpp:1611
 msgid "Signal K server not found."
-msgstr "Không tìm thấy máy chủ Signal K."
+msgstr "Không thấy máy chủ Signal K."
 
 #: gui/src/connection_edit.cpp:1727
 msgid "There is an enabled UDP input connection that uses the same data port."
@@ -6226,7 +6226,7 @@ msgstr "Khi chọn, dữ liệu AIS của MMSI này sẽ bị bỏ qua và tàu 
 
 #: gui/src/options.cpp:853
 msgid "Handle this MMSI as SART/PLB(AIS) MOB."
-msgstr "Xử lý MMSI này như thiết bị MOB SART/PLB (AIS)."
+msgstr "Coi MMSI này là MOB SART/PLB."
 
 #: gui/src/options.cpp:855
 msgid "When checked, OpenCPN will display a special icon for this device, sound a distinctive alarm, and automatically create a temporary MOB route from your vessel to this device in emergency. For crew safety devices, you can assign the crew member's name using the Name field above for quick identification."
@@ -6242,7 +6242,7 @@ msgstr "Khi chọn, chuyển bản tin AIS của tàu này từ định dạng A
 
 #: gui/src/options.cpp:870
 msgid "This MMSI is my Follower - No CPA Alert"
-msgstr "MMSI này là tàu đi theo tàu mình - Không cảnh báo CPA"
+msgstr "Tàu đi theo - không báo CPA"
 
 #: gui/src/options.cpp:872
 msgid "When checked, disables CPA (Closest Point of Approach) alerts for this vessel as it's considered intentionally following your vessel. Follower vessels are displayed with a special own-ship style icon."
@@ -6376,7 +6376,7 @@ msgstr "Độ dài vector COG (phút)"
 
 #: gui/src/options.cpp:1910
 msgid "Heading Predictor Length (NMi)"
-msgstr "Độ dài vạch hướng mũi tàu (hải lý)"
+msgstr "Vạch hướng mũi (hải lý)"
 
 #: gui/src/options.cpp:1917
 msgid "Ship Icon Type"
@@ -6400,15 +6400,15 @@ msgstr "Chiều rộng toàn bộ (m)"
 
 #: gui/src/options.cpp:1948
 msgid "GPS Offset from Bow (m)"
-msgstr "Khoảng cách GPS từ mũi tàu (m)"
+msgstr "GPS cách mũi tàu (m)"
 
 #: gui/src/options.cpp:1954
 msgid "GPS Offset from Midship (m)"
-msgstr "Khoảng cách GPS từ giữa tàu (m)"
+msgstr "GPS cách trục giữa (m)"
 
 #: gui/src/options.cpp:1960
 msgid "Minimum Screen Size (mm)"
-msgstr "Kích thước tối thiểu trên màn hình (mm)"
+msgstr "Cỡ tối thiểu (mm)"
 
 #: gui/src/options.cpp:1972
 msgid "Show range rings"
@@ -6432,7 +6432,7 @@ msgstr "Màu vòng cự ly"
 
 #: gui/src/options.cpp:2023
 msgid "Show direction to Active Waypoint"
-msgstr "Hiện hướng tới điểm tham chiếu đang hoạt động"
+msgstr "Hiện hướng tới điểm đang đi"
 
 #: gui/src/options.cpp:2028 gui/src/route_prop_dlg.cpp:291 gui/src/track_prop_dlg.cpp:503 gui/src/track_prop_dlg.cpp:752
 msgid "Style"
@@ -6536,11 +6536,11 @@ msgstr "Vệt nước"
 
 #: gui/src/options.cpp:2095
 msgid "Automatic Daily Tracks at midnight"
-msgstr "Tự động tách vệt nước theo ngày lúc nửa đêm"
+msgstr "Tách vệt nước lúc 0 giờ"
 
 #: gui/src/options.cpp:2103
 msgid "Automatic Daily Tracks at"
-msgstr "Tự động tách vệt nước theo ngày lúc"
+msgstr "Tách vệt nước hằng ngày lúc"
 
 #: gui/src/options.cpp:2120
 msgid "Computer"
@@ -6588,15 +6588,15 @@ msgstr "Giữ tuyến đang hoạt động, tự động kích hoạt khi khởi
 
 #: gui/src/options.cpp:2212
 msgid "Waypoint default icon"
-msgstr "Biểu tượng mặc định điểm tham chiếu"
+msgstr "Biểu tượng điểm tham chiếu"
 
 #: gui/src/options.cpp:2238
 msgid "Waypoint Arrival Circle Radius (NMi)"
-msgstr "Bán kính vòng đến điểm tham chiếu (hải lý)"
+msgstr "Bán kính đến điểm (hải lý)"
 
 #: gui/src/options.cpp:2247
 msgid "Advance route waypoint on arrival only"
-msgstr "Chỉ chuyển điểm tham chiếu của tuyến khi đã đến"
+msgstr "Chỉ chuyển điểm khi đã đến"
 
 #: gui/src/options.cpp:2260
 msgid "New Marks"
@@ -6604,7 +6604,7 @@ msgstr "Điểm đánh dấu mới"
 
 #: gui/src/options.cpp:2275
 msgid "Mark default icon"
-msgstr "Biểu tượng mặc định điểm đánh dấu"
+msgstr "Biểu tượng điểm đánh dấu"
 
 #: gui/src/options.cpp:2301
 msgid "Show marks only at a chartscale greater than 1 :"
@@ -6624,7 +6624,7 @@ msgstr "Vòng cự ly điểm đánh dấu"
 
 #: gui/src/options.cpp:2372
 msgid "Waypoint Range Ring Colors"
-msgstr "Màu vòng cự ly điểm tham chiếu"
+msgstr "Màu vòng cự ly điểm"
 
 #: gui/src/options.cpp:2393
 msgid "Control Options"
@@ -6632,11 +6632,11 @@ msgstr "Tùy chọn điều khiển"
 
 #: gui/src/options.cpp:2402
 msgid "Lock marks and waypoints (Unless object property dialog visible)"
-msgstr "Khóa điểm đánh dấu và điểm tham chiếu (trừ khi đang mở hộp thoại thuộc tính)"
+msgstr "Khóa điểm đánh dấu/tham chiếu (trừ khi mở thuộc tính)"
 
 #: gui/src/options.cpp:2408
 msgid "Confirm deletion of tracks and routes"
-msgstr "Xác nhận khi xóa vệt nước và tuyến đường"
+msgstr "Hỏi trước khi xóa vệt/tuyến"
 
 #: gui/src/options.cpp:2466
 msgid "Chart Files"
@@ -6684,7 +6684,7 @@ msgstr "Quét hải đồ và cập nhật CSDL"
 
 #: gui/src/options.cpp:2547
 msgid "Force Full Database Rebuild"
-msgstr "Bắt buộc dựng lại toàn bộ CSDL"
+msgstr "Dựng lại toàn bộ CSDL"
 
 #: gui/src/options.cpp:2552
 msgid "Rebuild Chart Database"
@@ -6752,7 +6752,7 @@ msgstr "Tùy chọn OpenGL"
 
 #: gui/src/options.cpp:2964 gui/src/options.cpp:3138
 msgid "Chart Rotation Averaging Time"
-msgstr "Thời gian lấy trung bình khi xoay hải đồ"
+msgstr "Thời gian làm mượt xoay"
 
 #: gui/src/options.cpp:2980 gui/src/options.cpp:3150 gui/src/options.cpp:5648
 msgid "seconds"
@@ -6760,7 +6760,7 @@ msgstr "giây"
 
 #: gui/src/options.cpp:2988 gui/src/options.cpp:3159
 msgid "Chart Zoom/Scale Weighting"
-msgstr "Trọng số phóng to/tỷ lệ hải đồ"
+msgstr "Trọng số phóng/tỷ lệ"
 
 #: gui/src/options.cpp:2997 gui/src/options.cpp:3184
 msgid "Raster"
@@ -6796,7 +6796,7 @@ msgstr "Thanh hải đồ"
 
 #: gui/src/options.cpp:3076 gui/src/options.cpp:3308
 msgid "Show extended chart bar information."
-msgstr "Hiện thông tin mở rộng trên thanh hải đồ."
+msgstr "Thanh hải đồ mở rộng"
 
 #: gui/src/options.cpp:3108 gui/src/options.cpp:4024 gui/src/options.cpp:4215
 msgid "Chart Display"
@@ -6804,7 +6804,7 @@ msgstr "Hiển thị hải đồ"
 
 #: gui/src/options.cpp:3114
 msgid "Show Skewed Raster Charts as North-Up"
-msgstr "Hiện hải đồ raster bị nghiêng theo hướng Bắc lên"
+msgstr "Raster nghiêng: hiện Bắc lên"
 
 #: gui/src/options.cpp:3167
 msgid ""
@@ -6840,7 +6840,7 @@ msgstr "Phao/Đèn"
 
 #: gui/src/options.cpp:3397 gui/src/options.cpp:3600
 msgid "Extended Light Sectors"
-msgstr "Kéo dài cung chiếu sáng của đèn"
+msgstr "Kéo dài cung đèn"
 
 #: gui/src/options.cpp:3402
 msgid "Chart Texts"
@@ -6848,7 +6848,7 @@ msgstr "Chữ trên hải đồ"
 
 #: gui/src/options.cpp:3409 gui/src/options.cpp:3608
 msgid "National text on chart"
-msgstr "Chữ ngôn ngữ quốc gia trên hải đồ"
+msgstr "Chữ quốc gia trên hải đồ"
 
 #: gui/src/options.cpp:3414 gui/src/options.cpp:3613
 msgid "Important Text Only"
@@ -7084,7 +7084,7 @@ msgstr "độ (-W, +E)"
 
 #: gui/src/options.cpp:4745
 msgid "Show true bearings and headings"
-msgstr "Hiện phương vị và hướng mũi tàu thật"
+msgstr "Hiện phương vị thật"
 
 #: gui/src/options.cpp:4748
 msgid "Show magnetic bearings and headings."
@@ -7124,7 +7124,7 @@ msgstr "Báo động neo"
 
 #: gui/src/options.cpp:5014
 msgid "Play Sound on Anchor Alarm."
-msgstr "Phát âm thanh khi báo động neo."
+msgstr "Kêu khi báo động neo."
 
 #: gui/src/options.cpp:5015
 msgid "Select Anchor Alarm Sound"
@@ -7132,7 +7132,7 @@ msgstr "Chọn âm báo động neo"
 
 #: gui/src/options.cpp:5021
 msgid "Play Sound on AIS Alert."
-msgstr "Phát âm thanh khi có cảnh báo AIS."
+msgstr "Kêu khi cảnh báo AIS."
 
 #: gui/src/options.cpp:5021
 msgid "Select AIS Alert Sound"
@@ -7144,7 +7144,7 @@ msgstr "Cảnh báo SART"
 
 #: gui/src/options.cpp:5033
 msgid "Play Sound on AIS SART Alert."
-msgstr "Phát âm thanh khi có cảnh báo AIS SART."
+msgstr "Kêu khi cảnh báo SART."
 
 #: gui/src/options.cpp:5033
 msgid "Select AIS SART Alert Sound"
@@ -7156,7 +7156,7 @@ msgstr "Cảnh báo DSC"
 
 #: gui/src/options.cpp:5045
 msgid "Play Sound on DSC notification."
-msgstr "Phát âm thanh khi có thông báo DSC."
+msgstr "Kêu khi có DSC."
 
 #: gui/src/options.cpp:5045
 msgid "Select DSC notification Sound"
@@ -7192,7 +7192,7 @@ msgstr "Tính CPA"
 
 #: gui/src/options.cpp:5175
 msgid "No (T)CPA Alerts if target range is greater than (NMi)"
-msgstr "Không cảnh báo (T)CPA nếu cự ly mục tiêu lớn hơn (hải lý)"
+msgstr "Không báo (T)CPA nếu cự ly > (hải lý)"
 
 #: gui/src/options.cpp:5177
 msgid "Disable CPA (Closest Point of Approach) and TCPA (Time to CPA) alerts for targets beyond this distance from your vessel"
@@ -7204,7 +7204,7 @@ msgstr "Khoảng cách tối đa (hải lý) mà cảnh báo Điểm tiếp cậ
 
 #: gui/src/options.cpp:5188
 msgid "Warn if CPA less than (NMi)"
-msgstr "Cảnh báo nếu CPA nhỏ hơn (hải lý)"
+msgstr "Báo nếu CPA < (hải lý)"
 
 #: gui/src/options.cpp:5190
 msgid "Enable warning alerts when targets have a Closest Point of Approach less than this distance"
@@ -7232,7 +7232,7 @@ msgstr "Mục tiêu mất tín hiệu"
 
 #: gui/src/options.cpp:5227
 msgid "Mark targets as lost after (min)"
-msgstr "Coi mục tiêu là mất tín hiệu sau (phút)"
+msgstr "Coi là mất sau (phút)"
 
 #: gui/src/options.cpp:5229
 msgid "Targets will be considered lost when no update is received for this time period"
@@ -7244,7 +7244,7 @@ msgstr "Thời gian (phút) sau đó mục tiêu không có cập nhật bị đ
 
 #: gui/src/options.cpp:5241
 msgid "Remove lost targets after (min)"
-msgstr "Xóa mục tiêu mất tín hiệu sau (phút)"
+msgstr "Xóa mục tiêu mất sau (phút)"
 
 #: gui/src/options.cpp:5243
 msgid "Lost targets will be completely removed from display after this additional time period"
@@ -7272,11 +7272,11 @@ msgstr "Đặt độ dài (phút) của mũi tên dự báo COG cho mục tiêu 
 
 #: gui/src/options.cpp:5279
 msgid "Sync AIS arrow length with own ship's COG predictor"
-msgstr "Đồng bộ độ dài mũi tên AIS với mũi tên dự báo COG của tàu mình"
+msgstr "Vector AIS dài bằng vector tàu mình"
 
 #: gui/src/options.cpp:5289
 msgid "Show target tracks, length (min)"
-msgstr "Hiện vệt nước mục tiêu, độ dài (phút)"
+msgstr "Hiện vệt mục tiêu (phút)"
 
 #: gui/src/options.cpp:5291
 msgid "Display the recent track (history) of each AIS target for the specified number of minutes."
@@ -7292,7 +7292,7 @@ msgstr "Ẩn mục tiêu AIS di chuyển chậm hơn tốc độ này, thường
 
 #: gui/src/options.cpp:5311
 msgid "Draw AIS realtime prediction, target speed min (kn)"
-msgstr "Vẽ dự báo thời gian thực AIS, tốc độ mục tiêu tối thiểu (kn)"
+msgstr "Dự báo tức thời, tốc độ ≥ (kn)"
 
 #: gui/src/options.cpp:5313
 msgid "Show a real-time prediction vector for AIS targets moving faster than this speed."
@@ -7308,7 +7308,7 @@ msgstr "Giảm mức nổi bật của mục tiêu AIS ít quan trọng khi số
 
 #: gui/src/options.cpp:5335
 msgid "Show area notices (from AIS binary messages)"
-msgstr "Hiện thông báo khu vực (từ bản tin AIS nhị phân)"
+msgstr "Hiện thông báo khu vực AIS"
 
 #: gui/src/options.cpp:5337
 msgid "Display area notices received via AIS binary messages on the chart."
@@ -7316,7 +7316,7 @@ msgstr "Hiện trên hải đồ các thông báo khu vực nhận qua bản tin
 
 #: gui/src/options.cpp:5344
 msgid "Show AIS targets real size"
-msgstr "Hiện mục tiêu AIS theo kích thước thật"
+msgstr "Mục tiêu AIS theo cỡ thật"
 
 #: gui/src/options.cpp:5346
 msgid "Display AIS targets using their actual reported size and shape on the chart."
@@ -7352,11 +7352,11 @@ msgstr "Chọn hành động khi nhận bản tin WPL: tạo báo cáo APRS (Aut
 
 #: gui/src/options.cpp:5381
 msgid "Rollover"
-msgstr "Khung thông tin khi rê chuột"
+msgstr "Khung thông tin"
 
 #: gui/src/options.cpp:5387
 msgid "Enable route/AIS info block"
-msgstr "Bật khung thông tin tuyến/AIS"
+msgstr "Bật khung tin tuyến/AIS"
 
 #: gui/src/options.cpp:5389
 msgid "Show a popup info block with details about routes and AIS targets when hovering over them."
@@ -7372,7 +7372,7 @@ msgstr "Hiện tên tàu và MMSI (hô hiệu) trong khung thông tin."
 
 #: gui/src/options.cpp:5405
 msgid "[Class] Type (Status)"
-msgstr "[Loại AIS] Kiểu tàu (Trạng thái)"
+msgstr "[Loại] Kiểu (Trạng thái)"
 
 #: gui/src/options.cpp:5407
 msgid "Show the AIS class, type, and status in the rollover info block."
@@ -7400,11 +7400,11 @@ msgstr "Cảnh báo CPA/TCPA"
 
 #: gui/src/options.cpp:5433
 msgid "Show CPA/TCPA Alert Dialog"
-msgstr "Hiện hộp thoại cảnh báo CPA/TCPA"
+msgstr "Hiện hộp báo CPA/TCPA"
 
 #: gui/src/options.cpp:5452
 msgid "Play Sound on CPA/TCPA Alerts and DSC/SART emergencies."
-msgstr "Phát âm thanh khi cảnh báo CPA/TCPA và khi có báo động DSC/SART."
+msgstr "Kêu khi báo CPA/TCPA, DSC/SART."
 
 #: gui/src/options.cpp:5461
 msgid "Test AIS Alert Sound"
@@ -7416,7 +7416,7 @@ msgstr "Tắt cảnh báo cho mục tiêu đang neo/buộc"
 
 #: gui/src/options.cpp:5480
 msgid "Enable Target Alert Acknowledge timeout (min)"
-msgstr "Bật thời gian chờ xác nhận cảnh báo mục tiêu (phút)"
+msgstr "Hết hạn xác nhận cảnh báo (phút)"
 
 #: gui/src/options.cpp:5504
 msgid "General Options"
@@ -7448,7 +7448,7 @@ msgstr "Mẫu"
 
 #: gui/src/options.cpp:5590
 msgid "Toolbar and Window Style"
-msgstr "Giao diện thanh công cụ và cửa sổ"
+msgstr "Kiểu thanh công cụ/cửa sổ"
 
 #: gui/src/options.cpp:5608
 msgid "Interface Options"
@@ -7456,15 +7456,15 @@ msgstr "Tùy chọn giao diện"
 
 #: gui/src/options.cpp:5614
 msgid "Show Status Bar"
-msgstr "Hiện thanh trạng thái"
+msgstr "Thanh trạng thái"
 
 #: gui/src/options.cpp:5619
 msgid "Show Menu Bar"
-msgstr "Hiện thanh menu"
+msgstr "Thanh menu"
 
 #: gui/src/options.cpp:5633
 msgid "Show Compass/GPS Status Window"
-msgstr "Hiện cửa sổ La bàn/Trạng thái GPS"
+msgstr "Hiện La bàn/GPS"
 
 #: gui/src/options.cpp:5641
 msgid "Enable Toolbar auto-hide"
@@ -7472,27 +7472,27 @@ msgstr "Tự ẩn thanh công cụ"
 
 #: gui/src/options.cpp:5652
 msgid "Enable Debug in root context menu"
-msgstr "Bật Gỡ lỗi trong menu ngữ cảnh gốc"
+msgstr "Menu gỡ lỗi"
 
 #: gui/src/options.cpp:5661
 msgid "Play Ships Bells"
-msgstr "Đánh chuông tàu (báo ca)"
+msgstr "Đánh chuông ca"
 
 #: gui/src/options.cpp:5666
 msgid "Enable Touchscreen interface"
-msgstr "Bật giao diện màn hình cảm ứng"
+msgstr "Giao diện cảm ứng"
 
 #: gui/src/options.cpp:5670
 msgid "Enable Scaled Graphics interface"
-msgstr "Bật giao diện đồ họa co giãn"
+msgstr "Đồ họa co giãn"
 
 #: gui/src/options.cpp:5683
 msgid "Show Zoom buttons"
-msgstr "Hiện nút phóng to/thu nhỏ"
+msgstr "Nút phóng to/thu nhỏ"
 
 #: gui/src/options.cpp:5690
 msgid "Use High Contrast Chart Colors"
-msgstr "Dùng màu hải đồ tương phản cao"
+msgstr "Màu tương phản cao"
 
 #: gui/src/options.cpp:5694
 msgid "Use Inland ECDIS"
@@ -7504,27 +7504,27 @@ msgstr "Hướng dẫn Inland ECDIS"
 
 #: gui/src/options.cpp:5720
 msgid "User Interface scale factor"
-msgstr "Hệ số tỷ lệ giao diện người dùng"
+msgstr "Cỡ giao diện"
 
 #: gui/src/options.cpp:5734
 msgid "Chart Object scale factor"
-msgstr "Hệ số kích thước ký hiệu hải đồ"
+msgstr "Cỡ ký hiệu hải đồ"
 
 #: gui/src/options.cpp:5748
 msgid "Ship scale factor"
-msgstr "Hệ số tỷ lệ tàu"
+msgstr "Cỡ tàu"
 
 #: gui/src/options.cpp:5762
 msgid "ENC Sounding factor"
-msgstr "Hệ số độ sâu ENC"
+msgstr "Cỡ số độ sâu ENC"
 
 #: gui/src/options.cpp:5776
 msgid "ENC Text Scale"
-msgstr "Tỷ lệ chữ ENC"
+msgstr "Cỡ chữ ENC"
 
 #: gui/src/options.cpp:5786
 msgid "Mouse wheel zoom sensitivity"
-msgstr "Độ nhạy phóng to bằng con lăn chuột"
+msgstr "Độ nhạy con lăn chuột"
 
 #: gui/src/options.cpp:6054
 msgid "Ok"
@@ -7564,7 +7564,7 @@ msgstr "Plugin"
 
 #: gui/src/options.cpp:6312
 msgid "User set magnetic variation"
-msgstr "Độ lệch địa từ do người dùng đặt"
+msgstr "Độ lệch từ tự đặt"
 
 #: gui/src/options.cpp:6781
 msgid "feet"
@@ -7671,7 +7671,7 @@ msgstr "Nhóm hải đồ mới"
 
 #: gui/src/options.cpp:9423 gui/src/options.cpp:9437
 msgid "Select Tide/Current Data"
-msgstr "Chọn dữ liệu thủy triều/dòng chảy"
+msgstr "Chọn dữ liệu triều/dòng"
 
 #: gui/src/options.cpp:9493
 msgid "Texture Compression"
@@ -7687,7 +7687,7 @@ msgstr "Bộ đệm nén texture"
 
 #: gui/src/options.cpp:9498
 msgid "Texture Memory Size (MB)"
-msgstr "Dung lượng bộ nhớ texture (MB)"
+msgstr "Bộ nhớ texture (MB)"
 
 #: gui/src/options.cpp:9502 gui/src/options.cpp:9666
 msgid "Size: "
@@ -7711,7 +7711,7 @@ msgstr "Làm mịn đường"
 
 #: gui/src/options.cpp:9513
 msgid "Software OpenGL (restart OpenCPN)"
-msgstr "OpenGL phần mềm (khởi động lại OpenCPN)"
+msgstr "OpenGL phần mềm (khởi động lại)"
 
 #: gui/src/options.cpp:9515
 msgid "Use Accelerated Panning"
