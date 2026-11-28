@@ -32,11 +32,11 @@ msgstr "SOG"
 
 #: src/dashboard_pi.cpp:272
 msgid "Speed SOG"
-msgstr "Tốc độ SOG"
+msgstr "Tốc độ thực tế SOG"
 
 #: src/dashboard_pi.cpp:274
 msgid "Speed STW"
-msgstr "Tốc độ STW"
+msgstr "Tốc độ qua nước STW"
 
 #: src/dashboard_pi.cpp:276
 msgid "COG"
@@ -52,7 +52,7 @@ msgstr "La bàn GNSS"
 
 #: src/dashboard_pi.cpp:282
 msgid "True Compass"
-msgstr "La bàn thật"
+msgstr "La bàn hướng thật"
 
 #: src/dashboard_pi.cpp:284
 msgid "STW"
@@ -60,11 +60,11 @@ msgstr "STW"
 
 #: src/dashboard_pi.cpp:286
 msgid "True HDG"
-msgstr "Hướng mũi thật"
+msgstr "Hướng mũi tàu thật"
 
 #: src/dashboard_pi.cpp:288
 msgid "Mag HDG"
-msgstr "Hướng mũi từ"
+msgstr "Hướng mũi tàu từ"
 
 #: src/dashboard_pi.cpp:291
 msgid "App. Wind Angle & Speed"
@@ -176,7 +176,7 @@ msgstr "Nhật ký chuyến đi"
 
 #: src/dashboard_pi.cpp:350
 msgid "Sum Log"
-msgstr "Tổng hải trình (Log)"
+msgstr "Tổng quãng đường (Log)"
 
 #: src/dashboard_pi.cpp:352
 msgid "From Ownship"
@@ -188,7 +188,7 @@ msgstr "Độ cao"
 
 #: src/dashboard_pi.cpp:356
 msgid "Heel"
-msgstr "Độ nghiêng ngang"
+msgstr "Góc nghiêng ngang"
 
 #: src/dashboard_pi.cpp:358
 msgid "Local GNSS Clock"
@@ -328,7 +328,7 @@ msgstr "Giá trị tối đa đồng hồ tốc độ:"
 
 #: src/dashboard_pi.cpp:4535
 msgid "Speed Over Ground Damping Factor:"
-msgstr "Hệ số giảm chấn tốc độ trên nền:"
+msgstr "Hệ số giảm chấn tốc độ thực tế:"
 
 #: src/dashboard_pi.cpp:4544
 msgid "COG Damping Factor:"

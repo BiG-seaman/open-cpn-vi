@@ -20,7 +20,7 @@ msgstr ""
 
 #: model/include/model/track.h:154 gui/src/ocpn_frame.cpp:3170 gui/src/ocpn_frame.cpp:6275 gui/src/ocpn_frame.cpp:6392
 msgid "(Unnamed Track)"
-msgstr "(Lộ trình chưa đặt tên)"
+msgstr "(Vết tàu chưa đặt tên)"
 
 #: model/include/model/track.h:162 model/include/model/track.h:167
 msgid "(Unknown Date)"
@@ -309,19 +309,19 @@ msgstr "Đang neo"
 
 #: model/src/ais_target_data.cpp:91
 msgid "Not Under Command"
-msgstr "Mất khả năng điều động"
+msgstr "Tàu mất khả năng điều động"
 
 #: model/src/ais_target_data.cpp:92
 msgid "Restricted Manoeuvrability"
-msgstr "Hạn chế khả năng điều động"
+msgstr "Tàu bị hạn chế khả năng điều động"
 
 #: model/src/ais_target_data.cpp:93
 msgid "Constrained by draught"
-msgstr "Trở ngại bởi mớn nước"
+msgstr "Tàu bị mớn nước khống chế"
 
 #: model/src/ais_target_data.cpp:94
 msgid "Moored"
-msgstr "Đang buộc cầu"
+msgstr "Đang buộc cập"
 
 #: model/src/ais_target_data.cpp:95
 msgid "Aground"
@@ -329,7 +329,7 @@ msgstr "Mắc cạn"
 
 #: model/src/ais_target_data.cpp:96
 msgid "Engaged in Fishing"
-msgstr "Đang đánh bắt"
+msgstr "Tàu đang đánh cá"
 
 #: model/src/ais_target_data.cpp:97
 msgid "Underway Sailing"
@@ -341,23 +341,23 @@ msgstr "Tàu cao tốc"
 
 #: model/src/ais_target_data.cpp:99
 msgid "Wing In Ground Effect"
-msgstr "Tàu khí động học"
+msgstr "Tàu WIG (hiệu ứng bề mặt)"
 
 #: model/src/ais_target_data.cpp:100
 msgid "Power-driven vessel towing astern (regional use)"
-msgstr "Tàu lai kéo"
+msgstr "Tàu máy đang lai kéo phía sau (dùng theo khu vực)"
 
 #: model/src/ais_target_data.cpp:101
 msgid "Power-driven vessel pushing ahead or towing alongside (regional use)"
-msgstr "Tàu lai đẩy"
+msgstr "Tàu máy đang lai đẩy hoặc lai áp mạn (dùng theo khu vực)"
 
 #: model/src/ais_target_data.cpp:102
 msgid "Reserved 13"
-msgstr "Dự trữ  13"
+msgstr "Dự trữ 13"
 
 #: model/src/ais_target_data.cpp:103
 msgid "Reserved 14"
-msgstr "Dự trữ  14"
+msgstr "Dự trữ 14"
 
 #: model/src/ais_target_data.cpp:104 model/src/ais_target_data.cpp:580 model/src/conn_params.cpp:216 gui/src/conn_params_panel.cpp:224 gui/src/conn_params_panel.cpp:341 gui/src/conn_params_panel.cpp:710 gui/src/conn_params_panel.cpp:745
 msgid "Undefined"
@@ -405,7 +405,7 @@ msgstr "Trực thăng tìm kiếm cứu nạn"
 
 #: model/src/ais_target_data.cpp:485 model/src/ais_target_data.cpp:1082 gui/src/ocpn_list_ctrl.cpp:123
 msgid "SAR Aircraft"
-msgstr "Máy bay tìm kiểm cứu nạn"
+msgstr "Máy bay tìm kiếm cứu nạn"
 
 #: model/src/ais_target_data.cpp:491 model/src/ais_target_data.cpp:503 model/src/ais_target_data.cpp:518 gui/src/ais_target_list_dlg.cpp:564 gui/src/options.cpp:779 gui/src/options.cpp:1207
 msgid "MMSI"
@@ -413,7 +413,7 @@ msgstr "MMSI"
 
 #: model/src/ais_target_data.cpp:492 model/src/ais_target_data.cpp:505 model/src/ais_target_data.cpp:520 gui/src/ais_target_list_dlg.cpp:573
 msgid "Class"
-msgstr "Lớp"
+msgstr "Loại"
 
 #: model/src/ais_target_data.cpp:494
 msgid "IMO"
@@ -433,7 +433,7 @@ msgstr "Cầm tay"
 
 #: model/src/ais_target_data.cpp:546 model/src/ais_target_data.cpp:1120 gui/src/ais_target_list_dlg.cpp:140 gui/src/ais_target_list_dlg.cpp:155 gui/src/ocpn_list_ctrl.cpp:141
 msgid "Active"
-msgstr "Kích hoạt"
+msgstr "Hoạt động"
 
 #: model/src/ais_target_data.cpp:548 model/src/ais_target_data.cpp:1122 gui/src/ais_target_list_dlg.cpp:142 gui/src/ais_target_list_dlg.cpp:157 gui/src/ocpn_list_ctrl.cpp:143
 msgid "Testing"
@@ -441,7 +441,7 @@ msgstr "Kiểm tra"
 
 #: model/src/ais_target_data.cpp:565 model/src/ais_target_data.cpp:888 model/src/ais_target_data.cpp:1100 model/src/ais_target_data.cpp:1358 model/src/ais_target_data.cpp:1999 gui/src/chartdbs.cpp:1658
 msgid "Unknown"
-msgstr "Chưa nhận dạng"
+msgstr "Không rõ"
 
 #: model/src/ais_target_data.cpp:655
 msgid "Distress relay"
@@ -457,7 +457,7 @@ msgstr "Tính chất cấp cứu: "
 
 #: model/src/ais_target_data.cpp:681
 msgid "Safety Broadcast Message"
-msgstr "Phát thông điệp an toàn"
+msgstr "Bản tin phát an toàn"
 
 #: model/src/ais_target_data.cpp:687
 msgid " (Last Known)"
@@ -469,7 +469,7 @@ msgstr "Vị trí"
 
 #: model/src/ais_target_data.cpp:696
 msgid "Report Age"
-msgstr "Báo cáo theo thời gian"
+msgstr "Tuổi báo cáo"
 
 #: model/src/ais_target_data.cpp:708
 msgid "Issued (UTC)"
@@ -477,11 +477,11 @@ msgstr "Phát hành (UTC)"
 
 #: model/src/ais_target_data.cpp:727
 msgid "Report as of"
-msgstr "Báo cáo như của"
+msgstr "Báo cáo lúc"
 
 #: model/src/ais_target_data.cpp:732 gui/src/route_printout.cpp:305 gui/src/route_prop_dlg_impl.cpp:769 gui/src/track_prop_dlg.cpp:370 gui/src/track_prop_dlg.cpp:1358
 msgid "Destination"
-msgstr "Đích đến"
+msgstr "Cảng đến"
 
 #: model/src/ais_target_data.cpp:733
 msgid "ETA (UTC)"
@@ -489,11 +489,11 @@ msgstr "ETA (UTC)"
 
 #: model/src/ais_target_data.cpp:794 model/src/ais_target_data.cpp:799
 msgid "Right"
-msgstr "Bên phải"
+msgstr "Phải"
 
 #: model/src/ais_target_data.cpp:796 model/src/ais_target_data.cpp:801
 msgid "Left"
-msgstr "Bên trái"
+msgstr "Trái"
 
 #: model/src/ais_target_data.cpp:837 gui/src/options.cpp:4395 gui/src/options.cpp:4610 gui/src/route_printout.cpp:96 gui/src/route_prop_dlg.cpp:406 gui/src/track_printout.cpp:89 gui/src/track_prop_dlg.cpp:314 gui/src/track_prop_dlg.cpp:1360
 msgid "Speed"
@@ -501,7 +501,7 @@ msgstr "Tốc độ"
 
 #: model/src/ais_target_data.cpp:838 gui/src/route_printout.cpp:90 gui/src/route_prop_dlg.cpp:418 gui/src/track_printout.cpp:80
 msgid "Course"
-msgstr "Hướng vết đi"
+msgstr "Hướng đi"
 
 #: model/src/ais_target_data.cpp:840 gui/src/priority_gui.cpp:233
 msgid "Heading"
@@ -513,7 +513,7 @@ msgstr "Tốc độ chuyển hướng"
 
 #: model/src/ais_target_data.cpp:853 gui/src/ais_target_list_dlg.cpp:618
 msgid "Range"
-msgstr "Khoảng cách"
+msgstr "Cự ly"
 
 #: model/src/ais_target_data.cpp:854 gui/src/route_prop_dlg.cpp:381 gui/src/track_prop_dlg.cpp:307
 msgid "Bearing"
@@ -529,11 +529,11 @@ msgstr "CPA"
 
 #: model/src/ais_target_data.cpp:875 model/src/ais_target_data.cpp:878
 msgid "Inland Blue Flag"
-msgstr "Cờ vùng nội thuỷ"
+msgstr "Cờ xanh đường thủy nội địa"
 
 #: model/src/ais_target_data.cpp:876 gui/src/catalog_mgr.cpp:336
 msgid "Clear"
-msgstr "Xoá"
+msgstr "Xóa"
 
 #: model/src/ais_target_data.cpp:879
 msgid "Set"
@@ -541,7 +541,7 @@ msgstr "Đặt"
 
 #: model/src/ais_target_data.cpp:890
 msgid "Altitude"
-msgstr "Độ cao"
+msgstr "Độ cao"
 
 #: model/src/ais_target_data.cpp:909 model/src/ais_target_data.cpp:1178 gui/src/options.cpp:4409 gui/src/options.cpp:4624
 msgid "Wind speed"
@@ -629,7 +629,7 @@ msgstr "Tình trạng băng"
 
 #: model/src/ais_target_data.cpp:1162 model/src/ais_target_data.cpp:1166
 msgid " COG Unavailable"
-msgstr " Hướng đi không được phép"
+msgstr " Không có COG"
 
 #: model/src/ais_target_data.cpp:1171 model/src/navutil_base.cpp:289
 msgid "in"
@@ -641,7 +641,7 @@ msgstr "phút"
 
 #: model/src/ais_target_data.cpp:1201 gui/src/tc_win.cpp:175
 msgid "Current"
-msgstr "Hiện tại"
+msgstr "Dòng chảy"
 
 #: model/src/ais_target_data.cpp:1202 model/src/navutil_base.cpp:306 model/src/navutil_base.cpp:329
 msgid "kts"
@@ -681,15 +681,15 @@ msgstr "AtoN"
 
 #: model/src/ais_target_data.cpp:1336
 msgid "Aid to Navigation"
-msgstr "Phương tiện trợ giúp hàng hải"
+msgstr "Báo hiệu hàng hải"
 
 #: model/src/ais_target_data.cpp:1338 gui/src/canvas_options.cpp:322 gui/src/options.cpp:3349 gui/src/options.cpp:3561
 msgid "Base"
-msgstr "Căn cứ"
+msgstr "Trạm bờ"
 
 #: model/src/ais_target_data.cpp:1338
 msgid "Base Station"
-msgstr "Trạm cơ sở"
+msgstr "Trạm bờ AIS"
 
 #: model/src/ais_target_data.cpp:1340 model/src/ais_target_data.cpp:2098
 msgid "Buddy"
@@ -705,7 +705,7 @@ msgstr "DSC"
 
 #: model/src/ais_target_data.cpp:1343
 msgid "DSC Distress"
-msgstr "Gọi chọn số cấp cứu"
+msgstr "Báo động cấp cứu DSC"
 
 #: model/src/ais_target_data.cpp:1345
 msgid "DSC Position Report"
@@ -713,7 +713,7 @@ msgstr "Báo cáo vị trí DSC"
 
 #: model/src/ais_target_data.cpp:1347
 msgid "SART"
-msgstr "Bộ phát đáp TKCN"
+msgstr "SART (thiết bị phát báo tìm kiếm cứu nạn)"
 
 #: model/src/ais_target_data.cpp:1349 model/src/ais_target_data.cpp:2101
 msgid "ARPA"
@@ -745,7 +745,7 @@ msgstr "Khí tượng học"
 
 #: model/src/ais_target_data.cpp:1358
 msgid "Unk"
-msgstr "Unk"
+msgstr "KXĐ"
 
 #: model/src/ais_target_data.cpp:1364
 msgid "Fire, explosion"
@@ -873,7 +873,7 @@ msgstr "Quần đảo Faroe"
 
 #: model/src/ais_target_data.cpp:1482
 msgid "Great Britain"
-msgstr "Vương Quốc Anh"
+msgstr "Vương quốc Anh"
 
 #: model/src/ais_target_data.cpp:1484
 msgid "Gibraltar"
@@ -973,7 +973,7 @@ msgstr "Thổ Nhĩ Kỳ"
 
 #: model/src/ais_target_data.cpp:1546
 msgid "Ukraine"
-msgstr "Ucraina"
+msgstr "Ukraina"
 
 #: model/src/ais_target_data.cpp:1548
 msgid "Russian"
@@ -1089,7 +1089,7 @@ msgstr "Haiti"
 
 #: model/src/ais_target_data.cpp:1608 model/src/ais_target_data.cpp:1645
 msgid "United States of America"
-msgstr "Hợp chủng quốc Hoa Kỳ"
+msgstr "Hoa Kỳ"
 
 #: model/src/ais_target_data.cpp:1610
 msgid "Jamaica"
@@ -1097,7 +1097,7 @@ msgstr "Jamaica"
 
 #: model/src/ais_target_data.cpp:1612
 msgid "Saint Kitts and Nevis"
-msgstr "Liên bang Saint Kít và Nevít"
+msgstr "Saint Kitts và Nevis"
 
 #: model/src/ais_target_data.cpp:1614
 msgid "Saint Lucia"
@@ -1149,7 +1149,7 @@ msgstr "Saint Vincent và Grenadines"
 
 #: model/src/ais_target_data.cpp:1657
 msgid "British Virgin Islands"
-msgstr "Đảo Virgin, Anh"
+msgstr "Quần đảo Virgin thuộc Anh"
 
 #: model/src/ais_target_data.cpp:1659
 msgid "United States Virgin Islands"
@@ -1205,7 +1205,7 @@ msgstr "Iraq"
 
 #: model/src/ais_target_data.cpp:1687
 msgid "Israel"
-msgstr "Israël"
+msgstr "Israel"
 
 #: model/src/ais_target_data.cpp:1689 model/src/ais_target_data.cpp:1691
 msgid "Japan"
@@ -1237,15 +1237,15 @@ msgstr "Palestine"
 
 #: model/src/ais_target_data.cpp:1706
 msgid "People's Rep. of Korea"
-msgstr "Đại diện của người dân Triều tiên"
+msgstr "Triều Tiên"
 
 #: model/src/ais_target_data.cpp:1708
 msgid "Kuwait"
-msgstr "Cô-oét"
+msgstr "Kuwait"
 
 #: model/src/ais_target_data.cpp:1710
 msgid "Lebanon"
-msgstr "Li-băng"
+msgstr "Liban"
 
 #: model/src/ais_target_data.cpp:1712
 msgid "Kyrgyz Republic"
@@ -1269,7 +1269,7 @@ msgstr "Nepal"
 
 #: model/src/ais_target_data.cpp:1722
 msgid "Oman"
-msgstr "Ô-Man"
+msgstr "Oman"
 
 #: model/src/ais_target_data.cpp:1724
 msgid "Pakistan"
@@ -1281,7 +1281,7 @@ msgstr "Qatar"
 
 #: model/src/ais_target_data.cpp:1728
 msgid "Syrian Arab Republic"
-msgstr "Cộng hoà ả Rập Syria"
+msgstr "Syria"
 
 #: model/src/ais_target_data.cpp:1731
 msgid "United Arab Emirates"
@@ -1305,7 +1305,7 @@ msgstr "Bosnia và Herzegovina"
 
 #: model/src/ais_target_data.cpp:1742
 msgid "Adelie Land"
-msgstr "Diện tích đất Adelie"
+msgstr "Vùng đất Adélie"
 
 #: model/src/ais_target_data.cpp:1744
 msgid "Australia"
@@ -1345,7 +1345,7 @@ msgstr "Quần đảo Cook"
 
 #: model/src/ais_target_data.cpp:1763
 msgid "Fiji"
-msgstr "Phi-gi"
+msgstr "Fiji"
 
 #: model/src/ais_target_data.cpp:1765
 msgid "Cocos (Keeling) Islands"
@@ -1361,7 +1361,7 @@ msgstr "Kiribati"
 
 #: model/src/ais_target_data.cpp:1771
 msgid "Lao People's Dem. Rep."
-msgstr "Đại diện Dem. nhân dân Lào."
+msgstr "Lào"
 
 #: model/src/ais_target_data.cpp:1773
 msgid "Malaysia"
@@ -1421,7 +1421,7 @@ msgstr "Samoa"
 
 #: model/src/ais_target_data.cpp:1804
 msgid "Singapore"
-msgstr "Sigapore"
+msgstr "Singapore"
 
 #: model/src/ais_target_data.cpp:1806
 msgid "Thailand"
@@ -1445,7 +1445,7 @@ msgstr "Vanuatu"
 
 #: model/src/ais_target_data.cpp:1817
 msgid "Wallis and Futuna Islands"
-msgstr "Hòn đảo Wallis và Futuna"
+msgstr "Quần đảo Wallis và Futuna"
 
 #: model/src/ais_target_data.cpp:1819
 msgid "South Africa"
@@ -1509,7 +1509,7 @@ msgstr "Bờ biển Ngà"
 
 #: model/src/ais_target_data.cpp:1849
 msgid "Comoros (Union of the)"
-msgstr "Comoros (liên minh của các)"
+msgstr "Liên bang Comoros"
 
 #: model/src/ais_target_data.cpp:1851
 msgid "Djibouti"
@@ -1633,7 +1633,7 @@ msgstr "Senegal"
 
 #: model/src/ais_target_data.cpp:1912
 msgid "Seychelles"
-msgstr "Xây-sen"
+msgstr "Seychelles"
 
 #: model/src/ais_target_data.cpp:1914
 msgid "Saint Helena"
@@ -1661,7 +1661,7 @@ msgstr "Chad"
 
 #: model/src/ais_target_data.cpp:1926
 msgid "Togolese Republic"
-msgstr "Cộng hòa Togolese"
+msgstr "Cộng hòa Togo"
 
 #: model/src/ais_target_data.cpp:1928
 msgid "Tunisia"
@@ -1677,7 +1677,7 @@ msgstr "Uganda"
 
 #: model/src/ais_target_data.cpp:1934
 msgid "Dem Rep.of the Congo"
-msgstr "Dem Rep.of Congo"
+msgstr "CHDC Congo"
 
 #: model/src/ais_target_data.cpp:1938
 msgid "Zambia"
@@ -1701,7 +1701,7 @@ msgstr "Bolivia"
 
 #: model/src/ais_target_data.cpp:1948
 msgid "Chile"
-msgstr "Chi-lê"
+msgstr "Chile"
 
 #: model/src/ais_target_data.cpp:1950
 msgid "Colombia"
@@ -1769,11 +1769,11 @@ msgstr "Tàu quân sự"
 
 #: model/src/ais_target_data.cpp:1986
 msgid "Sailing Vessel"
-msgstr "Thuyền buồm"
+msgstr "Tàu buồm"
 
 #: model/src/ais_target_data.cpp:1987
 msgid "Pleasure craft"
-msgstr "Du thuyền"
+msgstr "Tàu thể thao, du lịch"
 
 #: model/src/ais_target_data.cpp:1989
 msgid "Pilot Vessel"
@@ -1789,7 +1789,7 @@ msgstr "Tàu lai kéo"
 
 #: model/src/ais_target_data.cpp:1992
 msgid "Port Tender"
-msgstr "Tàu đón trả khách vào cảng"
+msgstr "Tàu dịch vụ cảng"
 
 #: model/src/ais_target_data.cpp:1993
 msgid "Pollution Control Vessel"
@@ -1797,7 +1797,7 @@ msgstr "Tàu kiểm soát ô nhiễm"
 
 #: model/src/ais_target_data.cpp:1994
 msgid "Law Enforcement Vessel"
-msgstr "Tàu chấp pháp"
+msgstr "Tàu thực thi pháp luật"
 
 #: model/src/ais_target_data.cpp:1995
 msgid "Medical Transport"
@@ -1809,7 +1809,7 @@ msgstr "Tàu khách"
 
 #: model/src/ais_target_data.cpp:1997
 msgid "Cargo Ship"
-msgstr "Tàu chở hàng"
+msgstr "Tàu hàng"
 
 #: model/src/ais_target_data.cpp:2000
 msgid "Unspecified"
@@ -1817,15 +1817,15 @@ msgstr "Chưa xác định"
 
 #: model/src/ais_target_data.cpp:2001
 msgid "Reference Point"
-msgstr "Điểm chuẩn"
+msgstr "Điểm tham chiếu"
 
 #: model/src/ais_target_data.cpp:2002 model/src/ais_target_data.cpp:2068
 msgid "RACON"
-msgstr "Radar beacon"
+msgstr "RACON (trạm phản xạ radar)"
 
 #: model/src/ais_target_data.cpp:2003
 msgid "Fixed Structure"
-msgstr "Cấu trúc cố định"
+msgstr "Công trình cố định"
 
 #: model/src/ais_target_data.cpp:2004
 msgid "Spare"
@@ -1837,107 +1837,107 @@ msgstr "Đèn"
 
 #: model/src/ais_target_data.cpp:2006
 msgid "Light w/Sectors"
-msgstr "Đèn chiếu sáng theo cung"
+msgstr "Đèn có cung chiếu sáng"
 
 #: model/src/ais_target_data.cpp:2007
 msgid "Leading Light Front"
-msgstr "Đèn chỉ hướng phía trước"
+msgstr "Đèn chập trước"
 
 #: model/src/ais_target_data.cpp:2008
 msgid "Leading Light Rear"
-msgstr "Đèn chỉ hướng phía sau"
+msgstr "Đèn chập sau"
 
 #: model/src/ais_target_data.cpp:2009
 msgid "Cardinal N Beacon"
-msgstr "Beacon hướng chính Bắc"
+msgstr "Tiêu phương vị Bắc"
 
 #: model/src/ais_target_data.cpp:2010
 msgid "Cardinal E Beacon"
-msgstr "Beacon hướng chính Đông"
+msgstr "Tiêu phương vị Đông"
 
 #: model/src/ais_target_data.cpp:2011
 msgid "Cardinal S Beacon"
-msgstr "Beacon hướng chính Nam"
+msgstr "Tiêu phương vị Nam"
 
 #: model/src/ais_target_data.cpp:2012
 msgid "Cardinal W Beacon"
-msgstr "Beacon hướng chính Tây"
+msgstr "Tiêu phương vị Tây"
 
 #: model/src/ais_target_data.cpp:2013
 msgid "Beacon, Port Hand"
-msgstr "Beacon, Phía trái"
+msgstr "Tiêu giới hạn bên trái luồng"
 
 #: model/src/ais_target_data.cpp:2014
 msgid "Beacon, Starboard Hand"
-msgstr "Beacon, Phía phải"
+msgstr "Tiêu giới hạn bên phải luồng"
 
 #: model/src/ais_target_data.cpp:2015
 msgid "Beacon, Preferred Channel Port Hand"
-msgstr "Beacon, ưu tiên bên trái luông"
+msgstr "Tiêu chuyển hướng luồng, luồng chính bên trái"
 
 #: model/src/ais_target_data.cpp:2016
 msgid "Beacon, Preferred Channel Starboard Hand"
-msgstr "Beacon, ưu tiên bên phải luồng"
+msgstr "Tiêu chuyển hướng luồng, luồng chính bên phải"
 
 #: model/src/ais_target_data.cpp:2017
 msgid "Beacon, Isolated Danger"
-msgstr "Beacon,Phân chia vùng nguy hiểm"
+msgstr "Tiêu chướng ngại vật biệt lập"
 
 #: model/src/ais_target_data.cpp:2018
 msgid "Beacon, Safe Water"
-msgstr "Beacon, Vùng nước an toàn"
+msgstr "Tiêu vùng nước an toàn"
 
 #: model/src/ais_target_data.cpp:2019
 msgid "Beacon, Special Mark"
-msgstr "Beacon, Điểm đánh dấu đặc biệt"
+msgstr "Tiêu chuyên dùng"
 
 #: model/src/ais_target_data.cpp:2020
 msgid "Cardinal Mark N"
-msgstr "Điểm dấu chính Bắc"
+msgstr "Phao phương vị Bắc"
 
 #: model/src/ais_target_data.cpp:2021
 msgid "Cardinal Mark E"
-msgstr "Điểm dấu chính Đông"
+msgstr "Phao phương vị Đông"
 
 #: model/src/ais_target_data.cpp:2022
 msgid "Cardinal Mark S"
-msgstr "Điểm dấu chính Nam"
+msgstr "Phao phương vị Nam"
 
 #: model/src/ais_target_data.cpp:2023
 msgid "Cardinal Mark W"
-msgstr "Điểm dấu chính Tây"
+msgstr "Phao phương vị Tây"
 
 #: model/src/ais_target_data.cpp:2024
 msgid "Port Hand Mark"
-msgstr "Đánh dấu bên trái"
+msgstr "Phao giới hạn bên trái luồng"
 
 #: model/src/ais_target_data.cpp:2025
 msgid "Starboard Hand Mark"
-msgstr "Đánh dấu bên phải"
+msgstr "Phao giới hạn bên phải luồng"
 
 #: model/src/ais_target_data.cpp:2026
 msgid "Preferred Channel Port Hand"
-msgstr "ưu tiên bên trái luông"
+msgstr "Phao chuyển hướng luồng, luồng chính bên trái"
 
 #: model/src/ais_target_data.cpp:2027
 msgid "Preferred Channel Starboard Hand"
-msgstr "ưu tiên bên phải luồng"
+msgstr "Phao chuyển hướng luồng, luồng chính bên phải"
 
 #: model/src/ais_target_data.cpp:2028
 msgid "Isolated Danger"
-msgstr "Phân chia vùng nguy hiểm"
+msgstr "Phao chướng ngại vật biệt lập"
 
 #: model/src/ais_target_data.cpp:2029 model/src/ais_target_data.cpp:2084 model/src/ais_target_data.cpp:2095
 msgid "Safe Water"
-msgstr "Vùng nước an toàn"
+msgstr "Phao vùng nước an toàn"
 
 #: model/src/ais_target_data.cpp:2030
 msgid "Special Mark"
-msgstr "Điểm đánh dấu đặc biệt"
+msgstr "Phao chuyên dùng"
 
 #: model/src/ais_target_data.cpp:2031
 msgid "Light Vessel/Rig"
-msgstr "Đèn cột"
+msgstr "Tàu đèn/Giàn khoan"
 
 #: model/src/ais_target_data.cpp:2032
 msgid "GpsGate Buddy"
@@ -1949,7 +1949,7 @@ msgstr "Báo cáo vị trí"
 
 #: model/src/ais_target_data.cpp:2034 model/src/ais_target_data.cpp:2100
 msgid "Distress"
-msgstr "Tai hoạ"
+msgstr "Cấp cứu"
 
 #: model/src/ais_target_data.cpp:2035
 msgid "ARPA radar target"
@@ -1965,15 +1965,15 @@ msgstr "F/V"
 
 #: model/src/ais_target_data.cpp:2046
 msgid "Tow"
-msgstr "Lai dắt"
+msgstr "Lai kéo"
 
 #: model/src/ais_target_data.cpp:2047
 msgid "Long Tow"
-msgstr "Lai dắt dài"
+msgstr "Lai kéo dài"
 
 #: model/src/ais_target_data.cpp:2048
 msgid "Dredge"
-msgstr "Kéo lưới vét"
+msgstr "Tàu cuốc"
 
 #: model/src/ais_target_data.cpp:2049
 msgid "D/V"
@@ -2005,7 +2005,7 @@ msgstr "SAR/V"
 
 #: model/src/ais_target_data.cpp:2057
 msgid "Tender"
-msgstr "Tàu tiếp tế"
+msgstr "Tàu dịch vụ"
 
 #: model/src/ais_target_data.cpp:2058
 msgid "PC/V"
@@ -2037,75 +2037,75 @@ msgstr "?"
 
 #: model/src/ais_target_data.cpp:2067
 msgid "Ref. Pt"
-msgstr "Điểm tham khảo"
+msgstr "Điểm TC"
 
 #: model/src/ais_target_data.cpp:2069
 msgid "Fix.Struct."
-msgstr "Cấu trúc cố định."
+msgstr "CT cố định"
 
 #: model/src/ais_target_data.cpp:2071
 msgid "Lt"
-msgstr "Lt"
+msgstr "Đèn"
 
 #: model/src/ais_target_data.cpp:2072
 msgid "Lt sect."
-msgstr "Đèn hướng."
+msgstr "Đèn cung"
 
 #: model/src/ais_target_data.cpp:2073
 msgid "Ldg Lt Front"
-msgstr "Chập tiêu trước"
+msgstr "Đèn chập trước"
 
 #: model/src/ais_target_data.cpp:2074
 msgid "Ldg Lt Rear"
-msgstr "Chập tiêu phía sau"
+msgstr "Đèn chập sau"
 
 #: model/src/ais_target_data.cpp:2075 model/src/ais_target_data.cpp:2086
 msgid "Card. N"
-msgstr "Card. N"
+msgstr "PV Bắc"
 
 #: model/src/ais_target_data.cpp:2076 model/src/ais_target_data.cpp:2087
 msgid "Card. E"
-msgstr "Card. E"
+msgstr "PV Đông"
 
 #: model/src/ais_target_data.cpp:2077 model/src/ais_target_data.cpp:2088
 msgid "Card. S"
-msgstr "Card. S"
+msgstr "PV Nam"
 
 #: model/src/ais_target_data.cpp:2078 model/src/ais_target_data.cpp:2089
 msgid "Card. W"
-msgstr "Card. W"
+msgstr "PV Tây"
 
 #: model/src/ais_target_data.cpp:2079
 msgid "Port"
-msgstr "Mạn trái"
+msgstr "Trái"
 
 #: model/src/ais_target_data.cpp:2080
 msgid "Stbd"
-msgstr "Mạn phải"
+msgstr "Phải"
 
 #: model/src/ais_target_data.cpp:2081 model/src/ais_target_data.cpp:2082 model/src/ais_target_data.cpp:2092 model/src/ais_target_data.cpp:2093
 msgid "Pref. Chnl"
-msgstr "Luồng ưu tiên"
+msgstr "Chuyển hướng luồng"
 
 #: model/src/ais_target_data.cpp:2083 model/src/ais_target_data.cpp:2094
 msgid "Isol. Dngr"
-msgstr "Chướng ngại vật biệt lập"
+msgstr "Nguy hiểm biệt lập"
 
 #: model/src/ais_target_data.cpp:2085 model/src/ais_target_data.cpp:2096
 msgid "Special"
-msgstr "Ddạc biệt"
+msgstr "Chuyên dùng"
 
 #: model/src/ais_target_data.cpp:2090
 msgid "Port Hand"
-msgstr "Tay trái"
+msgstr "Bên trái luồng"
 
 #: model/src/ais_target_data.cpp:2091
 msgid "Stbd Hand"
-msgstr "Tay phải"
+msgstr "Bên phải luồng"
 
 #: model/src/ais_target_data.cpp:2097
 msgid "LtV/Rig"
-msgstr "LtV/Rig"
+msgstr "Tàu đèn/Giàn"
 
 #: model/src/comm_bridge.cpp:1426
 msgid "GNSS position fix priority shift:"
@@ -2213,7 +2213,7 @@ msgstr "LMT"
 
 #: model/src/datetime.cpp:138 model/src/datetime.cpp:141 gui/src/options.cpp:2126 gui/src/options.cpp:4516 gui/src/options.cpp:4727 gui/src/route_prop_dlg.cpp:252 gui/src/tc_win.cpp:328 gui/src/track_prop_dlg.cpp:447 gui/src/track_prop_dlg.cpp:456 gui/src/track_prop_dlg.cpp:831
 msgid "UTC"
-msgstr "Giờ UTC"
+msgstr "UTC"
 
 #: model/src/multiplexer.cpp:235
 msgid "Unparsable NMEA0183 message"
@@ -2245,7 +2245,7 @@ msgstr "K"
 
 #: model/src/navutil_base.cpp:271 gui/src/mark_info.cpp:527
 msgid "NMi"
-msgstr "Hải lý"
+msgstr "hải lý"
 
 #: model/src/navutil_base.cpp:274
 msgid "mi"
@@ -2430,7 +2430,7 @@ msgid ""
 "The received route already exists on this system.\n"
 "Replace?"
 msgstr ""
-"Tuyến đường nhận được đã có trên hệ thống này.\n"
+"Tuyến hành trình nhận được đã có trên hệ thống này.\n"
 "Thay thế?"
 
 #: model/src/rest_server.cpp:646 model/src/rest_server.cpp:689 model/src/rest_server.cpp:730
@@ -2442,7 +2442,7 @@ msgid ""
 "The received track already exists on this system.\n"
 "Replace?"
 msgstr ""
-"Lộ trình nhận được đã có trên hệ thống này.\n"
+"Vết tàu nhận được đã có trên hệ thống này.\n"
 "Thay thế?"
 
 #: model/src/rest_server.cpp:729
@@ -2450,7 +2450,7 @@ msgid ""
 "The received waypoint already exists on this system.\n"
 "Replace?"
 msgstr ""
-"Điểm đường nhận được đã có trên hệ thống này.\n"
+"Điểm chuyển hướng nhận được đã có trên hệ thống này.\n"
 "Thay thế?"
 
 #: model/src/route.cpp:137
@@ -2463,9 +2463,9 @@ msgid ""
 "\n"
 "Do you want to rename the waypoints?"
 msgstr ""
-"Điểm đường có thể được đổi tên để phản ánh yêu cầu mới, những cái tên sẽ là '001', '002' etc.\n"
+"Các điểm chuyển hướng có thể được đổi tên theo thứ tự mới, tên sẽ là '001', '002' v.v.\n"
 "\n"
-"bạn có muốn đổi tên các điểm đường?"
+"Bạn có muốn đổi tên các điểm chuyển hướng không?"
 
 #: model/src/routeman.cpp:930
 msgid ""
@@ -2473,9 +2473,9 @@ msgid ""
 "\n"
 "Do you want to rename the waypoints?"
 msgstr ""
-"Các điểm đường sẽ được đổi tên theo thứ tự tự nhiên, tên sẽ là '001', '002' v.v.\n"
+"Các điểm chuyển hướng sẽ được đổi tên theo thứ tự tự nhiên, tên sẽ là '001', '002' v.v.\n"
 "\n"
-"Bạn có muốn đổi tên các điểm đường không?"
+"Bạn có muốn đổi tên các điểm chuyển hướng không?"
 
 #: model/src/std_serial_io.cpp:84
 msgid "NMEA input device open failed: "
@@ -2487,27 +2487,27 @@ msgstr "Giới thiệu về OpenCPN"
 
 #: gui/include/gui/ais_target_alert_dlg.h:47 gui/src/routemanagerdialog.cpp:1456 gui/src/routemanagerdialog.cpp:2244 gui/src/routemanagerdialog.cpp:2346 gui/src/routemanagerdialog.cpp:2693 gui/src/routemanagerdialog.cpp:2724 gui/src/routemanagerdialog.cpp:2862 gui/src/routemanagerdialog.cpp:3026 gui/src/toolbar.cpp:2081
 msgid "OpenCPN Alert"
-msgstr "Cảnh báo của OpenCPN"
+msgstr "Cảnh báo OpenCPN"
 
 #: gui/include/gui/ais_target_alert_dlg.h:72
 msgid "OpenCPN AIS Alert"
-msgstr "Cảnh báo AIS của OpenCPN"
+msgstr "Cảnh báo AIS OpenCPN"
 
 #: gui/include/gui/ais_target_query_dlg.h:52 gui/include/gui/ais_target_query_dlg.h:63 gui/include/gui/s57_query_dlg.h:48 gui/include/gui/s57_query_dlg.h:57 gui/src/canvas_menu.cpp:448 gui/src/canvas_menu.cpp:456 gui/src/chcanv.cpp:10792
 msgid "Object Query"
-msgstr "Đối tượng truy vấn"
+msgstr "Tra cứu đối tượng"
 
 #: gui/include/gui/go_to_position_dlg.h:47 gui/src/ais_target_list_dlg.cpp:703 gui/src/canvas_menu.cpp:491
 msgid "Center view"
-msgstr "Trung tâm khung nhìn"
+msgstr "Đưa về giữa màn hình"
 
 #: gui/include/gui/link_prop_dlg.h:71 gui/include/gui/link_prop_dlg.h:84
 msgid "Link Properties"
-msgstr "Thuộc tính kết nối"
+msgstr "Thuộc tính liên kết"
 
 #: gui/include/gui/mark_info.h:95 gui/include/gui/mark_info.h:424 gui/src/chcanv.cpp:10955 gui/src/routemanagerdialog.cpp:2659 gui/src/route_prop_dlg_impl.cpp:895
 msgid "Waypoint Properties"
-msgstr "Thuộc tính điểm chọn"
+msgstr "Thuộc tính điểm chuyển hướng"
 
 #: gui/include/gui/n0183_ctx_factory.h:39
 msgid "Overwrite Garmin device route number 1?"
@@ -2535,15 +2535,15 @@ msgstr "In hải đồ"
 
 #: gui/include/gui/route_printout.h:63
 msgid "Print Route"
-msgstr "In tuyến đường"
+msgstr "In tuyến hành trình"
 
 #: gui/include/gui/route_printout.h:65
 msgid "Print Waypoint Name"
-msgstr "In tên điểm đường"
+msgstr "In tên điểm chuyển hướng"
 
 #: gui/include/gui/route_printout.h:67
 msgid "Print Waypoint Position"
-msgstr "In vị trí điểm đường"
+msgstr "In vị trí điểm chuyển hướng"
 
 #: gui/include/gui/route_printout.h:69
 msgid "Print Waypoint Course to Next"
@@ -2571,11 +2571,11 @@ msgstr "Sự kiện thủy triều kế tiếp"
 
 #: gui/include/gui/route_printout.h:81
 msgid "Print Waypoint Description"
-msgstr "In mô tả điểm đường"
+msgstr "In mô tả điểm chuyển hướng"
 
 #: gui/include/gui/route_prop_dlg.h:173 gui/include/gui/route_prop_dlg_impl.h:104 gui/src/canvas_menu.cpp:1881 gui/src/chcanv.cpp:8551 gui/src/route_prop_dlg_impl.cpp:489
 msgid "Route Properties"
-msgstr "Thuộc tính tuyến đi"
+msgstr "Thuộc tính tuyến hành trình"
 
 #: gui/include/gui/s57_query_dlg.h:99 gui/include/gui/s57_query_dlg.h:105 gui/src/s57_query_dlg.cpp:216
 msgid "Extra Object Info"
@@ -2587,31 +2587,31 @@ msgstr "Gửi tới thiết bị khác"
 
 #: gui/include/gui/track_printout.h:59
 msgid "Print Track"
-msgstr "In lộ trình"
+msgstr "In vết tàu"
 
 #: gui/include/gui/track_printout.h:61
 msgid "Print Track Position"
-msgstr "In vị trí lộ trình"
+msgstr "In vị trí vết tàu"
 
 #: gui/include/gui/track_printout.h:63
 msgid "Print Track Course"
-msgstr "In hướng lộ trình"
+msgstr "In hướng vết tàu"
 
 #: gui/include/gui/track_printout.h:65
 msgid "Print Track Distance"
-msgstr "In khoảng cách lộ trình"
+msgstr "In khoảng cách vết tàu"
 
 #: gui/include/gui/track_printout.h:67
 msgid "Print Track Time"
-msgstr "In thời gian lộ trình"
+msgstr "In thời gian vết tàu"
 
 #: gui/include/gui/track_printout.h:69
 msgid "Print Track Speed"
-msgstr "In tốc độ lộ trình"
+msgstr "In tốc độ vết tàu"
 
 #: gui/include/gui/track_prop_dlg.h:197 gui/src/track_prop_dlg.cpp:1234 gui/src/track_prop_dlg.cpp:1248
 msgid "Track properties"
-msgstr "Cấu hình tra cứu hành trình"
+msgstr "Thuộc tính vết tàu"
 
 #: gui/include/gui/wiz_ui.h:68 gui/include/gui/wiz_ui_proto.h:87
 msgid "OpenCPN Initial Configuration"
@@ -2647,7 +2647,7 @@ msgstr "Giấy phép"
 
 #: gui/src/about.cpp:396 gui/src/about_frame.cpp:252
 msgid "Help"
-msgstr "Giúp đỡ"
+msgstr "Trợ giúp"
 
 #: gui/src/about.cpp:402 gui/src/ais_target_list_dlg.cpp:830 gui/src/data_monitor.cpp:469
 msgid "Close"
@@ -2723,91 +2723,91 @@ msgstr "Thông tin OpenCPN"
 
 #: gui/src/ais.cpp:88
 msgid "Caution Area: Marine mammals habitat (implies whales NOT observed)"
-msgstr "Khu vực cảnh báo: Môi trường sống động vật có vú biển (Ngụ ý cá voi KHÔNG quan sát thấy)"
+msgstr "Khu vực thận trọng: Nơi sinh sống của thú biển (chưa quan sát thấy cá voi)"
 
 #: gui/src/ais.cpp:90
 msgid "Caution Area: Marine mammals in area - reduce speed"
-msgstr "Khu vực Cảnh báo: Động vật có vú ở biển trong khu vực - giảm tốc độ"
+msgstr "Khu vực thận trọng: Có thú biển trong khu vực - giảm tốc độ"
 
 #: gui/src/ais.cpp:91
 msgid "Caution Area: Marine mammals in area - stay clear"
-msgstr "Khu vực Cảnh báo: Động vật có vú ở biển trong khu vực - ở rõ ràng"
+msgstr "Khu vực thận trọng: Có thú biển trong khu vực - tránh xa"
 
 #: gui/src/ais.cpp:92
 msgid "Caution Area: Marine mammals in area - report sightings"
-msgstr "Khu vực Cảnh báo: Động vật có vú ở biển trong khu vực - báo cáo nhìn thấy"
+msgstr "Khu vực thận trọng: Có thú biển trong khu vực - báo cáo khi nhìn thấy"
 
 #: gui/src/ais.cpp:93
 msgid "Caution Area: Protected habitat - reduce speed"
-msgstr "Khu vực Cảnh báo: Môi trường sống được bảo vệ - giảm tốc độ"
+msgstr "Khu vực thận trọng: Khu sinh cảnh được bảo vệ - giảm tốc độ"
 
 #: gui/src/ais.cpp:94
 msgid "Caution Area: Protected habitat - stay clear"
-msgstr "Khu vực Cảnh báo: Môi trường sống được bảo vệ - ở rõ ràng"
+msgstr "Khu vực thận trọng: Khu sinh cảnh được bảo vệ - tránh xa"
 
 #: gui/src/ais.cpp:95
 msgid "Caution Area: Protected habitat - no fishing or anchoring"
-msgstr "Khu vực cảnh báo: Môi trường sống được bảo vệ - không đánh bắt hoặc neo đậu"
+msgstr "Khu vực thận trọng: Khu sinh cảnh được bảo vệ - cấm đánh cá và thả neo"
 
 #: gui/src/ais.cpp:96
 msgid "Caution Area: Derelicts (drifting objects)"
-msgstr "Khu vực Cảnh báo:  vật trôi vô chủ"
+msgstr "Khu vực thận trọng: Vật trôi dạt"
 
 #: gui/src/ais.cpp:97
 msgid "Caution Area: Traffic congestion"
-msgstr "Khu vực Cảnh báo: Tắc nghẽn giao thông"
+msgstr "Khu vực thận trọng: Mật độ tàu thuyền cao"
 
 #: gui/src/ais.cpp:98
 msgid "Caution Area: Marine event"
-msgstr "Khu vực Cảnh báo: Sự kiện trên biển"
+msgstr "Khu vực thận trọng: Sự kiện trên biển"
 
 #: gui/src/ais.cpp:99
 msgid "Caution Area: Divers down"
-msgstr "Khu vực Cảnh báo: Có thợ lặn xuống nước"
+msgstr "Khu vực thận trọng: Có thợ lặn dưới nước"
 
 #: gui/src/ais.cpp:100
 msgid "Caution Area: Swim area"
-msgstr "Khu vực Cảnh báo: Khu Bơi lội"
+msgstr "Khu vực thận trọng: Khu bơi lội"
 
 #: gui/src/ais.cpp:101
 msgid "Caution Area: Dredge operations"
-msgstr "Khu vực Cảnh báo: Các hoạt động nạo vét"
+msgstr "Khu vực thận trọng: Đang nạo vét"
 
 #: gui/src/ais.cpp:102
 msgid "Caution Area: Survey operations"
-msgstr "Khu vực Cảnh báo: Hoạt động khảo sát"
+msgstr "Khu vực thận trọng: Đang khảo sát"
 
 #: gui/src/ais.cpp:103
 msgid "Caution Area: Underwater operation"
-msgstr "Khu vực Cảnh báo: Hoạt động dưới nước"
+msgstr "Khu vực thận trọng: Đang thi công dưới nước"
 
 #: gui/src/ais.cpp:104
 msgid "Caution Area: Seaplane operations"
-msgstr "Khu vực Cảnh báo: Các hoạt động của Hải quân"
+msgstr "Khu vực thận trọng: Thủy phi cơ hoạt động"
 
 #: gui/src/ais.cpp:105
 msgid "Caution Area: Fishery - nets in water"
-msgstr "Khu vực Cảnh báo: Ngư cụ - lưới trong nước"
+msgstr "Khu vực thận trọng: Ngư trường - có lưới dưới nước"
 
 #: gui/src/ais.cpp:106
 msgid "Caution Area: Cluster of fishing vessels"
-msgstr "Khu vực Cảnh báo: Cụm tàu cá"
+msgstr "Khu vực thận trọng: Tập trung nhiều tàu cá"
 
 #: gui/src/ais.cpp:107
 msgid "Caution Area: Fairway closed"
-msgstr "Khu vực Cảnh báo: Kênh đào đã đóng"
+msgstr "Khu vực thận trọng: Luồng hàng hải bị đóng"
 
 #: gui/src/ais.cpp:108
 msgid "Caution Area: Harbour closed"
-msgstr "Khu vực Cảnh báo: Cảng đã đóng"
+msgstr "Khu vực thận trọng: Cảng bị đóng"
 
 #: gui/src/ais.cpp:109
 msgid "Caution Area: Risk (define in Associated text field)"
-msgstr "Khu vực Cảnh báo: Rủi ro"
+msgstr "Khu vực thận trọng: Nguy cơ (xem nội dung kèm theo)"
 
 #: gui/src/ais.cpp:110
 msgid "Caution Area: Underwater vehicle operation"
-msgstr "Khu vực Cảnh báo: Phương tiện vận hành dưới nước"
+msgstr "Khu vực thận trọng: Phương tiện ngầm đang hoạt động"
 
 #: gui/src/ais.cpp:111 gui/src/ais.cpp:122 gui/src/ais.cpp:130 gui/src/ais.cpp:137 gui/src/ais.cpp:138 gui/src/ais.cpp:139 gui/src/ais.cpp:140 gui/src/ais.cpp:141 gui/src/ais.cpp:142 gui/src/ais.cpp:143 gui/src/ais.cpp:144 gui/src/ais.cpp:145 gui/src/ais.cpp:146 gui/src/ais.cpp:150 gui/src/ais.cpp:151 gui/src/ais.cpp:152 gui/src/ais.cpp:153 gui/src/ais.cpp:154 gui/src/ais.cpp:168 gui/src/ais.cpp:169 gui/src/ais.cpp:170 gui/src/ais.cpp:179 gui/src/ais.cpp:180 gui/src/ais.cpp:202 gui/src/ais.cpp:203 gui/src/ais.cpp:204 gui/src/ais.cpp:206 gui/src/ais.cpp:209 gui/src/ais.cpp:210 gui/src/ais.cpp:211 gui/src/ais.cpp:212 gui/src/ais.cpp:213 gui/src/ais.cpp:217 gui/src/ais.cpp:218
 msgid "(reserved for future use)"
@@ -2815,175 +2815,175 @@ msgstr "(Chưa sử dụng)"
 
 #: gui/src/ais.cpp:112
 msgid "Environmental Caution Area: Storm front (line squall)"
-msgstr "Khu vực cảnh báo về môi trường: Bão phía trước (luồng gió mạnh)"
+msgstr "Khu vực thận trọng thời tiết: Front bão (đường tố)"
 
 #: gui/src/ais.cpp:113
 msgid "Environmental Caution Area: Hazardous sea ice"
-msgstr "Khu vực cảnh báo về môi trường: băng biển nguy hiểm"
+msgstr "Khu vực thận trọng thời tiết: Băng biển nguy hiểm"
 
 #: gui/src/ais.cpp:114
 msgid "Environmental Caution Area: Storm warning (storm cell or line of storms)"
-msgstr "Khu vực cảnh báo về môi trường: Cảnh báo bão (bão tố hoặc đường đi của bão)"
+msgstr "Khu vực thận trọng thời tiết: Cảnh báo dông bão (ổ dông hoặc dải dông)"
 
 #: gui/src/ais.cpp:116
 msgid "Environmental Caution Area: High wind"
-msgstr "Khu vực cảnh báo về môi trường: Gió mạnh"
+msgstr "Khu vực thận trọng thời tiết: Gió mạnh"
 
 #: gui/src/ais.cpp:117
 msgid "Environmental Caution Area: High waves"
-msgstr "Khu vực cảnh báo về môi trường: Sóng cao"
+msgstr "Khu vực thận trọng thời tiết: Sóng lớn"
 
 #: gui/src/ais.cpp:118
 msgid "Environmental Caution Area: Restricted visibility (fog, rain, etc.)"
-msgstr "Khu vực Cảnh báo Môi trường: Hạn chế tầm nhìn (sương mù, mưa ...)"
+msgstr "Khu vực thận trọng thời tiết: Tầm nhìn xa bị hạn chế (sương mù, mưa v.v.)"
 
 #: gui/src/ais.cpp:120
 msgid "Environmental Caution Area: Strong currents"
-msgstr "Khu vực cảnh báo về môi trường: dòng chảy mạnh"
+msgstr "Khu vực thận trọng thời tiết: Dòng chảy mạnh"
 
 #: gui/src/ais.cpp:121
 msgid "Environmental Caution Area: Heavy icing"
-msgstr "Khu vực cảnh báo về môi trường: Đóng băng nặng"
+msgstr "Khu vực thận trọng thời tiết: Đóng băng nặng"
 
 #: gui/src/ais.cpp:123
 msgid "Restricted Area: Fishing prohibited"
-msgstr "Khu vực hạn chế: Nghề cá bị cấm"
+msgstr "Khu vực hạn chế: Cấm đánh cá"
 
 #: gui/src/ais.cpp:124
 msgid "Restricted Area: No anchoring."
-msgstr "Khu vực hạn chế: Không neo đậu."
+msgstr "Khu vực hạn chế: Cấm thả neo."
 
 #: gui/src/ais.cpp:125
 msgid "Restricted Area: Entry approval required prior to transit"
-msgstr "Vùng Hạn Chế: Cần phê duyệt trước khi quá cảnh"
+msgstr "Khu vực hạn chế: Phải được phép trước khi đi qua"
 
 #: gui/src/ais.cpp:126
 msgid "Restricted Area: Entry prohibited"
-msgstr "Khu vực hạn chế:  Cấm Nhập cảnh"
+msgstr "Khu vực hạn chế: Cấm đi vào"
 
 #: gui/src/ais.cpp:127
 msgid "Restricted Area: Active military OPAREA"
-msgstr "Khu vực bị hạn chế: Hoạt động quân sự OPAREA"
+msgstr "Khu vực hạn chế: Khu tác chiến quân sự đang hoạt động"
 
 #: gui/src/ais.cpp:128
 msgid "Restricted Area: Firing - danger area."
-msgstr "Vùng Hạn Chế: Khu vực đang cháy - nguy hiểm."
+msgstr "Khu vực hạn chế: Bắn đạn thật - vùng nguy hiểm."
 
 #: gui/src/ais.cpp:129
 msgid "Restricted Area: Drifting Mines"
-msgstr "Khu vực hạn chế: Mìn trôi"
+msgstr "Khu vực hạn chế: Thủy lôi trôi"
 
 #: gui/src/ais.cpp:131
 msgid "Anchorage Area: Anchorage open"
-msgstr "Khu vực neo đậu: Mở cửa khu neo đậu"
+msgstr "Khu neo đậu: Đang mở"
 
 #: gui/src/ais.cpp:132
 msgid "Anchorage Area: Anchorage closed"
-msgstr "Khu vực neo đậu: Đóng cửa khu neo đậu"
+msgstr "Khu neo đậu: Đã đóng"
 
 #: gui/src/ais.cpp:133
 msgid "Anchorage Area: Anchoring prohibited"
-msgstr "Khu vực neo đậu: Cấm neo đậu"
+msgstr "Khu neo đậu: Cấm thả neo"
 
 #: gui/src/ais.cpp:134
 msgid "Anchorage Area: Deep draft anchorage"
-msgstr "Khu vực neo đậu: Khu neo đậu mớn nước sâu"
+msgstr "Khu neo đậu: Khu neo cho tàu mớn nước sâu"
 
 #: gui/src/ais.cpp:135
 msgid "Anchorage Area: Shallow draft anchorage"
-msgstr "Khu vực neo đậu: Khu neo đậu mớn nước nông"
+msgstr "Khu neo đậu: Khu neo cho tàu mớn nước nông"
 
 #: gui/src/ais.cpp:136
 msgid "Anchorage Area: Vessel transfer operations"
-msgstr "Khu vực neo đậu: Chuyển đổi tàu"
+msgstr "Khu neo đậu: Khu chuyển tải"
 
 #: gui/src/ais.cpp:147
 msgid "Security Alert - Level 1"
-msgstr "Cảnh báo Bảo mật - Cấp 1"
+msgstr "Cảnh báo an ninh - Cấp độ 1"
 
 #: gui/src/ais.cpp:148
 msgid "Security Alert - Level 2"
-msgstr "Cảnh báo Bảo mật - Cấp 2"
+msgstr "Cảnh báo an ninh - Cấp độ 2"
 
 #: gui/src/ais.cpp:149
 msgid "Security Alert - Level 3"
-msgstr "Cảnh báo Bảo mật - Cấp 3"
+msgstr "Cảnh báo an ninh - Cấp độ 3"
 
 #: gui/src/ais.cpp:155
 msgid "Distress Area: Vessel disabled and adrift"
-msgstr "Khu vực cần trợ giúp : Tàu bị tàn phá và trôi dạt"
+msgstr "Khu vực cấp cứu: Tàu mất khả năng điều động và trôi dạt"
 
 #: gui/src/ais.cpp:156
 msgid "Distress Area: Vessel sinking"
-msgstr "Khu vực  cần trợ giúp : Tàu chìm"
+msgstr "Khu vực cấp cứu: Tàu đang chìm"
 
 #: gui/src/ais.cpp:157
 msgid "Distress Area: Vessel abandoning ship"
-msgstr "Khu vực  cần trợ giúp : Tàu phá bỏ"
+msgstr "Khu vực cấp cứu: Tàu đang bỏ tàu"
 
 #: gui/src/ais.cpp:158
 msgid "Distress Area: Vessel requests medical assistance"
-msgstr "Khu vực  cần trợ giúp: Tàu thuyền yêu cầu trợ giúp y tế"
+msgstr "Khu vực cấp cứu: Tàu yêu cầu trợ giúp y tế"
 
 #: gui/src/ais.cpp:159
 msgid "Distress Area: Vessel flooding"
-msgstr "Khu vực cần trợ giúp: Tàu bị ngập nước"
+msgstr "Khu vực cấp cứu: Tàu bị ngập nước"
 
 #: gui/src/ais.cpp:160
 msgid "Distress Area: Vessel fire/explosion"
-msgstr "Khu vực cần trợ giúp: Tàu cháy / nổ"
+msgstr "Khu vực cấp cứu: Tàu cháy/nổ"
 
 #: gui/src/ais.cpp:161
 msgid "Distress Area: Vessel grounding"
-msgstr "Khu vực cần trợ giúp: Tàu bị mắc cạn"
+msgstr "Khu vực cấp cứu: Tàu mắc cạn"
 
 #: gui/src/ais.cpp:162
 msgid "Distress Area: Vessel collision"
-msgstr "Khu vực cần trợ giúp: Tàu bị đâm va"
+msgstr "Khu vực cấp cứu: Tàu đâm va"
 
 #: gui/src/ais.cpp:163
 msgid "Distress Area: Vessel listing/capsizing"
-msgstr "Khu vực cần trợ giúp: Tàu bị nghiêng lật"
+msgstr "Khu vực cấp cứu: Tàu nghiêng/lật"
 
 #: gui/src/ais.cpp:164
 msgid "Distress Area: Vessel under assault"
-msgstr "Khu vực cần trợ giúp: Tàu bị tấn công"
+msgstr "Khu vực cấp cứu: Tàu bị tấn công"
 
 #: gui/src/ais.cpp:165
 msgid "Distress Area: Person overboard"
-msgstr "Khu vực cần trợ giúp: Có người rơi xuống nước"
+msgstr "Khu vực cấp cứu: Người rơi xuống nước"
 
 #: gui/src/ais.cpp:166
 msgid "Distress Area: SAR area"
-msgstr "Khu vực cần trợ giúp: Khu vực tìm kiếm cứu nạn"
+msgstr "Khu vực cấp cứu: Khu vực tìm kiếm cứu nạn"
 
 #: gui/src/ais.cpp:167
 msgid "Distress Area: Pollution response area"
-msgstr "Khu vực cần trợ giúp: Khu vực phản ứng sự cố ô nhiễm"
+msgstr "Khu vực cấp cứu: Khu vực ứng phó ô nhiễm"
 
 #: gui/src/ais.cpp:171
 msgid "Instruction: Contact VTS at this point/juncture"
-msgstr "Chỉ dẫn: Liên hệ với VTS tại điểm này"
+msgstr "Chỉ dẫn: Liên lạc VTS tại điểm này"
 
 #: gui/src/ais.cpp:172
 msgid "Instruction: Contact Port Administration at this point/juncture"
-msgstr "Chỉ dẫn: Liên hệ Quản lý Cảng ở điểm này"
+msgstr "Chỉ dẫn: Liên lạc Cảng vụ tại điểm này"
 
 #: gui/src/ais.cpp:174
 msgid "Instruction: Do not proceed beyond this point/juncture"
-msgstr "Chỉ dẫn: Không tiến xa hơn thời điểm / thời điểm này"
+msgstr "Chỉ dẫn: Không được đi quá điểm này"
 
 #: gui/src/ais.cpp:175
 msgid "Instruction: Await instructions prior to proceeding beyond this point/juncture"
-msgstr "Chỉ dẫn: chờ đợi hướng dẫn trước khi tiến hành vượt quá điểm này"
+msgstr "Chỉ dẫn: Chờ chỉ thị trước khi đi quá điểm này"
 
 #: gui/src/ais.cpp:177
 msgid "Proceed to this location - await instructions"
-msgstr "Tiến tới vị trí này - chờ đợi các hướng dẫn"
+msgstr "Đi tới vị trí này - chờ chỉ thị"
 
 #: gui/src/ais.cpp:178
 msgid "Clearance granted - proceed to berth"
-msgstr "Khoảng trống cho phép - tiếp tục đến bến"
+msgstr "Đã cho phép - vào cầu cảng"
 
 #: gui/src/ais.cpp:181
 msgid "Information: Pilot boarding position"
@@ -2991,7 +2991,7 @@ msgstr "Thông tin: Vị trí đón hoa tiêu lên tàu"
 
 #: gui/src/ais.cpp:182
 msgid "Information: Icebreaker waiting area"
-msgstr "Thông tin: Khu vực chờ phá băng"
+msgstr "Thông tin: Khu chờ tàu phá băng"
 
 #: gui/src/ais.cpp:183
 msgid "Information: Places of refuge"
@@ -3003,103 +3003,103 @@ msgstr "Thông tin: Vị trí của tàu phá băng"
 
 #: gui/src/ais.cpp:185
 msgid "Information: Location of response units"
-msgstr "Thông tin: Vị trí của các đơn vị phản ứng sự cố"
+msgstr "Thông tin: Vị trí lực lượng ứng phó"
 
 #: gui/src/ais.cpp:186
 msgid "VTS active target"
-msgstr "Biển báo hệ thống VTS có hiệu lực"
+msgstr "Mục tiêu do VTS theo dõi"
 
 #: gui/src/ais.cpp:187
 msgid "Rogue or suspicious vessel"
-msgstr "Tàu giả mạo hoặc khả nghi"
+msgstr "Tàu đáng ngờ"
 
 #: gui/src/ais.cpp:188
 msgid "Vessel requesting non-distress assistance"
-msgstr "Tàu yêu cầu sự hỗ trợ"
+msgstr "Tàu yêu cầu trợ giúp (không cấp cứu)"
 
 #: gui/src/ais.cpp:189
 msgid "Chart Feature: Sunken vessel"
-msgstr "Kí hiệu hải đồ: Tàu đắm"
+msgstr "Đối tượng hải đồ: Xác tàu đắm"
 
 #: gui/src/ais.cpp:190
 msgid "Chart Feature: Submerged object"
-msgstr "Kí hiệu hải đồ: Tàu ngập nước"
+msgstr "Đối tượng hải đồ: Vật chìm"
 
 #: gui/src/ais.cpp:191
 msgid "Chart Feature: Semi-submerged object"
-msgstr "Kí hiệu hải đồ: Đối tượng bán ngập nước"
+msgstr "Đối tượng hải đồ: Vật nửa chìm"
 
 #: gui/src/ais.cpp:192
 msgid "Chart Feature: Shoal area"
-msgstr "Kí hiệu hải đồ: Vùng nước cạn"
+msgstr "Đối tượng hải đồ: Vùng cạn"
 
 #: gui/src/ais.cpp:193
 msgid "Chart Feature: Shoal area due north"
-msgstr "Kí hiệu hải đồ: Vùng nước cạn về phía bắc"
+msgstr "Đối tượng hải đồ: Vùng cạn ở phía Bắc"
 
 #: gui/src/ais.cpp:194
 msgid "Chart Feature: Shoal area due east"
-msgstr "Kí hiệu hải đồ: Vùng nước cạn về phía Đông"
+msgstr "Đối tượng hải đồ: Vùng cạn ở phía Đông"
 
 #: gui/src/ais.cpp:195
 msgid "Chart Feature: Shoal area due south"
-msgstr "Kí hiệu hải đồ: Vùng nước cạn về phía Nam"
+msgstr "Đối tượng hải đồ: Vùng cạn ở phía Nam"
 
 #: gui/src/ais.cpp:196
 msgid "Chart Feature: Shoal area due west"
-msgstr "Kí hiệu hải đồ: Vùng nước cạn về phía Tây"
+msgstr "Đối tượng hải đồ: Vùng cạn ở phía Tây"
 
 #: gui/src/ais.cpp:197
 msgid "Chart Feature: Channel obstruction"
-msgstr "Kí hiệu hải đồ: Vật chướng ngại trong luồng"
+msgstr "Đối tượng hải đồ: Chướng ngại vật trong luồng"
 
 #: gui/src/ais.cpp:198
 msgid "Chart Feature: Reduced vertical clearance"
-msgstr "Kí hiệu hải đồ: Khoảng trống giảm theo chiều dọc"
+msgstr "Đối tượng hải đồ: Tĩnh không bị giảm"
 
 #: gui/src/ais.cpp:199
 msgid "Chart Feature: Bridge closed"
-msgstr "Kí hiệu hải đồ: Cầu đã đóng"
+msgstr "Đối tượng hải đồ: Cầu đóng"
 
 #: gui/src/ais.cpp:200
 msgid "Chart Feature: Bridge partially open"
-msgstr "Kí hiệu hải đồ: Cầu mở một phần"
+msgstr "Đối tượng hải đồ: Cầu mở một phần"
 
 #: gui/src/ais.cpp:201
 msgid "Chart Feature: Bridge fully open"
-msgstr "Đặc điểm hải đồ: Cầu mở toàn phần"
+msgstr "Đối tượng hải đồ: Cầu mở hoàn toàn"
 
 #: gui/src/ais.cpp:205
 msgid "Report from ship: Icing info"
-msgstr "Báo cáo từ tàu: Thông tin băng"
+msgstr "Báo cáo từ tàu: Thông tin đóng băng"
 
 #: gui/src/ais.cpp:207
 msgid "Report from ship: Miscellaneous information - define in Associated text field"
-msgstr "Báo cáo từ tàu: Thông tin tổng hợp"
+msgstr "Báo cáo từ tàu: Thông tin khác - xem nội dung kèm theo"
 
 #: gui/src/ais.cpp:214
 msgid "Route: Recommended route"
-msgstr "Tuyến đường: Tuyến được đề nghị"
+msgstr "Tuyến hành trình: Tuyến khuyến nghị"
 
 #: gui/src/ais.cpp:215
 msgid "Route: Alternative route"
-msgstr "Tuyến đường: Tuyến thay thế"
+msgstr "Tuyến hành trình: Tuyến thay thế"
 
 #: gui/src/ais.cpp:216
 msgid "Route: Recommended route through ice"
-msgstr "Tuyến đường: Khuyến nghị tuyến đườngđi qua băng"
+msgstr "Tuyến hành trình: Tuyến khuyến nghị qua vùng băng"
 
 #: gui/src/ais.cpp:219
 msgid "Other - Define in associated text field"
-msgstr "Khác"
+msgstr "Khác - xem nội dung kèm theo"
 
 #: gui/src/ais.cpp:220
 msgid "Cancellation - cancel area as identified by Message Linkage ID"
-msgstr "Hủy bỏ - hủy khu vực như được xác định bởi Message Linkage ID"
+msgstr "Hủy - hủy khu vực theo Message Linkage ID"
 
 #: gui/src/ais.cpp:222
 msgid "Undefined (default)"
-msgstr "(Chưa định nghĩa)"
+msgstr "Không xác định (mặc định)"
 
 #: gui/src/ais.cpp:772 gui/src/ais.cpp:1749 gui/src/font_mgr.cpp:280 gui/src/font_mgr.cpp:540
 msgid "AIS Target Name"
@@ -3115,7 +3115,7 @@ msgid ""
 msgstr ""
 "\n"
 "Mục tiêu AIS này đang bật Theo dõi liên tục trong thuộc tính MMSI\n"
-"Vì vậy việc ghi lộ trình liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
+"Vì vậy việc ghi vết tàu liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
 "\n"
 "Bạn có muốn dừng Theo dõi liên tục cho mục tiêu này không?\n"
 
@@ -3129,19 +3129,19 @@ msgstr "Cảnh báo mục tiêu AIS"
 
 #: gui/src/ais_target_alert_dlg.cpp:179
 msgid "&Silence Alert"
-msgstr "Báo động đã im lặng"
+msgstr "&Tắt chuông cảnh báo"
 
 #: gui/src/ais_target_alert_dlg.cpp:185
 msgid "&Jump To"
-msgstr "&Di chuyển đến"
+msgstr "&Nhảy tới"
 
 #: gui/src/ais_target_alert_dlg.cpp:192 gui/src/ais_target_query_dlg.cpp:274
 msgid "Create Waypoint"
-msgstr "Tạo 1 điểm"
+msgstr "Tạo điểm chuyển hướng"
 
 #: gui/src/ais_target_alert_dlg.cpp:198
 msgid "&Acknowledge"
-msgstr "&Công nhận"
+msgstr "&Xác nhận"
 
 #: gui/src/ais_target_alert_dlg.cpp:201
 msgid "&Close Alert"
@@ -3153,7 +3153,7 @@ msgstr "-"
 
 #: gui/src/ais_target_list_dlg.cpp:346 gui/src/canvas_menu.cpp:688 gui/src/ocpn_frame.cpp:3695
 msgid "AIS target list"
-msgstr "Danh sách AIS mục tiêu"
+msgstr "Danh sách mục tiêu AIS"
 
 #: gui/src/ais_target_list_dlg.cpp:537
 msgid "Trk"
@@ -3165,7 +3165,7 @@ msgstr "Tên"
 
 #: gui/src/ais_target_list_dlg.cpp:555
 msgid "Call"
-msgstr "Cuộc gọi"
+msgstr "Hô hiệu"
 
 #: gui/src/ais_target_list_dlg.cpp:582 gui/src/conn_params_panel.cpp:169 gui/src/conn_params_panel.cpp:261 gui/src/conn_params_panel.cpp:391 gui/src/conn_params_panel.cpp:494 gui/src/conn_params_panel.cpp:594
 msgid "Type"
@@ -3173,7 +3173,7 @@ msgstr "Loại"
 
 #: gui/src/ais_target_list_dlg.cpp:600
 msgid "Nav Status"
-msgstr "Tình trạng dẫn đường"
+msgstr "Trạng thái hành trình"
 
 #: gui/src/ais_target_list_dlg.cpp:609
 msgid "Brg"
@@ -3205,15 +3205,15 @@ msgstr "Tạo WPT"
 
 #: gui/src/ais_target_list_dlg.cpp:729
 msgid "Hide All Tracks"
-msgstr "Ẩn tất cả lộ trình"
+msgstr "Ẩn tất cả vết tàu"
 
 #: gui/src/ais_target_list_dlg.cpp:737
 msgid "Show All Tracks"
-msgstr "Hiển thị tất cả lộ trình"
+msgstr "Hiển thị tất cả vết tàu"
 
 #: gui/src/ais_target_list_dlg.cpp:745
 msgid "Toggle track"
-msgstr "Theo dõi lộ trình"
+msgstr "Bật/tắt vết tàu"
 
 #: gui/src/ais_target_list_dlg.cpp:753
 msgid "Copy MMSI"
@@ -3233,7 +3233,7 @@ msgstr "Tự động sắp xếp"
 
 #: gui/src/ais_target_list_dlg.cpp:803
 msgid "Limit range: NM"
-msgstr "Phạm vi giới hạn: NM"
+msgstr "Giới hạn cự ly: hải lý"
 
 #: gui/src/ais_target_list_dlg.cpp:819
 msgid "Target Count"
@@ -3245,15 +3245,15 @@ msgstr "Tách danh sách mục tiêu"
 
 #: gui/src/ais_target_query_dlg.cpp:139 gui/src/ais_target_query_dlg.cpp:278 gui/src/ais_target_query_dlg.cpp:309
 msgid "Record Track"
-msgstr "Ghi lại thông tin đường đi"
+msgstr "Ghi vết tàu"
 
 #: gui/src/ais_target_query_dlg.cpp:172
 msgid ""
 "The recently captured track of this target has been recorded.\n"
 "Do you want to continue recording until the end of the current OpenCPN session?"
 msgstr ""
-"Những thông tin theo đường đi đây của tàu đã được ghi lại.\n"
-"Bạn có muốn tiếp tục ghi lại hết thông tin đường đi này trên OpenCPN hiện thời?"
+"Vết gần đây của mục tiêu này đã được ghi lại.\n"
+"Bạn có muốn tiếp tục ghi tới khi kết thúc phiên OpenCPN hiện tại không?"
 
 #: gui/src/ais_target_query_dlg.cpp:195 gui/src/font_mgr.cpp:538
 msgid "AISTargetQuery"
@@ -3265,23 +3265,23 @@ msgstr "OK"
 
 #: gui/src/ais_target_query_dlg.cpp:307
 msgid "Save Track"
-msgstr "Lưu lộ trình"
+msgstr "Lưu vết tàu"
 
 #: gui/src/api_121.cpp:374 gui/src/canvas_menu.cpp:1198
 msgid "Temporary GOTO Route"
-msgstr "Lộ trình GOTO tạm thời"
+msgstr "Tuyến hành trình GOTO tạm thời"
 
 #: gui/src/api_121.cpp:375 gui/src/api_121.cpp:549 gui/src/canvas_menu.cpp:1199 gui/src/canvas_menu.cpp:1271 gui/src/routemanagerdialog.cpp:2784
 msgid "Here"
-msgstr "Ở đây"
+msgstr "Tại đây"
 
 #: gui/src/api_121.cpp:376 gui/src/canvas_menu.cpp:1201
 msgid "There"
-msgstr "Đằng kia"
+msgstr "Tại kia"
 
 #: gui/src/api_121.cpp:545 gui/src/canvas_menu.cpp:1267 gui/src/routemanagerdialog.cpp:2419 gui/src/routemanagerdialog.cpp:2780
 msgid "(Unnamed Waypoint)"
-msgstr "(Không rõ tên điểm đường)"
+msgstr "(Điểm chuyển hướng chưa đặt tên)"
 
 #: gui/src/api_121.cpp:546 gui/src/canvas_menu.cpp:1268 gui/src/routemanagerdialog.cpp:2781
 msgid "Go to "
@@ -3289,7 +3289,7 @@ msgstr "Đi tới "
 
 #: gui/src/canvas_menu.cpp:210 gui/src/canvas_menu.cpp:239 gui/src/canvas_menu.cpp:256 gui/src/canvas_menu.cpp:272 gui/src/canvas_menu.cpp:1030 gui/src/canvas_menu.cpp:1031 gui/src/canvas_menu.cpp:1032 gui/src/canvas_menu.cpp:1033 gui/src/canvas_menu.cpp:1089 gui/src/canvas_menu.cpp:1107 gui/src/concanv.cpp:600 gui/src/font_mgr.cpp:553 gui/src/mark_info.cpp:1111 gui/src/options.cpp:1113 gui/src/options.cpp:1126 gui/src/route_prop_dlg_impl.cpp:903 gui/src/route_prop_dlg_impl.cpp:910 gui/src/route_prop_dlg_impl.cpp:940
 msgid "Menu"
-msgstr "Thực đơn"
+msgstr "Menu"
 
 #: gui/src/canvas_menu.cpp:295
 msgid "Show Data Monitor"
@@ -3297,51 +3297,51 @@ msgstr "Hiện bảng theo dõi dữ liệu"
 
 #: gui/src/canvas_menu.cpp:309 gui/src/canvas_menu.cpp:312 gui/src/canvas_menu.cpp:329
 msgid "Undo"
-msgstr "Trở lại trạng thái cũ"
+msgstr "Hoàn tác"
 
 #: gui/src/canvas_menu.cpp:319 gui/src/canvas_menu.cpp:322 gui/src/canvas_menu.cpp:336
 msgid "Redo"
-msgstr "Thực hiện lại"
+msgstr "Làm lại"
 
 #: gui/src/canvas_menu.cpp:349
 msgid "End Route"
-msgstr "Cuối tuyến đường"
+msgstr "Kết thúc tuyến hành trình"
 
 #: gui/src/canvas_menu.cpp:355
 msgid "Measure Off"
-msgstr "Đo"
+msgstr "Tắt đo"
 
 #: gui/src/canvas_menu.cpp:358
 msgid "Measure"
-msgstr "Đo đạc"
+msgstr "Đo"
 
 #: gui/src/canvas_menu.cpp:438
 msgid "Max Detail Here"
-msgstr "Chi tiết lớn nhất ở đây"
+msgstr "Chi tiết tối đa tại đây"
 
 #: gui/src/canvas_menu.cpp:440 gui/src/canvas_menu.cpp:461
 msgid "Scale In"
-msgstr "Thu hẹp lại"
+msgstr "Phóng to"
 
 #: gui/src/canvas_menu.cpp:442 gui/src/canvas_menu.cpp:463
 msgid "Scale Out"
-msgstr "Mở rộng ra"
+msgstr "Thu nhỏ"
 
 #: gui/src/canvas_menu.cpp:475
 msgid "Drop Mark"
-msgstr "Thả đánh dấu"
+msgstr "Thả điểm đánh dấu"
 
 #: gui/src/canvas_menu.cpp:477
 msgid "New Route..."
-msgstr "Tuyến đường mới..."
+msgstr "Tuyến hành trình mới..."
 
 #: gui/src/canvas_menu.cpp:481
 msgid "Move Boat Here"
-msgstr "Di chuyển thuyền đến đây"
+msgstr "Dời tàu tới đây"
 
 #: gui/src/canvas_menu.cpp:487
 msgid "Navigate To Here"
-msgstr "Điều hướng đến đây"
+msgstr "Dẫn tàu tới đây"
 
 #: gui/src/canvas_menu.cpp:496 gui/src/ocpn_frame.cpp:3592
 msgid "Course Up Mode"
@@ -3361,27 +3361,27 @@ msgstr "Chế độ Hải đồ hướng lên"
 
 #: gui/src/canvas_menu.cpp:516 gui/src/canvas_menu.cpp:523 gui/src/ocpn_frame.cpp:3671
 msgid "Toggle Full Screen"
-msgstr "Bật tắt toàn màn hình"
+msgstr "Bật/tắt toàn màn hình"
 
 #: gui/src/canvas_menu.cpp:529 gui/src/canvas_menu.cpp:726 gui/src/canvas_menu.cpp:743
 msgid "Zero XTE"
-msgstr "Không XTE"
+msgstr "Đặt XTE về 0"
 
 #: gui/src/canvas_menu.cpp:536
 msgid "Paste Waypoint"
-msgstr "Dán điểm đường"
+msgstr "Dán điểm chuyển hướng"
 
 #: gui/src/canvas_menu.cpp:540 gui/src/canvas_menu.cpp:548
 msgid "Paste Route"
-msgstr "Dán tuyến đường"
+msgstr "Dán tuyến hành trình"
 
 #: gui/src/canvas_menu.cpp:544 gui/src/canvas_menu.cpp:549
 msgid "Paste Track"
-msgstr "Dán đường đi"
+msgstr "Dán vết tàu"
 
 #: gui/src/canvas_menu.cpp:559
 msgid "CM93 Offset Dialog..."
-msgstr "CM93 Hộp thoại bù..."
+msgstr "Hộp thoại hiệu chỉnh CM93..."
 
 #: gui/src/canvas_menu.cpp:584 gui/src/options.cpp:3836 gui/src/options.cpp:3900
 msgid "Chart Groups"
@@ -3393,7 +3393,7 @@ msgstr "tạm thời"
 
 #: gui/src/canvas_menu.cpp:594
 msgid "All Active Charts"
-msgstr "Tất cả các hải đồ hoạt động"
+msgstr "Tất cả hải đồ đang dùng"
 
 #: gui/src/canvas_menu.cpp:630 gui/src/canvas_options.cpp:210
 msgid "AIS"
@@ -3401,15 +3401,15 @@ msgstr "AIS"
 
 #: gui/src/canvas_menu.cpp:631
 msgid "Target Query..."
-msgstr "Truy vấn mục tiêu..."
+msgstr "Tra cứu mục tiêu..."
 
 #: gui/src/canvas_menu.cpp:635
 msgid "Hide Target CPA"
-msgstr "Ẩn mục tiêu CPA"
+msgstr "Ẩn CPA mục tiêu"
 
 #: gui/src/canvas_menu.cpp:637
 msgid "Show Target CPA"
-msgstr "Hiển thị mục tiêu CPA"
+msgstr "Hiện CPA mục tiêu"
 
 #: gui/src/canvas_menu.cpp:639
 msgid "Target List..."
@@ -3417,19 +3417,19 @@ msgstr "Danh sách mục tiêu..."
 
 #: gui/src/canvas_menu.cpp:644
 msgid "Hide Target Track"
-msgstr "Ẩn lộ trình đối tượng"
+msgstr "Ẩn vết mục tiêu"
 
 #: gui/src/canvas_menu.cpp:647
 msgid "Show Target Track"
-msgstr "Hiện lộ trình đối tượng"
+msgstr "Hiện vết mục tiêu"
 
 #: gui/src/canvas_menu.cpp:651
 msgid "Copy Target MMSI"
-msgstr "Sao chép MMSI đối tượng"
+msgstr "Sao chép MMSI mục tiêu"
 
 #: gui/src/canvas_menu.cpp:658 gui/src/canvas_menu.cpp:666
 msgid "Object Query..."
-msgstr "Đối tượng truy vấn..."
+msgstr "Tra cứu đối tượng..."
 
 #: gui/src/canvas_menu.cpp:690 gui/src/catalog_mgr.cpp:95
 msgid "Hide"
@@ -3437,7 +3437,7 @@ msgstr "Ẩn"
 
 #: gui/src/canvas_menu.cpp:690 gui/src/routemanagerdialog.cpp:426 gui/src/routemanagerdialog.cpp:608
 msgid "Show"
-msgstr "Hiển thị"
+msgstr "Hiện"
 
 #: gui/src/canvas_menu.cpp:692 gui/src/chcanv.cpp:7121
 msgid "CPA alarm "
@@ -3453,7 +3453,7 @@ msgstr "Tuyến chưa đặt tên"
 
 #: gui/src/canvas_menu.cpp:715
 msgid "Layer Route"
-msgstr "Lớp Lộ trình"
+msgstr "Tuyến hành trình trong lớp"
 
 #: gui/src/canvas_menu.cpp:716 gui/src/canvas_menu.cpp:733 gui/src/canvas_menu.cpp:805 gui/src/canvas_menu.cpp:808 gui/src/canvas_menu.cpp:835 gui/src/canvas_menu.cpp:842 gui/src/canvas_menu.cpp:912 gui/src/canvas_menu.cpp:916
 msgid "Properties"
@@ -3461,7 +3461,7 @@ msgstr "Thuộc tính"
 
 #: gui/src/canvas_menu.cpp:723 gui/src/canvas_menu.cpp:740 gui/src/canvas_menu.cpp:854
 msgid "Activate Next Waypoint"
-msgstr "Kích hoạt Điểm đường tiếp theo"
+msgstr "Kích hoạt điểm chuyển hướng kế tiếp"
 
 #: gui/src/canvas_menu.cpp:725 gui/src/canvas_menu.cpp:742 gui/src/routemanagerdialog.cpp:1364
 msgid "Deactivate"
@@ -3473,15 +3473,15 @@ msgstr "Kích hoạt"
 
 #: gui/src/canvas_menu.cpp:732 gui/src/chcanv.cpp:4073 gui/src/chcanv.cpp:11863 gui/src/concanv.cpp:130 gui/src/concanv.cpp:145 gui/src/concanv.cpp:182 gui/src/concanv.cpp:529 gui/src/concanv.cpp:544 gui/src/concanv.cpp:582
 msgid "Route"
-msgstr "Tuyến đường"
+msgstr "Tuyến hành trình"
 
 #: gui/src/canvas_menu.cpp:748
 msgid "Insert Waypoint"
-msgstr "Chèn Điểm đường"
+msgstr "Chèn điểm chuyển hướng"
 
 #: gui/src/canvas_menu.cpp:749 gui/src/undo.cpp:80
 msgid "Append Waypoint"
-msgstr "Nối Điểm đường"
+msgstr "Thêm điểm chuyển hướng vào cuối"
 
 #: gui/src/canvas_menu.cpp:754
 msgid "Split around Leg"
@@ -3489,11 +3489,11 @@ msgstr "Tách quanh chặng"
 
 #: gui/src/canvas_menu.cpp:756 gui/src/canvas_menu.cpp:809 gui/src/canvas_menu.cpp:868 gui/src/canvas_menu.cpp:921
 msgid "Copy as KML"
-msgstr "Sao chép như KML"
+msgstr "Sao chép dạng KML"
 
 #: gui/src/canvas_menu.cpp:757 gui/src/canvas_menu.cpp:810 gui/src/canvas_menu.cpp:871 gui/src/canvas_menu.cpp:924 gui/src/connection_edit.cpp:2386 gui/src/mark_info.cpp:392 gui/src/mark_info.cpp:1081 gui/src/mark_info.cpp:1116 gui/src/options.cpp:1119 gui/src/route_gui.cpp:642 gui/src/route_prop_dlg.cpp:481 gui/src/track_prop_dlg.cpp:927
 msgid "Delete"
-msgstr "Xoá"
+msgstr "Xóa"
 
 #: gui/src/canvas_menu.cpp:758
 msgid "Reverse..."
@@ -3501,15 +3501,15 @@ msgstr "Đảo ngược..."
 
 #: gui/src/canvas_menu.cpp:762
 msgid "Hide Waypoint Names"
-msgstr "Ẩn tên điểm đường"
+msgstr "Ẩn tên điểm chuyển hướng"
 
 #: gui/src/canvas_menu.cpp:765
 msgid "Show Waypoint Names"
-msgstr "Hiện tên điểm đường"
+msgstr "Hiện tên điểm chuyển hướng"
 
 #: gui/src/canvas_menu.cpp:768
 msgid "Resequence Waypoints..."
-msgstr "Sắp xếp lại số thứ tự điểm đường..."
+msgstr "Sắp xếp lại số thứ tự điểm chuyển hướng..."
 
 #: gui/src/canvas_menu.cpp:782 gui/src/canvas_menu.cpp:885
 msgid "Send to new GPS"
@@ -3517,31 +3517,31 @@ msgstr "Gửi đến GPS mới"
 
 #: gui/src/canvas_menu.cpp:804
 msgid "Layer Track"
-msgstr "Lớp đường đã đi"
+msgstr "Vết tàu trong lớp"
 
 #: gui/src/canvas_menu.cpp:807 gui/src/chcanv.cpp:4249
 msgid "Track"
-msgstr "Lộ trình"
+msgstr "Vết tàu"
 
 #: gui/src/canvas_menu.cpp:825
 msgid "Unnamed Waypoint"
-msgstr "Điểm đường chưa đặt tên"
+msgstr "Điểm chuyển hướng chưa đặt tên"
 
 #: gui/src/canvas_menu.cpp:833 gui/src/canvas_menu.cpp:910
 msgid "Layer Waypoint"
-msgstr "Lớp Điểm đường"
+msgstr "Điểm chuyển hướng trong lớp"
 
 #: gui/src/canvas_menu.cpp:840 gui/src/route_printout.cpp:84
 msgid "Waypoint"
-msgstr "Điểm đường"
+msgstr "Điểm chuyển hướng"
 
 #: gui/src/canvas_menu.cpp:859
 msgid "Remove from Route"
-msgstr "Loại bỏ lộ trình"
+msgstr "Bỏ khỏi tuyến hành trình"
 
 #: gui/src/canvas_menu.cpp:865
 msgid "Split Route at Waypoint"
-msgstr "Tách tuyến tại điểm đường"
+msgstr "Tách tuyến tại điểm chuyển hướng"
 
 #: gui/src/canvas_menu.cpp:902
 msgid "Unnamed Mark"
@@ -3553,15 +3553,15 @@ msgstr "Điểm đánh dấu"
 
 #: gui/src/canvas_menu.cpp:919
 msgid "Navigate To This"
-msgstr "Điều hướng đến đây"
+msgstr "Dẫn tàu tới điểm này"
 
 #: gui/src/canvas_menu.cpp:944
 msgid "Clear Anchor Watch"
-msgstr "Xem mỏ neo"
+msgstr "Tắt canh neo"
 
 #: gui/src/canvas_menu.cpp:955
 msgid "Set Anchor Watch"
-msgstr "Thiết lập xem mỏ neo"
+msgstr "Đặt canh neo"
 
 #: gui/src/canvas_menu.cpp:1002
 msgid "Main Menu"
@@ -3569,15 +3569,15 @@ msgstr "Menu chính"
 
 #: gui/src/canvas_menu.cpp:1015
 msgid "Show Tide Information"
-msgstr "Hiển thị thông tin thủy triều"
+msgstr "Hiện thông tin thủy triều"
 
 #: gui/src/canvas_menu.cpp:1021
 msgid "Show Current Information"
-msgstr "Hiển thị thông tin hiện tại"
+msgstr "Hiện thông tin dòng triều"
 
 #: gui/src/canvas_menu.cpp:1507 gui/src/canvas_menu.cpp:1541 gui/src/routemanagerdialog.cpp:1539
 msgid "Rename Waypoints?"
-msgstr "Đổi tên điểm đường?"
+msgstr "Đổi tên điểm chuyển hướng?"
 
 #: gui/src/canvas_menu.cpp:1682 gui/src/route_prop_dlg_impl.cpp:1020 gui/src/track_prop_dlg.cpp:1326
 msgid "_A"
@@ -3589,23 +3589,23 @@ msgstr "_B"
 
 #: gui/src/canvas_menu.cpp:1762
 msgid "Send Waypoint to OpenCPN Peer"
-msgstr "Gửi điểm đường tới OpenCPN khác"
+msgstr "Gửi điểm chuyển hướng tới OpenCPN khác"
 
 #: gui/src/canvas_menu.cpp:1806
 msgid "Send Route to OpenCPN Peer"
-msgstr "Gửi tuyến đường tới OpenCPN khác"
+msgstr "Gửi tuyến hành trình tới OpenCPN khác"
 
 #: gui/src/canvas_menu.cpp:1895
 msgid "Are you sure you want to delete this track?"
-msgstr "Bạn có chắc muốn xóa đường đã đi này?"
+msgstr "Bạn có chắc muốn xóa vết tàu này?"
 
 #: gui/src/canvas_menu.cpp:1896 gui/src/routeman_gui.cpp:266
 msgid "OpenCPN Track Delete"
-msgstr "Xóa bỏ đường đã đi OpenCPN"
+msgstr "Xóa vết tàu OpenCPN"
 
 #: gui/src/canvas_menu.cpp:1938
 msgid "Send Track to OpenCPN Peer"
-msgstr "Gửi lộ trình tới OpenCPN khác"
+msgstr "Gửi vết tàu tới OpenCPN khác"
 
 #: gui/src/canvas_options.cpp:107
 msgid "Chart Panel Options"
@@ -3613,15 +3613,15 @@ msgstr "Tùy chọn khung hải đồ"
 
 #: gui/src/canvas_options.cpp:132 gui/src/options.cpp:3997 gui/src/options.cpp:4188
 msgid "Navigation Mode"
-msgstr "Chế độ điều hướng"
+msgstr "Chế độ hiển thị hướng"
 
 #: gui/src/canvas_options.cpp:139 gui/src/compass.cpp:246 gui/src/options.cpp:4005 gui/src/options.cpp:4196
 msgid "North Up"
-msgstr "Bắc lên"
+msgstr "Bắc hướng lên"
 
 #: gui/src/canvas_options.cpp:147 gui/src/compass.cpp:248 gui/src/options.cpp:4008 gui/src/options.cpp:4199
 msgid "Course Up"
-msgstr "Mở khóa"
+msgstr "Hướng đi hướng lên"
 
 #: gui/src/canvas_options.cpp:156 gui/src/compass.cpp:250
 msgid "Heading Up"
@@ -3629,27 +3629,27 @@ msgstr "Mũi tàu hướng lên"
 
 #: gui/src/canvas_options.cpp:165 gui/src/options.cpp:4015 gui/src/options.cpp:4206
 msgid "Look Ahead Mode"
-msgstr "Xem trước chế độ"
+msgstr "Chế độ nhìn trước"
 
 #: gui/src/canvas_options.cpp:176 gui/src/options.cpp:1893
 msgid "Display Options"
-msgstr "Tùy chọn Hiển thị"
+msgstr "Tùy chọn hiển thị"
 
 #: gui/src/canvas_options.cpp:181 gui/src/ocpn_frame.cpp:3616 gui/src/ocpn_frame.cpp:3621 gui/src/options.cpp:4030 gui/src/options.cpp:4221
 msgid "Enable Chart Quilting"
-msgstr "Kích hoạt ghép Hải đồ"
+msgstr "Bật ghép hải đồ"
 
 #: gui/src/canvas_options.cpp:188 gui/src/options.cpp:4079 gui/src/options.cpp:4266
 msgid "Show Grid"
-msgstr "Hiển thị lưới"
+msgstr "Hiện lưới kinh vĩ độ"
 
 #: gui/src/canvas_options.cpp:195 gui/src/ocpn_frame.cpp:3618 gui/src/ocpn_frame.cpp:3623 gui/src/options.cpp:4083 gui/src/options.cpp:4270
 msgid "Show Chart Outlines"
-msgstr "Hiển thị đường kẻ hải đồ"
+msgstr "Hiện khung viền hải đồ"
 
 #: gui/src/canvas_options.cpp:202 gui/src/options.cpp:4087 gui/src/options.cpp:4274
 msgid "Show Depth Units"
-msgstr "Hiển thị các đơn vị độ sâu"
+msgstr "Hiện đơn vị độ sâu"
 
 #: gui/src/canvas_options.cpp:214
 msgid "Show AIS targets"
@@ -3669,7 +3669,7 @@ msgstr "Hiện trạm thủy triều"
 
 #: gui/src/canvas_options.cpp:244 gui/src/ocpn_frame.cpp:3658
 msgid "Show Currents"
-msgstr "Hiển thị hiện hành"
+msgstr "Hiện dòng triều"
 
 #: gui/src/canvas_options.cpp:255
 msgid "Vector Charts"
@@ -3685,7 +3685,7 @@ msgstr "Hiện độ sâu"
 
 #: gui/src/canvas_options.cpp:273 gui/src/options.cpp:3387 gui/src/options.cpp:3590
 msgid "Buoy/Light Labels"
-msgstr "Nhãn hiển thị Phao/Đèn"
+msgstr "Nhãn phao/đèn"
 
 #: gui/src/canvas_options.cpp:280
 msgid "Lights"
@@ -3693,7 +3693,7 @@ msgstr "Đèn"
 
 #: gui/src/canvas_options.cpp:287 gui/src/options.cpp:3392 gui/src/options.cpp:3595
 msgid "Light Descriptions"
-msgstr "Ánh sáng mô tả"
+msgstr "Đặc tính đèn"
 
 #: gui/src/canvas_options.cpp:294
 msgid "Anchoring Info"
@@ -3709,11 +3709,11 @@ msgstr "Hiện chất lượng dữ liệu hải đồ"
 
 #: gui/src/canvas_options.cpp:320 gui/src/options.cpp:3347 gui/src/options.cpp:3559
 msgid "Display Category"
-msgstr "Danh mục hiển thị"
+msgstr "Mức hiển thị"
 
 #: gui/src/canvas_options.cpp:322 gui/src/options.cpp:3349 gui/src/options.cpp:3561
 msgid "Standard"
-msgstr "Tiêu chuẩn"
+msgstr "Chuẩn"
 
 #: gui/src/canvas_options.cpp:322 gui/src/filter_dlg.cpp:229 gui/src/filter_dlg.cpp:234 gui/src/filter_dlg.cpp:414 gui/src/options.cpp:3349 gui/src/options.cpp:3561
 msgid "All"
@@ -3874,11 +3874,11 @@ msgstr "Tỷ lệ"
 
 #: gui/src/chartdbs.cpp:1627
 msgid " Updated:  "
-msgstr " Cập Nhật:  "
+msgstr " Cập nhật:  "
 
 #: gui/src/chartdbs.cpp:1633
 msgid " Source Edition:  "
-msgstr " Phiên bản mã nguồn:  "
+msgstr " Lần xuất bản:  "
 
 #: gui/src/chartdbs.cpp:1640
 msgid " Depth Units:  "
@@ -3886,11 +3886,11 @@ msgstr " Đơn vị độ sâu:  "
 
 #: gui/src/chartdbs.cpp:1645
 msgid " Soundings:  "
-msgstr " Các chuông:  "
+msgstr " Đơn vị độ sâu:  "
 
 #: gui/src/chartdbs.cpp:1650
 msgid " Datum:  "
-msgstr " Dữ kiện:  "
+msgstr " Hệ quy chiếu:  "
 
 #: gui/src/chartdbs.cpp:1656
 msgid " Projection:  "
@@ -3902,11 +3902,11 @@ msgstr "Mercator"
 
 #: gui/src/chartdbs.cpp:1662
 msgid "Transverse Mercator"
-msgstr "Chiều ngang Mercator"
+msgstr "Mercator ngang"
 
 #: gui/src/chartdbs.cpp:1664
 msgid "Polyconic"
-msgstr "Đa thức"
+msgstr "Đa nón"
 
 #: gui/src/chartdbs.cpp:1666
 msgid "Web Mercator (EPSG:3857)"
@@ -3922,7 +3922,7 @@ msgstr " ChartFile:  "
 
 #: gui/src/chartdbs.cpp:2009
 msgid "OpenCPN Chart Scan...."
-msgstr "OpenCPNT quét hải đồ...."
+msgstr "OpenCPN quét hải đồ...."
 
 #: gui/src/chartdbs.cpp:2050
 msgid "OpenCPN Directory Scan...."
@@ -3930,7 +3930,7 @@ msgstr "OpenCPN quét thư mục...."
 
 #: gui/src/chartdbs.cpp:2393
 msgid "OpenCPN Chart Add...."
-msgstr "OpenCPN Thêm hải đồ...."
+msgstr "OpenCPN thêm hải đồ...."
 
 #: gui/src/chcanv.cpp:762 gui/src/font_mgr.cpp:554 gui/src/gl_chart_canvas.cpp:1846
 msgid "GridText"
@@ -3938,7 +3938,7 @@ msgstr "GridText"
 
 #: gui/src/chcanv.cpp:1382 gui/src/chcanv.cpp:1397
 msgid "Group \""
-msgstr "Nhóm\""
+msgstr "Nhóm \""
 
 #: gui/src/chcanv.cpp:1387
 msgid "\" is empty."
@@ -3946,15 +3946,15 @@ msgstr "\" trống."
 
 #: gui/src/chcanv.cpp:1389 gui/src/chcanv.cpp:1404
 msgid "OpenCPN Group Notice"
-msgstr "Nhóm thông báo OpenCPN"
+msgstr "Thông báo nhóm OpenCPN"
 
 #: gui/src/chcanv.cpp:1402
 msgid "\" is empty, switching to \"All Active Charts\" group."
-msgstr "\"trống rỗng, chuyển sang\"Tất cả hải đồ hoạt động\" nhóm."
+msgstr "\" trống, chuyển sang nhóm \"Tất cả hải đồ đang dùng\"."
 
 #: gui/src/chcanv.cpp:4075 gui/src/chcanv.cpp:11865
 msgid "Layer Route: "
-msgstr "Lớp lộ trình: "
+msgstr "Lớp tuyến hành trình: "
 
 #: gui/src/chcanv.cpp:4078 gui/src/chcanv.cpp:4254
 msgid "(unnamed)"
@@ -3966,7 +3966,7 @@ msgstr "Tổng chiều dài: "
 
 #: gui/src/chcanv.cpp:4085
 msgid "Leg: from "
-msgstr "Chân: từ "
+msgstr "Chặng: từ "
 
 #: gui/src/chcanv.cpp:4085
 msgid " to "
@@ -3986,11 +3986,11 @@ msgstr "%H:%M"
 
 #: gui/src/chcanv.cpp:4251
 msgid "Layer Track: "
-msgstr "Theo dõi lớp: "
+msgstr "Vết tàu trong lớp: "
 
 #: gui/src/chcanv.cpp:4258
 msgid "Total Track: "
-msgstr "Tổng lộ trình: "
+msgstr "Tổng vết tàu: "
 
 #: gui/src/chcanv.cpp:4283
 msgid "Segment Created: "
@@ -4034,15 +4034,15 @@ msgstr "Phóng to để xem thêm thông tin"
 
 #: gui/src/chcanv.cpp:8719 gui/src/chcanv.cpp:9348
 msgid "Use nearby waypoint?"
-msgstr "Sử dụng điểm gần kề?"
+msgstr "Dùng điểm chuyển hướng gần đó?"
 
 #: gui/src/chcanv.cpp:8724
 msgid "Use nearby nameless waypoint and name it M with a unique number?"
-msgstr "Dùng điểm đường không tên gần đó và đặt tên M kèm số duy nhất?"
+msgstr "Dùng điểm chuyển hướng không tên gần đó và đặt tên M kèm số duy nhất?"
 
 #: gui/src/chcanv.cpp:8730 gui/src/chcanv.cpp:8778 gui/src/chcanv.cpp:8799 gui/src/chcanv.cpp:8862 gui/src/chcanv.cpp:9348 gui/src/chcanv.cpp:9386 gui/src/chcanv.cpp:9406 gui/src/chcanv.cpp:9465 gui/src/chcanv.cpp:9884 gui/src/chcanv.cpp:9902 gui/src/chcanv.cpp:10157 gui/src/chcanv.cpp:10175
 msgid "OpenCPN Route Create"
-msgstr "Tạo lộ trình OpenCPN"
+msgstr "Tạo tuyến hành trình OpenCPN"
 
 #: gui/src/chcanv.cpp:8770 gui/src/chcanv.cpp:9378
 msgid "Insert first part of this route in the new route?"
@@ -4062,23 +4062,23 @@ msgstr "Nối tuyến này vào tuyến mới?"
 
 #: gui/src/chcanv.cpp:8852 gui/src/chcanv.cpp:9457
 msgid "For this leg the Great Circle route is "
-msgstr "Cho chặng này đường Great Circle là "
+msgstr "Ở chặng này, đi theo cung vòng lớn "
 
 #: gui/src/chcanv.cpp:8854 gui/src/chcanv.cpp:9459
 msgid ""
 " shorter than rhumbline.\n"
 "\n"
 msgstr ""
-" ngắn hơn rhumbline.\n"
+" ngắn hơn đường loxodromy.\n"
 "\n"
 
 #: gui/src/chcanv.cpp:8855 gui/src/chcanv.cpp:9460
 msgid "Would you like include the Great Circle routing points for this leg?"
-msgstr "Bạn có muốn bao gồm điểm định tuyến Great Circle cho chặng này?"
+msgstr "Bạn có muốn thêm các điểm chuyển hướng theo cung vòng lớn cho chặng này không?"
 
 #: gui/src/chcanv.cpp:9850 gui/src/chcanv.cpp:10124
 msgid "Replace this RoutePoint by the nearby Waypoint?"
-msgstr "Thay điểm tuyến này bằng điểm đường gần đó?"
+msgstr "Thay điểm tuyến này bằng điểm chuyển hướng gần đó?"
 
 #: gui/src/chcanv.cpp:9852 gui/src/chcanv.cpp:10126
 msgid "OpenCPN RoutePoint change"
@@ -4102,7 +4102,7 @@ msgstr "Chèn toàn bộ tuyến vào tuyến đang kéo?"
 
 #: gui/src/chcanv.cpp:9915 gui/src/chcanv.cpp:10188
 msgid "Do you really want to delete and replace this WayPoint"
-msgstr "Bạn có thực sự muốn xóa và thay thế điểm đường này"
+msgstr "Bạn có thực sự muốn xóa và thay thế điểm chuyển hướng này"
 
 #: gui/src/chcanv.cpp:9917 gui/src/chcanv.cpp:10190
 msgid "which has been created manually?"
@@ -4110,7 +4110,7 @@ msgstr "đã được tạo thủ công?"
 
 #: gui/src/chcanv.cpp:10787 gui/src/chcanv.cpp:10797 gui/src/font_mgr.cpp:541 gui/src/s57_query_dlg.cpp:102 gui/src/s57_query_dlg.cpp:290
 msgid "ObjectQuery"
-msgstr "Truy vấn đối tượng"
+msgstr "Tra cứu đối tượng"
 
 #: gui/src/chcanv.cpp:10953
 msgid "Mark Properties"
@@ -4125,32 +4125,32 @@ msgid ""
 "There is an existing waypoint at the same location as the one you are pasting. Would you like to merge the pasted data with it?\n"
 "\n"
 msgstr ""
-"Hiện có điểm trùng với vị trí bạn đang dán. Bạn có muốn trộn các dữ liệu dán với nó? \n"
+"Đã có một điểm chuyển hướng trùng vị trí với điểm bạn đang dán. Bạn có muốn gộp dữ liệu dán vào điểm đó không?\n"
 "\n"
 
 #: gui/src/chcanv.cpp:11047
 msgid "Answering 'No' will create a new waypoint at the same location."
-msgstr "Trả lời 'Không' sẽ tạo ra một điểm mới tại cùng một vị trí."
+msgstr "Chọn 'Không' sẽ tạo điểm chuyển hướng mới tại cùng vị trí."
 
 #: gui/src/chcanv.cpp:11048
 msgid "Merge waypoint?"
-msgstr "Trộn điểm?"
+msgstr "Gộp điểm chuyển hướng?"
 
 #: gui/src/chcanv.cpp:11114
 msgid ""
 "There are existing waypoints at the same location as some of the ones you are pasting. Would you like to just merge the pasted data into them?\n"
 "\n"
 msgstr ""
-"Hiện có nhiều điểm trùng với vị trí bạn đang dán. Bạn có muốn trộn tất cả các dữ liệu này?\n"
+"Đã có các điểm chuyển hướng trùng vị trí với một số điểm bạn đang dán. Bạn có muốn gộp dữ liệu dán vào các điểm đó không?\n"
 "\n"
 
 #: gui/src/chcanv.cpp:11117
 msgid "Answering 'No' will create all new waypoints for this route."
-msgstr "Trả lời 'Không' sẽ tạo ra tất cả các điểm mới cho lộ trình này."
+msgstr "Chọn 'Không' sẽ tạo toàn bộ điểm chuyển hướng mới cho tuyến hành trình này."
 
 #: gui/src/chcanv.cpp:11118
 msgid "Merge waypoints?"
-msgstr "Trộn điểm?"
+msgstr "Gộp các điểm chuyển hướng?"
 
 #: gui/src/chcanv.cpp:11647 gui/src/font_mgr.cpp:272 gui/src/font_mgr.cpp:542 gui/src/rollover_win.cpp:137 gui/src/rollover_win.cpp:304
 msgid "RouteLegInfoRollover"
@@ -4170,7 +4170,7 @@ msgstr "Mét"
 
 #: gui/src/chcanv.cpp:13142 gui/src/options.cpp:4430 gui/src/options.cpp:4644
 msgid "Fathoms"
-msgstr "Phút"
+msgstr "Sải"
 
 #: gui/src/chcanv.cpp:13145
 msgid "OverZoom"
@@ -4178,31 +4178,31 @@ msgstr "OverZoom"
 
 #: gui/src/chcanv.cpp:13496 gui/src/chcanv.cpp:13497 gui/src/font_mgr.cpp:276 gui/src/font_mgr.cpp:543
 msgid "ExtendedTideIcon"
-msgstr "Biểu tượng thủy triều mở rộng"
+msgstr "ExtendedTideIcon"
 
 #: gui/src/chcanv.cpp:13799 gui/src/chcanv.cpp:13800 gui/src/font_mgr.cpp:544
 msgid "CurrentValue"
-msgstr "Giá trị hiện tại"
+msgstr "CurrentValue"
 
 #: gui/src/chcanv.cpp:14040 gui/src/ocpn_frame.cpp:1039
 msgid "AIS Target Query"
-msgstr "Truy vấn AIS mục tiêu"
+msgstr "Tra cứu mục tiêu AIS"
 
 #: gui/src/chcanv.cpp:14283
 msgid "Show all AIS Targets"
-msgstr "Hiển thị tất cả đối tượng AIS"
+msgstr "Hiện tất cả mục tiêu AIS"
 
 #: gui/src/chcanv.cpp:14284 gui/src/ocpn_frame.cpp:3678
 msgid "Attenuate less critical AIS targets"
-msgstr "Giảm chức năng phán đoán AIS mục tiêu"
+msgstr "Làm mờ mục tiêu AIS ít nguy hiểm"
 
 #: gui/src/chcanv.cpp:14285
 msgid "Hide AIS Targets"
-msgstr "Ẩn AIS mục tiêu"
+msgstr "Ẩn mục tiêu AIS"
 
 #: gui/src/chcanv.cpp:14907
 msgid "Show This Chart"
-msgstr "Hiển thị hải đồ này"
+msgstr "Hiện hải đồ này"
 
 #: gui/src/chcanv.cpp:14912
 msgid "Hide This Chart"
@@ -4210,11 +4210,11 @@ msgstr "Ẩn hải đồ này"
 
 #: gui/src/cm93.cpp:6221
 msgid "OpenCPN CM93 Cell Offset Adjustments"
-msgstr "Ô OpenCPN CM93 điều chỉnh bù"
+msgstr "Hiệu chỉnh độ lệch ô hải đồ CM93"
 
 #: gui/src/cm93.cpp:6250
 msgid "Cell"
-msgstr "Mảnh"
+msgstr "Ô hải đồ"
 
 #: gui/src/cm93.cpp:6253
 msgid "M_COVR ID"
@@ -4234,11 +4234,11 @@ msgstr "wgsoy"
 
 #: gui/src/cm93.cpp:6269 gui/src/cm93.cpp:6283
 msgid "User X Offset"
-msgstr "Người dùng X bù"
+msgstr "Hiệu chỉnh X"
 
 #: gui/src/cm93.cpp:6273 gui/src/cm93.cpp:6297
 msgid "User Y Offset"
-msgstr "Người dùng Y bù"
+msgstr "Hiệu chỉnh Y"
 
 #: gui/src/cm93.cpp:6283 gui/src/cm93.cpp:6297 gui/src/options.cpp:3494 gui/src/options.cpp:3504 gui/src/options.cpp:3514 gui/src/options.cpp:3709 gui/src/options.cpp:3718 gui/src/options.cpp:3727 gui/src/options.cpp:6781
 msgid "meters"
@@ -4263,11 +4263,11 @@ msgstr "Chặng này"
 
 #: gui/src/concanv.cpp:98 gui/src/concanv.cpp:102 gui/src/concanv.cpp:106 gui/src/concanv.cpp:110 gui/src/concanv.cpp:114 gui/src/concanv.cpp:497 gui/src/concanv.cpp:501 gui/src/concanv.cpp:505 gui/src/concanv.cpp:509 gui/src/concanv.cpp:513 gui/src/concanv.cpp:974 gui/src/font_mgr.cpp:266 gui/src/font_mgr.cpp:545
 msgid "Console Legend"
-msgstr "Bảng điều khiển huyền thoại"
+msgstr "Chú thích bảng điều khiển"
 
 #: gui/src/concanv.cpp:98 gui/src/concanv.cpp:102 gui/src/concanv.cpp:106 gui/src/concanv.cpp:110 gui/src/concanv.cpp:114 gui/src/concanv.cpp:497 gui/src/concanv.cpp:501 gui/src/concanv.cpp:505 gui/src/concanv.cpp:509 gui/src/concanv.cpp:513 gui/src/concanv.cpp:975 gui/src/font_mgr.cpp:268 gui/src/font_mgr.cpp:546
 msgid "Console Value"
-msgstr "Giá trị điều khiển"
+msgstr "Giá trị bảng điều khiển"
 
 #: gui/src/concanv.cpp:195 gui/src/concanv.cpp:595
 msgid "Full Route"
@@ -4275,15 +4275,15 @@ msgstr "Toàn tuyến"
 
 #: gui/src/concanv.cpp:197 gui/src/concanv.cpp:597
 msgid "Show Highway"
-msgstr "Hiển thị đường cao tốc"
+msgstr "Hiện dải dẫn đường (Highway)"
 
 #: gui/src/concanv.cpp:331 gui/src/concanv.cpp:740
 msgid "XTE         L"
-msgstr "XTE L"
+msgstr "XTE         T"
 
 #: gui/src/concanv.cpp:333 gui/src/concanv.cpp:742
 msgid "XTE         R"
-msgstr "XTE R"
+msgstr "XTE         P"
 
 #: gui/src/concanv.cpp:347 gui/src/concanv.cpp:406 gui/src/concanv.cpp:756 gui/src/concanv.cpp:815
 msgid "TTG  @VMG"
@@ -4579,7 +4579,7 @@ msgstr "Xóa tất cả"
 
 #: gui/src/connection_edit.cpp:2385 gui/src/options.cpp:3880 gui/src/route_prop_dlg.cpp:496 gui/src/track_prop_dlg.cpp:945
 msgid "Add"
-msgstr "Thêm mới"
+msgstr "Thêm"
 
 #: gui/src/connection_edit.cpp:2500
 msgid ""
@@ -4636,12 +4636,12 @@ msgid ""
 "the only transmitted messages.\n"
 msgstr ""
 "\n"
-"Thông thường OpenCPN gửi câu RMB (khoảng cách và hướng tới điểm đường\n"
+"Thông thường OpenCPN gửi câu RMB (khoảng cách và hướng tới điểm chuyển hướng\n"
 "v.v.) và RMC (vị trí, hướng v.v.) khi có\n"
-"điểm đường đang hoạt động. Talker ID mặc định là EC.\n"
+"điểm chuyển hướng đang hoạt động. Talker ID mặc định là EC.\n"
 "\n"
 "Trong một số trường hợp các bản tin này (ECRMB và ECRMC) cũng cần\n"
-"ngay cả khi không có điểm đường hoạt động. Tùy chọn này cho phép điều đó.\n"
+"ngay cả khi không có điểm chuyển hướng hoạt động. Tùy chọn này cho phép điều đó.\n"
 "\n"
 "Rõ ràng, tùy chọn này có rủi ro với tàu có\n"
 "lái tự động không được gài thủ công -- các bản tin RMB \"giả\"\n"
@@ -4709,7 +4709,7 @@ msgstr "Xóa kết nối?"
 
 #: gui/src/connections_dlg.cpp:817 gui/src/options.cpp:3975
 msgid "General"
-msgstr "Tổng quan"
+msgstr "Chung"
 
 #: gui/src/connections_dlg.cpp:835
 msgid "Adjust Nav data priorities..."
@@ -5105,11 +5105,11 @@ msgstr "TideCurrentGraphRollover"
 
 #: gui/src/font_mgr.cpp:551 gui/src/tooltip.cpp:147 gui/src/tooltip.cpp:167
 msgid "ToolTips"
-msgstr "Chú giải"
+msgstr "Chú thích nhanh"
 
 #: gui/src/gl_chart_canvas.cpp:4513
 msgid "Waiting for raster chart compression thread exit."
-msgstr "Chờ hải đồ raster nén thoát."
+msgstr "Đang chờ tiến trình nén hải đồ raster kết thúc."
 
 #: gui/src/gl_texture_mgr.cpp:1434
 msgid "OpenCPN Compressed Cache Update"
@@ -5118,7 +5118,7 @@ msgstr "Cập nhật bộ đệm nén OpenCPN"
 #: gui/src/gl_texture_mgr.cpp:1471 gui/src/ocpn_frame.cpp:7492
 #, c-format
 msgid "Distance from Ownship:  %4.0f NMi"
-msgstr "Khoảng cách từ tàu riêng: %4.0f NMi"
+msgstr "Khoảng cách từ tàu mình:  %4.0f hải lý"
 
 #: gui/src/go_to_position_dlg.cpp:122 gui/src/mark_info.cpp:347 gui/src/route_prop_dlg.cpp:390 gui/src/track_prop_dlg.cpp:309
 msgid "Latitude"
@@ -5234,15 +5234,15 @@ msgstr "Tuyến OpenCPN"
 
 #: gui/src/kml.cpp:510
 msgid "OpenCPN Track"
-msgstr "Lộ trình OpenCPN"
+msgstr "Vết tàu OpenCPN"
 
 #: gui/src/kml.cpp:559
 msgid "OpenCPN Waypoint"
-msgstr "Điểm OpenCPN"
+msgstr "Điểm chuyển hướng OpenCPN"
 
 #: gui/src/kml.cpp:630
 msgid "Choose Format for Copy"
-msgstr "Chọn định dạng cho các bản sao"
+msgstr "Chọn định dạng sao chép"
 
 #: gui/src/kml.cpp:638
 msgid "KML Standard (Google Earth and others)"
@@ -5250,7 +5250,7 @@ msgstr "Chuẩn KML (Google Earth và những phần mềm khác)"
 
 #: gui/src/kml.cpp:642
 msgid "KML with extended waypoint data (QtVlm)"
-msgstr "Các tệp KML với dữ liệu tọa độ điểm mở rộng  (QtVlm)"
+msgstr "KML kèm dữ liệu mở rộng của điểm chuyển hướng (QtVlm)"
 
 #: gui/src/link_prop_dlg.cpp:47
 msgid "Link"
@@ -5266,11 +5266,11 @@ msgstr "URL"
 
 #: gui/src/link_prop_dlg.cpp:67
 msgid "Local file..."
-msgstr "Tệp cục bộ..."
+msgstr "Tệp trên máy..."
 
 #: gui/src/link_prop_dlg.cpp:122
 msgid "Choose a file"
-msgstr "Chọn một tập tin"
+msgstr "Chọn tệp"
 
 #: gui/src/link_prop_dlg.cpp:133
 msgid "Link not complete, can't be saved."
@@ -5370,11 +5370,11 @@ msgstr "Cơ bản"
 
 #: gui/src/mark_info.cpp:306
 msgid "This waypoint is part of a layer and can't be edited"
-msgstr "Điểm đường này thuộc một lớp và không thể sửa"
+msgstr "Điểm chuyển hướng này thuộc một lớp và không thể sửa"
 
 #: gui/src/mark_info.cpp:323 gui/src/mark_info.cpp:492
 msgid "Show waypoint name"
-msgstr "Hiện tên điểm đường"
+msgstr "Hiện tên điểm chuyển hướng"
 
 #: gui/src/mark_info.cpp:336 gui/src/options.cpp:2217 gui/src/options.cpp:2280
 msgid "Combo!"
@@ -5390,7 +5390,7 @@ msgstr "Liên kết"
 
 #: gui/src/mark_info.cpp:397 gui/src/mark_info.cpp:1082 gui/src/mark_info.cpp:1124 gui/src/options.cpp:1111 gui/src/route_prop_dlg.cpp:471 gui/src/route_prop_dlg.cpp:501 gui/src/track_prop_dlg.cpp:919 gui/src/track_prop_dlg.cpp:949
 msgid "Edit"
-msgstr "Chỉnh sửa"
+msgstr "Sửa"
 
 #: gui/src/mark_info.cpp:402 gui/src/mark_info.cpp:409 gui/src/route_prop_dlg.cpp:476 gui/src/route_prop_dlg.cpp:520 gui/src/track_prop_dlg.cpp:923
 msgid "Add new"
@@ -5450,7 +5450,7 @@ msgstr "Trạm thủy triều"
 
 #: gui/src/mark_info.cpp:583
 msgid "Associate this waypoint with a tide station to quickly access tide predictions. Select from nearby stations or leave empty for no association."
-msgstr "Gắn điểm đường này với một trạm thủy triều để xem nhanh dự báo thủy triều. Chọn trạm gần đó hoặc để trống nếu không gắn."
+msgstr "Gắn điểm chuyển hướng này với một trạm thủy triều để xem nhanh dự báo thủy triều. Chọn trạm gần đó hoặc để trống nếu không gắn."
 
 #: gui/src/mark_info.cpp:594
 msgid "Arrival Radius"
@@ -5458,7 +5458,7 @@ msgstr "Bán kính đến"
 
 #: gui/src/mark_info.cpp:601
 msgid "Distance from the waypoint at which OpenCPN will consider the waypoint reached. Used for automatic waypoint advancement during active navigation."
-msgstr "Khoảng cách tới điểm đường mà OpenCPN coi là đã đến điểm. Dùng để tự động chuyển điểm đường khi đang dẫn đường."
+msgstr "Khoảng cách tới điểm chuyển hướng mà OpenCPN coi là đã đến điểm. Dùng để tự động chuyển điểm chuyển hướng khi đang dẫn đường."
 
 #: gui/src/mark_info.cpp:613
 msgid "Planned Speed"
@@ -5470,9 +5470,9 @@ msgid ""
 "\n"
 "If left blank, the route's default speed will be used for this leg. Individual waypoint speeds override the route-level speed setting."
 msgstr ""
-"Nhập tốc độ tàu dự kiến cho chặng SAU điểm đường này. Tốc độ này dùng khi đi TỪ điểm đường này TỚI điểm kế tiếp trong tuyến. Giá trị dùng để tính thời gian dự kiến đến điểm kế tiếp dựa trên ETD tại điểm này.\n"
+"Nhập tốc độ tàu dự kiến cho chặng SAU điểm chuyển hướng này. Tốc độ này dùng khi đi TỪ điểm chuyển hướng này TỚI điểm kế tiếp trong tuyến. Giá trị dùng để tính thời gian dự kiến đến điểm kế tiếp dựa trên ETD tại điểm này.\n"
 "\n"
-"Nếu để trống, tốc độ mặc định của tuyến sẽ được dùng cho chặng này. Tốc độ riêng của từng điểm đường sẽ ghi đè tốc độ của tuyến."
+"Nếu để trống, tốc độ mặc định của tuyến sẽ được dùng cho chặng này. Tốc độ riêng của từng điểm chuyển hướng sẽ ghi đè tốc độ của tuyến."
 
 #: gui/src/mark_info.cpp:636 gui/src/mark_info.cpp:1527 gui/src/route_printout.cpp:102 gui/src/route_prop_dlg.cpp:422
 msgid "ETD"
@@ -5483,8 +5483,8 @@ msgid ""
 "Enable to manually set a planned departure time (ETD) for this waypoint.\n"
 "When checked, the specified date and time will be used instead of the automatically calculated ETD. This affects ETA calculations for subsequent waypoints in the route."
 msgstr ""
-"Bật để tự đặt thời gian rời dự kiến (ETD) cho điểm đường này.\n"
-"Khi chọn, ngày giờ chỉ định sẽ được dùng thay cho ETD tính tự động. Điều này ảnh hưởng tới việc tính ETA cho các điểm đường tiếp theo trong tuyến."
+"Bật để tự đặt thời gian rời dự kiến (ETD) cho điểm chuyển hướng này.\n"
+"Khi chọn, ngày giờ chỉ định sẽ được dùng thay cho ETD tính tự động. Điều này ảnh hưởng tới việc tính ETA cho các điểm chuyển hướng tiếp theo trong tuyến."
 
 #: gui/src/mark_info.cpp:654
 msgid ""
@@ -5492,8 +5492,8 @@ msgid ""
 "Used together with the time control to calculate arrival times at subsequent waypoints.\n"
 "ETD information is only used for route planning and does not affect navigation."
 msgstr ""
-"Chọn ngày rời dự kiến (ETD) cho điểm đường này.\n"
-"Dùng cùng ô chọn giờ để tính thời gian đến các điểm đường tiếp theo.\n"
+"Chọn ngày rời dự kiến (ETD) cho điểm chuyển hướng này.\n"
+"Dùng cùng ô chọn giờ để tính thời gian đến các điểm chuyển hướng tiếp theo.\n"
 "Thông tin ETD chỉ dùng để lập kế hoạch tuyến, không ảnh hưởng tới dẫn đường."
 
 #: gui/src/mark_info.cpp:1084 gui/src/mark_info.cpp:1133
@@ -5525,8 +5525,8 @@ msgid ""
 "Check which properties of current waypoint\n"
 " should be set as default for NEW waypoints."
 msgstr ""
-"Chọn các thuộc tính của điểm đường hiện tại\n"
-" sẽ được đặt làm mặc định cho điểm đường MỚI."
+"Chọn các thuộc tính của điểm chuyển hướng hiện tại\n"
+" sẽ được đặt làm mặc định cho điểm chuyển hướng MỚI."
 
 #: gui/src/mark_info.cpp:1791 gui/src/mark_info.cpp:1811
 msgid "Do use"
@@ -5538,7 +5538,7 @@ msgstr "Không dùng"
 
 #: gui/src/mark_info.cpp:1794
 msgid "Show Waypoint Name"
-msgstr "Hiện tên điểm đường"
+msgstr "Hiện tên điểm chuyển hướng"
 
 #: gui/src/mark_info.cpp:1825
 msgid "Arrival radius"
@@ -5599,15 +5599,15 @@ msgstr "Nhập tệp GPX"
 
 #: gui/src/navutil.cpp:1419 gui/src/navutil.cpp:2803 gui/src/options.cpp:835 gui/src/options.cpp:1061
 msgid "Persistent"
-msgstr "Liên tục"
+msgstr "Lưu lâu dài"
 
 #: gui/src/navutil.cpp:2462 gui/src/navutil.cpp:2619
 msgid "Export GPX file"
-msgstr "Xuất tập tin GPX"
+msgstr "Xuất tệp GPX"
 
 #: gui/src/navutil.cpp:2471 gui/src/navutil.cpp:2495
 msgid "Overwrite existing file?"
-msgstr "Ghi đè tập tin hiện có ?"
+msgstr "Ghi đè tệp đã có?"
 
 #: gui/src/navutil.cpp:2488
 msgid "Backup"
@@ -5615,7 +5615,7 @@ msgstr "Sao lưu"
 
 #: gui/src/navutil.cpp:2687 gui/src/navutil.cpp:2724
 msgid "Import GPX file"
-msgstr "Nhập tập tin GPX "
+msgstr "Nhập tệp GPX"
 
 #: gui/src/navutil.cpp:2803
 msgid "Temporary"
@@ -5623,7 +5623,7 @@ msgstr "Tạm thời"
 
 #: gui/src/navutil.cpp:2838
 msgid "duplicate waypoints detected during import and ignored."
-msgstr "điểm đường trùng lặp được phát hiện khi nhập và đã bỏ qua."
+msgstr "điểm chuyển hướng trùng lặp được phát hiện khi nhập và đã bỏ qua."
 
 #: gui/src/notification_manager_gui.cpp:133
 msgid "Repeat:"
@@ -5675,7 +5675,7 @@ msgstr "Đồng ý"
 
 #: gui/src/ocpn_app.cpp:557
 msgid "Cannot load route or waypoint file: "
-msgstr "Không thể nạp tệp tuyến hoặc điểm đường: "
+msgstr "Không thể nạp tệp tuyến hoặc điểm chuyển hướng: "
 
 #: gui/src/ocpn_app.cpp:815
 msgid ""
@@ -5842,7 +5842,7 @@ msgid ""
 "Do you instead want to stop Persistent tracking for this target?"
 msgstr ""
 "Mục tiêu AIS này đang bật Theo dõi liên tục trong thuộc tính MMSI\n"
-"Vì vậy việc ghi lộ trình liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
+"Vì vậy việc ghi vết tàu liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
 "\n"
 "Bạn có muốn dừng Theo dõi liên tục cho mục tiêu này không?"
 
@@ -5872,7 +5872,7 @@ msgstr "Cập nhật hải đồ OpenCPN"
 
 #: gui/src/ocpn_frame.cpp:1659
 msgid "Anchorage created "
-msgstr "Chỗ neo đậu đã được tạo "
+msgstr "Đã tạo điểm neo "
 
 #: gui/src/ocpn_frame.cpp:2661 gui/src/ocpn_frame.cpp:2786
 msgid "Show Toolbar"
@@ -5912,15 +5912,15 @@ msgstr "  Vị trí: "
 
 #: gui/src/ocpn_frame.cpp:3147 gui/src/ocpn_frame.cpp:6952
 msgid "Disable Tracking"
-msgstr "Tắt ghi lộ trình"
+msgstr "Tắt ghi vết tàu"
 
 #: gui/src/ocpn_frame.cpp:3220 gui/src/ocpn_frame.cpp:3589 gui/src/ocpn_frame.cpp:6898
 msgid "Enable Tracking"
-msgstr "Bật theo dõi"
+msgstr "Bật ghi vết tàu"
 
 #: gui/src/ocpn_frame.cpp:3588
 msgid "Auto Follow"
-msgstr "Tự động theo dõi"
+msgstr "Tự động theo tàu"
 
 #: gui/src/ocpn_frame.cpp:3593
 msgid "Head Up Mode"
@@ -5948,7 +5948,7 @@ msgstr "Hiển thị thanh hải đồ"
 
 #: gui/src/ocpn_frame.cpp:3631 gui/src/ocpn_frame.cpp:3644
 msgid "Show ENC text"
-msgstr "Hiển thị chữ ENC"
+msgstr "Hiện chữ ENC"
 
 #: gui/src/ocpn_frame.cpp:3633 gui/src/ocpn_frame.cpp:3646
 msgid "Show ENC Lights"
@@ -5976,7 +5976,7 @@ msgstr "Hiển thị thủy triều"
 
 #: gui/src/ocpn_frame.cpp:3662 gui/src/ocpn_frame.cpp:3665 gui/src/ocpn_frame.cpp:6903
 msgid "Change Color Scheme"
-msgstr "Thay đổi màu lược đồ"
+msgstr "Đổi chế độ màu ngày/đêm"
 
 #: gui/src/ocpn_frame.cpp:3673
 msgid "&View"
@@ -5984,7 +5984,7 @@ msgstr "&Xem"
 
 #: gui/src/ocpn_frame.cpp:3676
 msgid "Show AIS Targets"
-msgstr "Hiển thị AIS mục tiêu"
+msgstr "Hiện mục tiêu AIS"
 
 #: gui/src/ocpn_frame.cpp:3681
 msgid "Hide Moored AIS Targets"
@@ -5992,7 +5992,7 @@ msgstr "Ẩn mục tiêu AIS đang buộc cầu"
 
 #: gui/src/ocpn_frame.cpp:3682
 msgid "Show AIS Target Tracks"
-msgstr "Hiện lộ trình mục tiêu AIS"
+msgstr "Hiện vết tàu mục tiêu AIS"
 
 #: gui/src/ocpn_frame.cpp:3683
 msgid "Show CPA Alert Dialogs"
@@ -6020,7 +6020,7 @@ msgstr "Quản lý Tuyến && Điểm đánh dấu..."
 
 #: gui/src/ocpn_frame.cpp:3713 gui/src/ocpn_frame.cpp:6886
 msgid "Create Route"
-msgstr "Tạo tuyến đường"
+msgstr "Tạo tuyến hành trình"
 
 #: gui/src/ocpn_frame.cpp:3716
 msgid "Drop Mark at Boat"
@@ -6032,7 +6032,7 @@ msgstr "Thả điểm đánh dấu tại con trỏ"
 
 #: gui/src/ocpn_frame.cpp:3723 gui/src/ocpn_frame.cpp:3730 gui/src/ocpn_frame.cpp:6930
 msgid "Drop MOB Marker"
-msgstr "Thả đánh dấu MOB"
+msgstr "Thả điểm MOB"
 
 #: gui/src/ocpn_frame.cpp:3727 gui/src/pluginmanager.cpp:3004 gui/src/pluginmanager.cpp:3025
 msgid "Preferences"
@@ -6072,7 +6072,7 @@ msgstr "Chế độ xoay"
 
 #: gui/src/ocpn_frame.cpp:6318 gui/src/ocpn_frame.cpp:6375 gui/src/routemanagerdialog.cpp:1286
 msgid "(Unnamed Route)"
-msgstr "(Lô trình không tên)"
+msgstr "(Tuyến hành trình chưa đặt tên)"
 
 #: gui/src/ocpn_frame.cpp:6537 gui/src/ocpn_frame.cpp:6595
 msgid "AIS MAN OVERBOARD"
@@ -6080,7 +6080,7 @@ msgstr "AIS NGƯỜI RƠI XUỐNG BIỂN"
 
 #: gui/src/ocpn_frame.cpp:6557 gui/src/options.cpp:1886
 msgid "Own ship"
-msgstr "Tàu của tôi"
+msgstr "Tàu mình"
 
 #: gui/src/ocpn_frame.cpp:6569
 msgid "Temporary AISMOB Route"
@@ -6088,7 +6088,7 @@ msgstr "Tuyến AISMOB tạm thời"
 
 #: gui/src/ocpn_frame.cpp:6570
 msgid "Present own ship"
-msgstr "Tàu mình hiện tại"
+msgstr "Vị trí tàu mình hiện tại"
 
 #: gui/src/ocpn_frame.cpp:6598 gui/src/ocpn_frame.cpp:6639
 msgid "  Ownship Position: "
@@ -6104,7 +6104,7 @@ msgstr "CẬP NHẬT AIS NGƯỜI RƠI XUỐNG BIỂN"
 
 #: gui/src/ocpn_frame.cpp:6892 gui/src/routemanagerdialog.cpp:312
 msgid "Route & Mark Manager"
-msgstr "Quản lý lộ trình & đánh dấu"
+msgstr "Quản lý tuyến hành trình & điểm đánh dấu"
 
 #: gui/src/ocpn_frame.cpp:6916
 msgid "Print Chart"
@@ -6182,15 +6182,15 @@ msgstr "Đặt tên cho tàu hoặc thiết bị này. Nếu được chỉ đ�
 
 #: gui/src/options.cpp:811
 msgid "Tracking"
-msgstr "Theo dõi"
+msgstr "Ghi vết"
 
 #: gui/src/options.cpp:812
 msgid "Control how tracks are created for this MMSI"
-msgstr "Điều khiển cách tạo lộ trình cho MMSI này"
+msgstr "Điều khiển cách tạo vết tàu cho MMSI này"
 
 #: gui/src/options.cpp:818
 msgid "Default tracking"
-msgstr "Theo dõi mặc định"
+msgstr "Ghi vết mặc định"
 
 #: gui/src/options.cpp:821
 msgid "Use the global tracking settings for this vessel"
@@ -6198,23 +6198,23 @@ msgstr "Dùng cài đặt theo dõi chung cho tàu này"
 
 #: gui/src/options.cpp:825
 msgid "Always track"
-msgstr "Luôn luôn theo dõi"
+msgstr "Luôn ghi vết"
 
 #: gui/src/options.cpp:827
 msgid "Always create a track for this vessel, regardless of global settings"
-msgstr "Luôn tạo lộ trình cho tàu này, bất kể cài đặt chung"
+msgstr "Luôn tạo vết tàu cho tàu này, bất kể cài đặt chung"
 
 #: gui/src/options.cpp:830
 msgid " Never track"
-msgstr " Không bao giờ theo dõi"
+msgstr " Không ghi vết"
 
 #: gui/src/options.cpp:832
 msgid "Never create a track for this vessel, regardless of global settings"
-msgstr "Không bao giờ tạo lộ trình cho tàu này, bất kể cài đặt chung"
+msgstr "Không bao giờ tạo vết tàu cho tàu này, bất kể cài đặt chung"
 
 #: gui/src/options.cpp:837
 msgid "Save this vessel's track between OpenCPN sessions. Useful for vessels you want to monitor continuously over time."
-msgstr "Lưu lộ trình của tàu này giữa các phiên OpenCPN. Hữu ích cho tàu bạn muốn theo dõi liên tục theo thời gian."
+msgstr "Lưu vết tàu của tàu này giữa các phiên OpenCPN. Hữu ích cho tàu bạn muốn theo dõi liên tục theo thời gian."
 
 #: gui/src/options.cpp:844
 msgid "Ignore this MMSI"
@@ -6226,7 +6226,7 @@ msgstr "Khi chọn, dữ liệu AIS của MMSI này sẽ bị bỏ qua và tàu 
 
 #: gui/src/options.cpp:853
 msgid "Handle this MMSI as SART/PLB(AIS) MOB."
-msgstr "Điều chỉnh MMSI này như SART/PLB(AIS) MOB."
+msgstr "Xử lý MMSI này như thiết bị MOB SART/PLB (AIS)."
 
 #: gui/src/options.cpp:855
 msgid "When checked, OpenCPN will display a special icon for this device, sound a distinctive alarm, and automatically create a temporary MOB route from your vessel to this device in emergency. For crew safety devices, you can assign the crew member's name using the Name field above for quick identification."
@@ -6234,7 +6234,7 @@ msgstr "Khi chọn, OpenCPN sẽ hiện biểu tượng đặc biệt cho thiế
 
 #: gui/src/options.cpp:863
 msgid "Convert AIVDM to AIVDO for this MMSI"
-msgstr "Chuyển đổi AIVDM sang AIVDO cho MMSI"
+msgstr "Chuyển AIVDM sang AIVDO cho MMSI này"
 
 #: gui/src/options.cpp:865
 msgid "When checked, converts AIS messages for this vessel from AIVDM (other vessel) to AIVDO (own vessel) format."
@@ -6242,7 +6242,7 @@ msgstr "Khi chọn, chuyển bản tin AIS của tàu này từ định dạng A
 
 #: gui/src/options.cpp:870
 msgid "This MMSI is my Follower - No CPA Alert"
-msgstr "MMSI này là đối tượng theo dõi của tôi - Không CPA cảnh báo"
+msgstr "MMSI này là tàu đi theo tàu mình - Không cảnh báo CPA"
 
 #: gui/src/options.cpp:872
 msgid "When checked, disables CPA (Closest Point of Approach) alerts for this vessel as it's considered intentionally following your vessel. Follower vessels are displayed with a special own-ship style icon."
@@ -6253,8 +6253,8 @@ msgid ""
 "An MMSI Id is generally a number of nine digits.\n"
 "Please check your entries and cancel if necessary."
 msgstr ""
-"Một MMSI Id nói chung là một số 9 chữ số. \n"
-"Xin hãy kiểm tra các mục của bạn và hủy bỏ nếu cần thiết."
+"Số MMSI thường gồm 9 chữ số.\n"
+"Vui lòng kiểm tra lại và hủy nếu cần."
 
 #: gui/src/options.cpp:1053 gui/src/routemanagerdialog.cpp:2414 gui/src/routemanagerdialog.cpp:2614
 msgid "Always"
@@ -6274,7 +6274,7 @@ msgstr "Thuộc tính MMSI"
 
 #: gui/src/options.cpp:1208
 msgid "Track Mode"
-msgstr "Chế độ ghi đường đi"
+msgstr "Chế độ ghi vết"
 
 #: gui/src/options.cpp:1210
 msgid "Ignore"
@@ -6286,7 +6286,7 @@ msgstr "MOB"
 
 #: gui/src/options.cpp:1213
 msgid "VDM->VDO"
-msgstr "VDM-> VDO"
+msgstr "VDM->VDO"
 
 #: gui/src/options.cpp:1215
 msgid "Ship name"
@@ -6294,7 +6294,7 @@ msgstr "Tên tàu"
 
 #: gui/src/options.cpp:1217
 msgid "Follower"
-msgstr "Người theo dõi"
+msgstr "Tàu đi theo"
 
 #: gui/src/options.cpp:1222
 msgid "New..."
@@ -6302,7 +6302,7 @@ msgstr "Mới..."
 
 #: gui/src/options.cpp:1245
 msgid "Add MMSI Properties"
-msgstr "Thêm các thuộc tính MMSI"
+msgstr "Thêm thuộc tính MMSI"
 
 #: gui/src/options.cpp:1698 gui/src/options.cpp:2000 gui/src/options.cpp:2180
 msgid "Nautical miles"
@@ -6310,7 +6310,7 @@ msgstr "Hải lý"
 
 #: gui/src/options.cpp:1699
 msgid "Statute miles"
-msgstr "Quy chế dặm"
+msgstr "Dặm Anh"
 
 #: gui/src/options.cpp:1700 gui/src/options.cpp:2000 gui/src/options.cpp:2180
 msgid "Kilometers"
@@ -6372,11 +6372,11 @@ msgstr "NMEA"
 
 #: gui/src/options.cpp:1903
 msgid "COG Predictor Length (min)"
-msgstr "Dự đoán độ dài COG (min)"
+msgstr "Độ dài vector COG (phút)"
 
 #: gui/src/options.cpp:1910
 msgid "Heading Predictor Length (NMi)"
-msgstr "Dự đoán độ dài điểm đến (NMi)"
+msgstr "Độ dài vạch hướng mũi tàu (hải lý)"
 
 #: gui/src/options.cpp:1917
 msgid "Ship Icon Type"
@@ -6384,19 +6384,19 @@ msgstr "Loại biểu tượng tàu"
 
 #: gui/src/options.cpp:1920
 msgid "Real Scale Bitmap"
-msgstr "Ảnh bitmap tỉ lệ thực"
+msgstr "Ảnh bitmap theo tỷ lệ thật"
 
 #: gui/src/options.cpp:1921
 msgid "Real Scale Vector"
-msgstr "Ảnh vector tỉ lệ thực"
+msgstr "Vector theo tỷ lệ thật"
 
 #: gui/src/options.cpp:1936
 msgid "Length Over All (m)"
-msgstr "Chiều dài (m)"
+msgstr "Chiều dài toàn bộ LOA (m)"
 
 #: gui/src/options.cpp:1942
 msgid "Width Over All (m)"
-msgstr "Chiều rộng (m)"
+msgstr "Chiều rộng toàn bộ (m)"
 
 #: gui/src/options.cpp:1948
 msgid "GPS Offset from Bow (m)"
@@ -6408,7 +6408,7 @@ msgstr "Khoảng cách GPS từ giữa tàu (m)"
 
 #: gui/src/options.cpp:1960
 msgid "Minimum Screen Size (mm)"
-msgstr "Kích thước màn hình tối thiểu (mm)"
+msgstr "Kích thước tối thiểu trên màn hình (mm)"
 
 #: gui/src/options.cpp:1972
 msgid "Show range rings"
@@ -6432,15 +6432,15 @@ msgstr "Màu vòng cự ly"
 
 #: gui/src/options.cpp:2023
 msgid "Show direction to Active Waypoint"
-msgstr "Hiện hướng tới điểm đường đang hoạt động"
+msgstr "Hiện hướng tới điểm chuyển hướng đang hoạt động"
 
 #: gui/src/options.cpp:2028 gui/src/route_prop_dlg.cpp:291 gui/src/track_prop_dlg.cpp:503 gui/src/track_prop_dlg.cpp:752
 msgid "Style"
-msgstr "Giao diện"
+msgstr "Kiểu"
 
 #: gui/src/options.cpp:2032 gui/src/route_prop_dlg.cpp:296 gui/src/track_prop_dlg.cpp:508 gui/src/track_prop_dlg.cpp:757
 msgid "Solid"
-msgstr "Khối"
+msgstr "Liền"
 
 #: gui/src/options.cpp:2032 gui/src/route_prop_dlg.cpp:296 gui/src/track_prop_dlg.cpp:508 gui/src/track_prop_dlg.cpp:757
 msgid "Dot"
@@ -6500,7 +6500,7 @@ msgstr "Đỏ"
 
 #: gui/src/options.cpp:2049 gui/src/route_prop_dlg.cpp:276 gui/src/track_prop_dlg.cpp:492 gui/src/track_prop_dlg.cpp:743
 msgid "Green"
-msgstr "Xanh"
+msgstr "Xanh lục"
 
 #: gui/src/options.cpp:2050 gui/src/route_prop_dlg.cpp:277 gui/src/track_prop_dlg.cpp:493 gui/src/track_prop_dlg.cpp:744
 msgid "Yellow"
@@ -6512,11 +6512,11 @@ msgstr "Xanh dương"
 
 #: gui/src/options.cpp:2050 gui/src/route_prop_dlg.cpp:277 gui/src/track_prop_dlg.cpp:493 gui/src/track_prop_dlg.cpp:744
 msgid "Magenta"
-msgstr "Đỏ tươi"
+msgstr "Đỏ tím"
 
 #: gui/src/options.cpp:2050 gui/src/route_prop_dlg.cpp:277 gui/src/track_prop_dlg.cpp:493 gui/src/track_prop_dlg.cpp:744
 msgid "Cyan"
-msgstr "Lục lam"
+msgstr "Xanh lơ"
 
 #: gui/src/options.cpp:2051 gui/src/route_prop_dlg.cpp:278 gui/src/track_prop_dlg.cpp:494 gui/src/track_prop_dlg.cpp:745
 msgid "White"
@@ -6532,15 +6532,15 @@ msgstr "MMSI tàu mình. (Nếu có) Chín chữ số"
 
 #: gui/src/options.cpp:2089 gui/src/routemanagerdialog.cpp:541
 msgid "Tracks"
-msgstr "Lộ trình"
+msgstr "Vết tàu"
 
 #: gui/src/options.cpp:2095
 msgid "Automatic Daily Tracks at midnight"
-msgstr "Tự động theo dõi hàng ngày lúc nửa đêm"
+msgstr "Tự động tách vết tàu theo ngày lúc nửa đêm"
 
 #: gui/src/options.cpp:2103
 msgid "Automatic Daily Tracks at"
-msgstr "Tự động hàng ngày theo dõi tại"
+msgstr "Tự động tách vết tàu theo ngày lúc"
 
 #: gui/src/options.cpp:2120
 msgid "Computer"
@@ -6548,7 +6548,7 @@ msgstr "Máy tính"
 
 #: gui/src/options.cpp:2145
 msgid "Highlight Tracks"
-msgstr "Tô màu lộ trình"
+msgstr "Tô sáng vết tàu"
 
 #: gui/src/options.cpp:2149
 msgid "Highlight Color"
@@ -6556,7 +6556,7 @@ msgstr "Màu tô sáng"
 
 #: gui/src/options.cpp:2163
 msgid "Tracking Precision"
-msgstr "Theo dõi chính xác"
+msgstr "Độ chính xác ghi vết"
 
 #: gui/src/options.cpp:2166
 msgid "Low"
@@ -6588,15 +6588,15 @@ msgstr "Giữ tuyến đang hoạt động, tự động kích hoạt khi khởi
 
 #: gui/src/options.cpp:2212
 msgid "Waypoint default icon"
-msgstr "Biểu tượng mặc định điểm đường"
+msgstr "Biểu tượng mặc định điểm chuyển hướng"
 
 #: gui/src/options.cpp:2238
 msgid "Waypoint Arrival Circle Radius (NMi)"
-msgstr "Bán kính vòng tròn đến tọa độ điểm (NMi)"
+msgstr "Bán kính vòng đến điểm chuyển hướng (hải lý)"
 
 #: gui/src/options.cpp:2247
 msgid "Advance route waypoint on arrival only"
-msgstr "Chỉ chuyển điểm đường của tuyến khi đã đến"
+msgstr "Chỉ chuyển điểm chuyển hướng của tuyến khi đã đến"
 
 #: gui/src/options.cpp:2260
 msgid "New Marks"
@@ -6624,7 +6624,7 @@ msgstr "Vòng cự ly điểm đánh dấu"
 
 #: gui/src/options.cpp:2372
 msgid "Waypoint Range Ring Colors"
-msgstr "Màu vòng cự ly điểm đường"
+msgstr "Màu vòng cự ly điểm chuyển hướng"
 
 #: gui/src/options.cpp:2393
 msgid "Control Options"
@@ -6632,15 +6632,15 @@ msgstr "Tùy chọn điều khiển"
 
 #: gui/src/options.cpp:2402
 msgid "Lock marks and waypoints (Unless object property dialog visible)"
-msgstr "Khóa điểm đánh dấu và điểm đường (trừ khi đang mở hộp thoại thuộc tính)"
+msgstr "Khóa điểm đánh dấu và điểm chuyển hướng (trừ khi đang mở hộp thoại thuộc tính)"
 
 #: gui/src/options.cpp:2408
 msgid "Confirm deletion of tracks and routes"
-msgstr "Xác nhận xóa tuyến và lộ trình"
+msgstr "Xác nhận khi xóa vết tàu và tuyến hành trình"
 
 #: gui/src/options.cpp:2466
 msgid "Chart Files"
-msgstr "File hải đồ"
+msgstr "Tệp hải đồ"
 
 #: gui/src/options.cpp:2471
 msgid "Directories"
@@ -6652,11 +6652,11 @@ msgstr "Thêm thư mục..."
 
 #: gui/src/options.cpp:2495 gui/src/options.cpp:3818 gui/src/route_prop_dlg_impl.cpp:901
 msgid "Remove Selected"
-msgstr "Xoá mục đã chọn"
+msgstr "Bỏ mục đã chọn"
 
 #: gui/src/options.cpp:2496
 msgid "Compress Selected"
-msgstr "Nén mục được chọn"
+msgstr "Nén mục đã chọn"
 
 #: gui/src/options.cpp:2499
 msgid "Add.."
@@ -6664,7 +6664,7 @@ msgstr "Thêm.."
 
 #: gui/src/options.cpp:2500
 msgid "Remove"
-msgstr "Loại bỏ"
+msgstr "Bỏ"
 
 #: gui/src/options.cpp:2501
 msgid "Compress"
@@ -6676,15 +6676,15 @@ msgstr "Chuyển đổi hải đồ.."
 
 #: gui/src/options.cpp:2534
 msgid "Update Control"
-msgstr "Cập Nhật điều khiển"
+msgstr "Điều khiển cập nhật"
 
 #: gui/src/options.cpp:2543
 msgid "Scan Charts and Update Database"
-msgstr "Quét hải đồ hiện có và cập nhật Csdl"
+msgstr "Quét hải đồ và cập nhật CSDL"
 
 #: gui/src/options.cpp:2547
 msgid "Force Full Database Rebuild"
-msgstr "Cập nhật lại toàn bộ Csdl"
+msgstr "Bắt buộc dựng lại toàn bộ CSDL"
 
 #: gui/src/options.cpp:2552
 msgid "Rebuild Chart Database"
@@ -6692,7 +6692,7 @@ msgstr "Xây dựng lại CSDL hải đồ"
 
 #: gui/src/options.cpp:2556
 msgid "Prepare all ENC Charts"
-msgstr "Chuẩn bị tất cả hải đồ"
+msgstr "Chuẩn bị tất cả hải đồ ENC"
 
 #: gui/src/options.cpp:2623
 msgid " [Modified]"
@@ -6744,7 +6744,7 @@ msgstr "Chỉnh nghiêng hải đồ raster"
 
 #: gui/src/options.cpp:2944 gui/src/options.cpp:3279
 msgid "Use Accelerated Graphics (OpenGL)"
-msgstr "Sử dụng tăng tốc đồ họa (OpenGL)"
+msgstr "Dùng tăng tốc đồ họa (OpenGL)"
 
 #: gui/src/options.cpp:2949
 msgid "OpenGL Options"
@@ -6784,7 +6784,7 @@ msgstr "Tự động"
 
 #: gui/src/options.cpp:3054 gui/src/options.cpp:3247
 msgid "Manual:"
-msgstr "Tùy chỉnh:"
+msgstr "Thủ công:"
 
 #: gui/src/options.cpp:3065 gui/src/options.cpp:3255
 msgid "mm"
@@ -6811,28 +6811,28 @@ msgid ""
 "With a lower value, the same zoom level shows a less detailed chart.\n"
 "With a higher value, the same zoom level shows a more detailed chart."
 msgstr ""
-"Với một giá trị thấp hơn, mức độ zoom tương tự cho hải đồ chi tiết ít. \n"
-"Với một giá trị cao hơn, mức độ zoom tương tự cho hải đồ chi tiết cao hơn."
+"Giá trị thấp hơn: cùng mức phóng sẽ hiện hải đồ ít chi tiết hơn.\n"
+"Giá trị cao hơn: cùng mức phóng sẽ hiện hải đồ chi tiết hơn."
 
 #: gui/src/options.cpp:3273
 msgid "Graphics"
-msgstr "Đồ hoạ"
+msgstr "Đồ họa"
 
 #: gui/src/options.cpp:3327
 msgid "Vector Chart Display"
-msgstr "Hải đồ dạng vector"
+msgstr "Hiển thị hải đồ vector"
 
 #: gui/src/options.cpp:3350 gui/src/options.cpp:3562
 msgid "Mariner's Standard"
-msgstr "Tiêu chuẩn hàng hải"
+msgstr "Chuẩn người đi biển"
 
 #: gui/src/options.cpp:3369 gui/src/options.cpp:3577
 msgid "Depth Soundings"
-msgstr "Điểm độ sâu"
+msgstr "Điểm đo sâu"
 
 #: gui/src/options.cpp:3375 gui/src/options.cpp:3582
 msgid "Chart Information Objects"
-msgstr "Các đối tượng hải đồ"
+msgstr "Đối tượng thông tin hải đồ"
 
 #: gui/src/options.cpp:3380
 msgid "Buoys/Lights"
@@ -6840,15 +6840,15 @@ msgstr "Phao/Đèn"
 
 #: gui/src/options.cpp:3397 gui/src/options.cpp:3600
 msgid "Extended Light Sectors"
-msgstr "Lĩnh vực ánh sáng mở rộng"
+msgstr "Kéo dài cung chiếu sáng của đèn"
 
 #: gui/src/options.cpp:3402
 msgid "Chart Texts"
-msgstr "Hải đồ dạng văn bản"
+msgstr "Chữ trên hải đồ"
 
 #: gui/src/options.cpp:3409 gui/src/options.cpp:3608
 msgid "National text on chart"
-msgstr "Các văn bản quốc gia trên hải đồ"
+msgstr "Chữ ngôn ngữ quốc gia trên hải đồ"
 
 #: gui/src/options.cpp:3414 gui/src/options.cpp:3613
 msgid "Important Text Only"
@@ -6856,11 +6856,11 @@ msgstr "Chỉ văn bản quan trọng"
 
 #: gui/src/options.cpp:3419 gui/src/options.cpp:3618
 msgid "De-Cluttered Text"
-msgstr "Văn bản lộn xộn"
+msgstr "Lọc bớt chữ chồng lấn"
 
 #: gui/src/options.cpp:3423
 msgid "Chart Detail"
-msgstr "Hải đồ chi tiết"
+msgstr "Chi tiết hải đồ"
 
 #: gui/src/options.cpp:3426 gui/src/options.cpp:3623
 msgid "Reduced Detail at Small Scale"
@@ -6872,7 +6872,7 @@ msgstr "Giảm thêm chi tiết ở tỷ lệ nhỏ"
 
 #: gui/src/options.cpp:3447 gui/src/options.cpp:3646
 msgid "Graphics Style"
-msgstr "Kiểu mẫu đồ họa"
+msgstr "Kiểu ký hiệu"
 
 #: gui/src/options.cpp:3450 gui/src/options.cpp:3649
 msgid "Paper Chart"
@@ -6880,7 +6880,7 @@ msgstr "Hải đồ giấy"
 
 #: gui/src/options.cpp:3451 gui/src/options.cpp:3650
 msgid "Simplified"
-msgstr "Đơn giản hóa"
+msgstr "Giản lược"
 
 #: gui/src/options.cpp:3457 gui/src/options.cpp:3661
 msgid "Boundaries"
@@ -6888,11 +6888,11 @@ msgstr "Ranh giới"
 
 #: gui/src/options.cpp:3460 gui/src/options.cpp:3664
 msgid "Plain"
-msgstr "Rõ ràng"
+msgstr "Đường đơn"
 
 #: gui/src/options.cpp:3461 gui/src/options.cpp:3665
 msgid "Symbolized"
-msgstr "Biểu tượng"
+msgstr "Theo ký hiệu"
 
 #: gui/src/options.cpp:3467 gui/src/options.cpp:3676
 msgid "Colors"
@@ -6908,7 +6908,7 @@ msgstr "4 màu"
 
 #: gui/src/options.cpp:3487 gui/src/options.cpp:3703
 msgid "Shallow Depth"
-msgstr "Nông sâu"
+msgstr "Độ sâu nước nông"
 
 #: gui/src/options.cpp:3497 gui/src/options.cpp:3712
 msgid "Safety Depth"
@@ -6916,7 +6916,7 @@ msgstr "Độ sâu an toàn"
 
 #: gui/src/options.cpp:3507 gui/src/options.cpp:3721
 msgid "Deep Depth"
-msgstr "Sâu sâu"
+msgstr "Độ sâu nước sâu"
 
 #: gui/src/options.cpp:3522 gui/src/options.cpp:3739
 msgid "User Standard Objects"
@@ -6924,31 +6924,31 @@ msgstr "Đối tượng chuẩn người dùng"
 
 #: gui/src/options.cpp:3541 gui/src/options.cpp:3754
 msgid "Reset to STANDARD"
-msgstr "Đặt lại tiêu chuẩn"
+msgstr "Đặt lại theo CHUẨN"
 
 #: gui/src/options.cpp:3767
 msgid "Tides && Currents"
-msgstr "Thủy triều && dòng"
+msgstr "Thủy triều && dòng triều"
 
 #: gui/src/options.cpp:3772
 msgid "Active Datasets"
-msgstr "Datasets hoạt động"
+msgstr "Bộ dữ liệu đang dùng"
 
 #: gui/src/options.cpp:3816
 msgid "Add Dataset..."
-msgstr "Thêm Dataset..."
+msgstr "Thêm bộ dữ liệu..."
 
 #: gui/src/options.cpp:3860
 msgid "All Available Charts"
-msgstr "Tất cả các hải đồ có sẵn"
+msgstr "Tất cả hải đồ hiện có"
 
 #: gui/src/options.cpp:3882
 msgid "Remove Chart"
-msgstr "Xoá hải đồ"
+msgstr "Bỏ hải đồ"
 
 #: gui/src/options.cpp:3919
 msgid "All Charts"
-msgstr "Tất cả các hải đồ"
+msgstr "Tất cả hải đồ"
 
 #: gui/src/options.cpp:3938
 msgid "New Group..."
@@ -6956,11 +6956,11 @@ msgstr "Nhóm mới..."
 
 #: gui/src/options.cpp:3940
 msgid "Delete Group"
-msgstr "Xoá nhóm"
+msgstr "Xóa nhóm"
 
 #: gui/src/options.cpp:4035 gui/src/options.cpp:4226
 msgid "Preserve scale when switching charts"
-msgstr "Giữ gìn tỷ lệ khi chuyển đổi hải đồ"
+msgstr "Giữ nguyên tỷ lệ khi chuyển hải đồ"
 
 #: gui/src/options.cpp:4044 gui/src/options.cpp:4235
 msgid "Controls"
@@ -6968,11 +6968,11 @@ msgstr "Điều khiển"
 
 #: gui/src/options.cpp:4050 gui/src/options.cpp:4241
 msgid "Smooth Panning / Zooming"
-msgstr "Thu phóng/ kéo dịch mịn"
+msgstr "Kéo dịch / phóng mượt"
 
 #: gui/src/options.cpp:4054 gui/src/options.cpp:4244
 msgid "Zoom to Cursor"
-msgstr "Phóng to đến con trỏ"
+msgstr "Phóng theo vị trí con trỏ"
 
 #: gui/src/options.cpp:4061
 msgid "Enable Ten Hz screen update"
@@ -6980,7 +6980,7 @@ msgstr "Bật cập nhật màn hình 10 Hz"
 
 #: gui/src/options.cpp:4073 gui/src/options.cpp:4260
 msgid "Display Features"
-msgstr "Hiển thị các tính năng"
+msgstr "Tính năng hiển thị"
 
 #: gui/src/options.cpp:4103
 msgid "Status Bar Option"
@@ -7008,7 +7008,7 @@ msgstr "Đơn vị"
 
 #: gui/src/options.cpp:4397 gui/src/options.cpp:4411 gui/src/options.cpp:4612 gui/src/options.cpp:4626
 msgid "Knots"
-msgstr "Hải lý"
+msgstr "Hải lý/giờ"
 
 #: gui/src/options.cpp:4397 gui/src/options.cpp:4411 gui/src/options.cpp:4612 gui/src/options.cpp:4626
 msgid "Mph"
@@ -7040,7 +7040,7 @@ msgstr "Kelvin"
 
 #: gui/src/options.cpp:4482 gui/src/options.cpp:4693
 msgid "Lat/Long"
-msgstr "Vĩ độ/ Kinh độ"
+msgstr "Vĩ độ/Kinh độ"
 
 #: gui/src/options.cpp:4484 gui/src/options.cpp:4695
 msgid "Degrees, Decimal Minutes"
@@ -7064,11 +7064,11 @@ msgstr "Giờ địa phương"
 
 #: gui/src/options.cpp:4526 gui/src/options.cpp:4737
 msgid "Bearings"
-msgstr "Điều hướng"
+msgstr "Phương vị"
 
 #: gui/src/options.cpp:4531
 msgid "Show true"
-msgstr "Hiển thị đúng"
+msgstr "Hiện hướng thật"
 
 #: gui/src/options.cpp:4536
 msgid "Show magnetic"
@@ -7076,15 +7076,15 @@ msgstr "Hiện hướng từ"
 
 #: gui/src/options.cpp:4551
 msgid "Assumed magnetic variation"
-msgstr "Độ lệch từ giả định"
+msgstr "Độ lệch địa từ giả định"
 
 #: gui/src/options.cpp:4566 gui/src/options.cpp:4770
 msgid "deg (-W, +E)"
-msgstr "deg (-W + E)"
+msgstr "độ (-W, +E)"
 
 #: gui/src/options.cpp:4745
 msgid "Show true bearings and headings"
-msgstr "Hiển thị tiêu đề và điều hướng thực"
+msgstr "Hiện phương vị và hướng mũi tàu thật"
 
 #: gui/src/options.cpp:4748
 msgid "Show magnetic bearings and headings."
@@ -7092,14 +7092,14 @@ msgstr "Hiện phương vị và hướng từ."
 
 #: gui/src/options.cpp:4760 gui/src/options.cpp:6307
 msgid "WMM Plugin calculated magnetic variation"
-msgstr "Độ lệch từ tính bởi plugin WMM"
+msgstr "Độ lệch địa từ tính bởi plugin WMM"
 
 #: gui/src/options.cpp:4778
 msgid ""
 " To set the magnetic variation manually,\n"
 " you must disable the WMM plugin."
 msgstr ""
-" Để đặt độ lệch từ thủ công,\n"
+" Để đặt độ lệch địa từ thủ công,\n"
 " bạn phải tắt plugin WMM."
 
 #: gui/src/options.cpp:4896
@@ -7112,7 +7112,7 @@ msgstr "Tên tệp âm thanh:"
 
 #: gui/src/options.cpp:4930 gui/src/options.cpp:4941 gui/src/options.cpp:8798 gui/src/options.cpp:8809
 msgid "Select Sound File"
-msgstr "Chọn tập tin âm thanh"
+msgstr "Chọn tệp âm thanh"
 
 #: gui/src/options.cpp:5006
 msgid "Sounds"
@@ -7184,15 +7184,15 @@ msgstr "Lệnh phát âm thanh:"
 
 #: gui/src/options.cpp:5157
 msgid "AIS Targets"
-msgstr "Đối tượng AIS"
+msgstr "Mục tiêu AIS"
 
 #: gui/src/options.cpp:5164
 msgid "CPA Calculation"
-msgstr "Tính toán CPA"
+msgstr "Tính CPA"
 
 #: gui/src/options.cpp:5175
 msgid "No (T)CPA Alerts if target range is greater than (NMi)"
-msgstr "Không cảnh báo (T)CPA, nếu phạm vi mục tiêu lớn hơn (NMi)"
+msgstr "Không cảnh báo (T)CPA nếu cự ly mục tiêu lớn hơn (hải lý)"
 
 #: gui/src/options.cpp:5177
 msgid "Disable CPA (Closest Point of Approach) and TCPA (Time to CPA) alerts for targets beyond this distance from your vessel"
@@ -7204,7 +7204,7 @@ msgstr "Khoảng cách tối đa (hải lý) mà cảnh báo Điểm tiếp cậ
 
 #: gui/src/options.cpp:5188
 msgid "Warn if CPA less than (NMi)"
-msgstr "Cảnh báo nếu CPA ít hơn (NMi)"
+msgstr "Cảnh báo nếu CPA nhỏ hơn (hải lý)"
 
 #: gui/src/options.cpp:5190
 msgid "Enable warning alerts when targets have a Closest Point of Approach less than this distance"
@@ -7216,7 +7216,7 @@ msgstr "Ngưỡng khoảng cách (hải lý) cho cảnh báo CPA"
 
 #: gui/src/options.cpp:5205
 msgid "...and TCPA is less than (min)"
-msgstr "... và TCPA thấp hơn (giá trị nhỏ nhất)"
+msgstr "...và TCPA nhỏ hơn (phút)"
 
 #: gui/src/options.cpp:5207
 msgid "Additional time constraint - alerts only occur if the Time to Closest Point of Approach is less than this value"
@@ -7228,11 +7228,11 @@ msgstr "Ngưỡng thời gian (phút) cho ràng buộc TCPA"
 
 #: gui/src/options.cpp:5218
 msgid "Lost Targets"
-msgstr "Đối tượng mất tín hiệu"
+msgstr "Mục tiêu mất tín hiệu"
 
 #: gui/src/options.cpp:5227
 msgid "Mark targets as lost after (min)"
-msgstr "Đánh dấu đối tượng là mất tín hiệu sau (phút)"
+msgstr "Coi mục tiêu là mất tín hiệu sau (phút)"
 
 #: gui/src/options.cpp:5229
 msgid "Targets will be considered lost when no update is received for this time period"
@@ -7244,7 +7244,7 @@ msgstr "Thời gian (phút) sau đó mục tiêu không có cập nhật bị đ
 
 #: gui/src/options.cpp:5241
 msgid "Remove lost targets after (min)"
-msgstr "Xóa đối tượng bị mất tín hiệu sau (phút)"
+msgstr "Xóa mục tiêu mất tín hiệu sau (phút)"
 
 #: gui/src/options.cpp:5243
 msgid "Lost targets will be completely removed from display after this additional time period"
@@ -7260,11 +7260,11 @@ msgstr "Hiển thị"
 
 #: gui/src/options.cpp:5265
 msgid "Show target COG predictor arrow, length (min)"
-msgstr "Hiển thị mũi tên dự đoán COG, độ dài (phút)"
+msgstr "Hiện vector COG của mục tiêu, độ dài (phút)"
 
 #: gui/src/options.cpp:5267
 msgid "Display a predictor arrow for each AIS target, showing its projected course over ground for the specified number of minutes."
-msgstr "Hiện mũi tên dự báo cho mỗi mục tiêu AIS, cho thấy hướng đi trên nền dự kiến trong số phút đã chỉ định."
+msgstr "Hiện mũi tên dự báo cho mỗi mục tiêu AIS, cho thấy hướng đi thực tế dự kiến trong số phút đã chỉ định."
 
 #: gui/src/options.cpp:5273
 msgid "Set the length in minutes for the COG predictor arrow for AIS targets."
@@ -7276,7 +7276,7 @@ msgstr "Đồng bộ độ dài mũi tên AIS với mũi tên dự báo COG củ
 
 #: gui/src/options.cpp:5289
 msgid "Show target tracks, length (min)"
-msgstr "Hiển thị lộ trình đối tượng (phút)"
+msgstr "Hiện vết mục tiêu, độ dài (phút)"
 
 #: gui/src/options.cpp:5291
 msgid "Display the recent track (history) of each AIS target for the specified number of minutes."
@@ -7308,7 +7308,7 @@ msgstr "Giảm mức nổi bật của mục tiêu AIS ít quan trọng khi số
 
 #: gui/src/options.cpp:5335
 msgid "Show area notices (from AIS binary messages)"
-msgstr "Hiển thị thông báo khu vực (từ tin nhắn AIS)"
+msgstr "Hiện thông báo khu vực (từ bản tin AIS nhị phân)"
 
 #: gui/src/options.cpp:5337
 msgid "Display area notices received via AIS binary messages on the chart."
@@ -7316,7 +7316,7 @@ msgstr "Hiện trên hải đồ các thông báo khu vực nhận qua bản tin
 
 #: gui/src/options.cpp:5344
 msgid "Show AIS targets real size"
-msgstr "Hiển thị kích cỡ thực của đối tượng AIS"
+msgstr "Hiện mục tiêu AIS theo kích thước thật"
 
 #: gui/src/options.cpp:5346
 msgid "Display AIS targets using their actual reported size and shape on the chart."
@@ -7324,7 +7324,7 @@ msgstr "Hiện mục tiêu AIS theo kích thước và hình dạng thực đư�
 
 #: gui/src/options.cpp:5354
 msgid "Show names with AIS targets at scale greater than 1:"
-msgstr "Hiển thị tên đối tượng AIS ở tỉ lệ lớn hơn 1:"
+msgstr "Hiện tên mục tiêu AIS ở tỷ lệ lớn hơn 1:"
 
 #: gui/src/options.cpp:5356
 msgid "Display the name of AIS targets when the chart scale is greater than the specified value."
@@ -7352,7 +7352,7 @@ msgstr "Chọn hành động khi nhận bản tin WPL: tạo báo cáo APRS (Aut
 
 #: gui/src/options.cpp:5381
 msgid "Rollover"
-msgstr "Làm lại"
+msgstr "Khung thông tin khi rê chuột"
 
 #: gui/src/options.cpp:5387
 msgid "Enable route/AIS info block"
@@ -7364,7 +7364,7 @@ msgstr "Hiện khung thông tin bật lên với chi tiết về tuyến và m�
 
 #: gui/src/options.cpp:5398
 msgid "\"Ship Name\" MMSI (Call Sign)"
-msgstr "\"Tên tàu\" MMSI (Call Sign)"
+msgstr "\"Tên tàu\" MMSI (Hô hiệu)"
 
 #: gui/src/options.cpp:5400
 msgid "Display the ship name and MMSI (call sign) in the rollover info block."
@@ -7372,7 +7372,7 @@ msgstr "Hiện tên tàu và MMSI (hô hiệu) trong khung thông tin."
 
 #: gui/src/options.cpp:5405
 msgid "[Class] Type (Status)"
-msgstr "[Lớp] loại (Trạng thái)"
+msgstr "[Loại AIS] Kiểu tàu (Trạng thái)"
 
 #: gui/src/options.cpp:5407
 msgid "Show the AIS class, type, and status in the rollover info block."
@@ -7384,7 +7384,7 @@ msgstr "SOG COG"
 
 #: gui/src/options.cpp:5412
 msgid "Show speed over ground (SOG) and course over ground (COG) in the rollover info block."
-msgstr "Hiện tốc độ trên nền (SOG) và hướng đi trên nền (COG) trong khung thông tin."
+msgstr "Hiện tốc độ thực tế (SOG) và hướng đi thực tế (COG) trong khung thông tin."
 
 #: gui/src/options.cpp:5416
 msgid "CPA TCPA"
@@ -7400,11 +7400,11 @@ msgstr "Cảnh báo CPA/TCPA"
 
 #: gui/src/options.cpp:5433
 msgid "Show CPA/TCPA Alert Dialog"
-msgstr "Hiển thị hộp thoại cảnh báo CPA/TCPA"
+msgstr "Hiện hộp thoại cảnh báo CPA/TCPA"
 
 #: gui/src/options.cpp:5452
 msgid "Play Sound on CPA/TCPA Alerts and DSC/SART emergencies."
-msgstr "Phát âm thanh cảnh báo CPA/TCPA và DSC/SART trong trường hợp khẩn cấp."
+msgstr "Phát âm thanh khi cảnh báo CPA/TCPA và khi có báo động DSC/SART."
 
 #: gui/src/options.cpp:5461
 msgid "Test AIS Alert Sound"
@@ -7420,7 +7420,7 @@ msgstr "Bật thời gian chờ xác nhận cảnh báo mục tiêu (phút)"
 
 #: gui/src/options.cpp:5504
 msgid "General Options"
-msgstr "Cài đặt chung"
+msgstr "Tùy chọn chung"
 
 #: gui/src/options.cpp:5513
 msgid "Language"
@@ -7436,7 +7436,7 @@ msgstr "Chọn phông chữ..."
 
 #: gui/src/options.cpp:5573
 msgid "Choose Font Color..."
-msgstr "Chọn màu sắc phông chữ..."
+msgstr "Chọn màu chữ..."
 
 #: gui/src/options.cpp:5578
 msgid "Reset to Default"
@@ -7456,19 +7456,19 @@ msgstr "Tùy chọn giao diện"
 
 #: gui/src/options.cpp:5614
 msgid "Show Status Bar"
-msgstr "Hiện Thanh Trạng Thái"
+msgstr "Hiện thanh trạng thái"
 
 #: gui/src/options.cpp:5619
 msgid "Show Menu Bar"
-msgstr "Hiện thanh Menu"
+msgstr "Hiện thanh menu"
 
 #: gui/src/options.cpp:5633
 msgid "Show Compass/GPS Status Window"
-msgstr "Hiển thị cửa sổ La bàn/Trạng thái GPS"
+msgstr "Hiện cửa sổ La bàn/Trạng thái GPS"
 
 #: gui/src/options.cpp:5641
 msgid "Enable Toolbar auto-hide"
-msgstr "Cho phép thanh công cụ tự ẩn"
+msgstr "Tự ẩn thanh công cụ"
 
 #: gui/src/options.cpp:5652
 msgid "Enable Debug in root context menu"
@@ -7476,15 +7476,15 @@ msgstr "Bật Gỡ lỗi trong menu ngữ cảnh gốc"
 
 #: gui/src/options.cpp:5661
 msgid "Play Ships Bells"
-msgstr "Bật chuông tàu"
+msgstr "Đánh chuông tàu (báo ca)"
 
 #: gui/src/options.cpp:5666
 msgid "Enable Touchscreen interface"
-msgstr "Cho phép dùng giao diện màn hình cảm ứng"
+msgstr "Bật giao diện màn hình cảm ứng"
 
 #: gui/src/options.cpp:5670
 msgid "Enable Scaled Graphics interface"
-msgstr "Cho phép dùng giao diện thu nhỏ đồ họa"
+msgstr "Bật giao diện đồ họa co giãn"
 
 #: gui/src/options.cpp:5683
 msgid "Show Zoom buttons"
@@ -7508,7 +7508,7 @@ msgstr "Hệ số tỷ lệ giao diện người dùng"
 
 #: gui/src/options.cpp:5734
 msgid "Chart Object scale factor"
-msgstr "Hệ số tỷ lệ hải đồ"
+msgstr "Hệ số kích thước ký hiệu hải đồ"
 
 #: gui/src/options.cpp:5748
 msgid "Ship scale factor"
@@ -7548,7 +7548,7 @@ msgstr "Kết nối"
 
 #: gui/src/options.cpp:6105
 msgid "Ships"
-msgstr "Tàu thuyền"
+msgstr "Tàu"
 
 #: gui/src/options.cpp:6112
 msgid "User Interface"
@@ -7560,11 +7560,11 @@ msgstr "Người dùng"
 
 #: gui/src/options.cpp:6120 gui/src/options.cpp:6121
 msgid "Plugins"
-msgstr "Phần bổ xung"
+msgstr "Plugin"
 
 #: gui/src/options.cpp:6312
 msgid "User set magnetic variation"
-msgstr "Người dùng thiết lập biến đổi từ tính"
+msgstr "Độ lệch địa từ do người dùng đặt"
 
 #: gui/src/options.cpp:6781
 msgid "feet"
@@ -7572,11 +7572,11 @@ msgstr "feet"
 
 #: gui/src/options.cpp:6781
 msgid "fathoms"
-msgstr "fathoms"
+msgstr "sải"
 
 #: gui/src/options.cpp:7023
 msgid "Add a directory containing chart files"
-msgstr "Thêm một danh mục chứa tập tin bảng biểu"
+msgstr "Thêm thư mục chứa tệp hải đồ"
 
 #: gui/src/options.cpp:7152
 msgid ""
@@ -7584,7 +7584,7 @@ msgid ""
 " - your ship's length must be > 0"
 msgstr ""
 "\n"
-" - chiều dài của con tàu phải > 0"
+" - chiều dài tàu phải > 0"
 
 #: gui/src/options.cpp:7154
 msgid ""
@@ -7592,7 +7592,7 @@ msgid ""
 " - your ship's beam must be > 0"
 msgstr ""
 "\n"
-" - Sườn ngang con tàu của bạn phải > 0"
+" - chiều rộng tàu phải > 0"
 
 #: gui/src/options.cpp:7157
 msgid ""
@@ -7600,7 +7600,7 @@ msgid ""
 " - your GPS offset from midship must be within your ship's beam"
 msgstr ""
 "\n"
-" - Vị trí GPS giữa tàu phải nằm trong chiều ngang tàu của bạn"
+" - khoảng cách GPS tới trục dọc giữa tàu phải nằm trong chiều rộng tàu"
 
 #: gui/src/options.cpp:7161
 msgid ""
@@ -7608,7 +7608,7 @@ msgid ""
 " - your GPS offset from bow must be within your ship's length"
 msgstr ""
 "\n"
-" - Vị trí GPS ở mũi tàu phải nằm trong chiều dài tàu của bạn"
+" - khoảng cách GPS tới mũi tàu phải nằm trong chiều dài tàu"
 
 #: gui/src/options.cpp:7163
 msgid ""
@@ -7616,11 +7616,11 @@ msgid ""
 " - your minimum ship icon size must be between 1 and 100 mm"
 msgstr ""
 "\n"
-" - kích thước tối thiểu biểu tượng tàu của bạn phải trong khoảng 1mm và 100 mm"
+" - kích thước tối thiểu biểu tượng tàu phải từ 1 tới 100 mm"
 
 #: gui/src/options.cpp:7165
 msgid "The settings for own ship real size are not correct:"
-msgstr "Các cài đặt cho kích thước thật của con tàu không chính xác:"
+msgstr "Cài đặt kích thước thật của tàu mình không đúng:"
 
 #: gui/src/options.cpp:8186
 msgid "The Inland ECDIS Manual is not available locally."
@@ -7637,18 +7637,18 @@ msgid ""
 "Compressed charts may take slightly longer to load and display on some systems.\n"
 "They can be decompressed again using unxz or 7 zip programs."
 msgstr ""
-"Việc nén sẽ làm thay đổi các tệp hải đồ trên đĩa.\n"
-"điều này có thể làm cho chúng không tương thích với các chương trình khác hoặc các phiên bản cũ của OpenCPN.\n"
-"các hải đồ nén có thể mất một thời gian để tải và hiển thị trên một số hệ thống.\n"
-"chúng có thể được giải nén lại bằng cách sử dụng các chương trình zip unxz hoặc 7."
+"Việc nén sẽ thay đổi các tệp hải đồ trên ổ đĩa.\n"
+"Điều này có thể làm chúng không tương thích với chương trình khác hoặc OpenCPN bản cũ.\n"
+"Hải đồ đã nén có thể nạp và hiển thị chậm hơn một chút trên một số máy.\n"
+"Có thể giải nén lại bằng chương trình unxz hoặc 7-Zip."
 
 #: gui/src/options.cpp:8238 gui/src/options.cpp:8282
 msgid "OpenCPN Compress Charts"
-msgstr "Hải đồ nén OpenCPN"
+msgstr "Nén hải đồ OpenCPN"
 
 #: gui/src/options.cpp:8275
 msgid "No charts found to compress."
-msgstr "Không có hải đồ nào được tìm thấy để nén."
+msgstr "Không tìm thấy hải đồ nào để nén."
 
 #: gui/src/options.cpp:8307
 #, c-format
@@ -7657,9 +7657,9 @@ msgid ""
 "from %.1fMB to %.1fMB\n"
 "saved %.1fMB (%.1f%%)"
 msgstr ""
-"nén %ld hải đồ\n"
-"từ %.1fMB để %.1fMB\n"
-"Ghi lại %.1fMB (%.1f%%)"
+"đã nén %ld hải đồ\n"
+"từ %.1fMB xuống %.1fMB\n"
+"tiết kiệm %.1fMB (%.1f%%)"
 
 #: gui/src/options.cpp:9250
 msgid "Enter Group Name"
@@ -7671,35 +7671,35 @@ msgstr "Nhóm hải đồ mới"
 
 #: gui/src/options.cpp:9423 gui/src/options.cpp:9437
 msgid "Select Tide/Current Data"
-msgstr "Chọn dữ liệu thủy triều/ hiện tại"
+msgstr "Chọn dữ liệu thủy triều/dòng triều"
 
 #: gui/src/options.cpp:9493
 msgid "Texture Compression"
-msgstr "Nén kết cấu"
+msgstr "Nén texture"
 
 #: gui/src/options.cpp:9494
 msgid "Texture Compression with Caching"
-msgstr "Nén kết cấu với bộ nhớ đệm"
+msgstr "Nén texture có bộ đệm"
 
 #: gui/src/options.cpp:9496
 msgid "Texture Compression Caching"
-msgstr "Kết cấu nén bộ nhớ đệm"
+msgstr "Bộ đệm nén texture"
 
 #: gui/src/options.cpp:9498
 msgid "Texture Memory Size (MB)"
-msgstr "Kích thước bộ nhớ kết cấu (MB)"
+msgstr "Dung lượng bộ nhớ texture (MB)"
 
 #: gui/src/options.cpp:9502 gui/src/options.cpp:9666
 msgid "Size: "
-msgstr "Kích thước: "
+msgstr "Dung lượng: "
 
 #: gui/src/options.cpp:9504
 msgid "Rebuild Texture Cache"
-msgstr "Xây dựng lại kết cấu bộ nhớ đệm"
+msgstr "Dựng lại bộ đệm texture"
 
 #: gui/src/options.cpp:9506
 msgid "Clear Texture Cache"
-msgstr "Xoá kết cấu bộ nhớ đệm"
+msgstr "Xóa bộ đệm texture"
 
 #: gui/src/options.cpp:9510
 msgid "Polygon Smoothing"
@@ -7711,23 +7711,23 @@ msgstr "Làm mịn đường"
 
 #: gui/src/options.cpp:9513
 msgid "Software OpenGL (restart OpenCPN)"
-msgstr "Phần mềm OpenGL (khởi động lại OpenCPN)"
+msgstr "OpenGL phần mềm (khởi động lại OpenCPN)"
 
 #: gui/src/options.cpp:9515
 msgid "Use Accelerated Panning"
-msgstr "Sử dụng tăng tốc kéo dịch"
+msgstr "Dùng tăng tốc kéo dịch"
 
 #: gui/src/options.cpp:9517
 msgid "Texture Settings"
-msgstr "Cài đặt kết cấu"
+msgstr "Cài đặt texture"
 
 #: gui/src/options.cpp:9524
 msgid "Texture Cache"
-msgstr "Kết cấu bộ nhớ đệm"
+msgstr "Bộ đệm texture"
 
 #: gui/src/options.cpp:9531
 msgid "Miscellaneous"
-msgstr "Linh tinh"
+msgstr "Khác"
 
 #: gui/src/o_senc.cpp:1171
 msgid ""
@@ -7736,14 +7736,14 @@ msgid ""
 "\n"
 "Check the logfile for details."
 msgstr ""
-"Dữ liệu S57 cập nhật không thành công.\n"
-"Đối tượng Enc không đầy đủ hoặc không chính xác.\n"
+"Cập nhật ô S57 thất bại.\n"
+"Đối tượng ENC có thể không đầy đủ hoặc không chính xác.\n"
 "\n"
-"Vui lòng kiểm tra log để xem chi tiết lỗi."
+"Kiểm tra tệp nhật ký để biết chi tiết."
 
 #: gui/src/o_senc.cpp:1173 gui/src/o_senc.cpp:1181 gui/src/s57chart.cpp:3881
 msgid "OpenCPN Create SENC Warning"
-msgstr "OpenCPN tạo SENC cảnh báo"
+msgstr "Cảnh báo tạo SENC OpenCPN"
 
 #: gui/src/o_senc.cpp:1178
 msgid ""
@@ -7761,7 +7761,7 @@ msgstr ""
 
 #: gui/src/o_senc.cpp:1671
 msgid "OpenCPN S57 SENC File Create..."
-msgstr "OpenCPN Tạo file S57 SENC..."
+msgstr "OpenCPN đang tạo tệp SENC S57..."
 
 #: gui/src/pluginmanager.cpp:334
 msgid "Plugin is a standard system plugin"
@@ -7952,8 +7952,8 @@ msgid ""
 "There was a problem printing.\n"
 "Perhaps your current printer is not set correctly?"
 msgstr ""
-"Lỗi trong quá trình in. \n"
-"Có lẽ máy in hiện thời của bạn không được thiết lập một cách chính xác?"
+"Có lỗi khi in.\n"
+"Có thể máy in hiện tại chưa được thiết lập đúng?"
 
 #: gui/src/priority_gui.cpp:60
 msgid "Adjust Comm Priorities"
@@ -7985,7 +7985,7 @@ msgstr "Tốc độ/Hướng đi"
 
 #: gui/src/priority_gui.cpp:238
 msgid "Mag Variation"
-msgstr "Độ lệch từ"
+msgstr "Độ lệch địa từ"
 
 #: gui/src/priority_gui.cpp:243
 msgid "Satellites"
@@ -8022,11 +8022,11 @@ msgstr "Bạn có chắc muốn xóa %d tuyến?"
 
 #: gui/src/route_gui.cpp:649
 msgid "Are you sure you want to delete this route?"
-msgstr "Bạn có chắc bạn muốn xóa bỏ con đường này không?"
+msgstr "Bạn có chắc muốn xóa tuyến hành trình này?"
 
 #: gui/src/routemanagerdialog.cpp:352
 msgid "Routes"
-msgstr "Tuyến"
+msgstr "Tuyến hành trình"
 
 #: gui/src/routemanagerdialog.cpp:389
 msgid "Show all routes"
@@ -8034,7 +8034,7 @@ msgstr "Hiện tất cả tuyến"
 
 #: gui/src/routemanagerdialog.cpp:428
 msgid "Route Name"
-msgstr "Tên tuyến"
+msgstr "Tên tuyến hành trình"
 
 #: gui/src/routemanagerdialog.cpp:430
 msgid "From <-> To"
@@ -8050,7 +8050,7 @@ msgstr "&Kích hoạt"
 
 #: gui/src/routemanagerdialog.cpp:465 gui/src/routemanagerdialog.cpp:778
 msgid "&Center View"
-msgstr "&Xem Trung tâm"
+msgstr "Đưa về &giữa màn hình"
 
 #: gui/src/routemanagerdialog.cpp:474
 msgid "&Reverse"
@@ -8062,11 +8062,11 @@ msgstr "&Xóa"
 
 #: gui/src/routemanagerdialog.cpp:486
 msgid "&Resequence Waypoints"
-msgstr "&Sắp xếp lại điểm đường"
+msgstr "&Sắp xếp lại điểm chuyển hướng"
 
 #: gui/src/routemanagerdialog.cpp:487 gui/src/routemanagerdialog.cpp:649 gui/src/routemanagerdialog.cpp:796
 msgid "&Export selected..."
-msgstr "&Xuất được chọn..."
+msgstr "&Xuất mục đã chọn..."
 
 #: gui/src/routemanagerdialog.cpp:488
 msgid "&Send to GPS..."
@@ -8082,7 +8082,7 @@ msgstr "Sắp xếp lại"
 
 #: gui/src/routemanagerdialog.cpp:493 gui/src/track_prop_dlg.cpp:1009
 msgid "Export"
-msgstr "Xuất ra"
+msgstr "Xuất"
 
 #: gui/src/routemanagerdialog.cpp:529 gui/src/routemanagerdialog.cpp:672
 msgid "&Delete All"
@@ -8090,11 +8090,11 @@ msgstr "&Xóa tất cả"
 
 #: gui/src/routemanagerdialog.cpp:566
 msgid "Show all tracks"
-msgstr "Hiện tất cả lộ trình"
+msgstr "Hiện tất cả vết tàu"
 
 #: gui/src/routemanagerdialog.cpp:610
 msgid "Track Name"
-msgstr "Tên Tuyến"
+msgstr "Tên vết tàu"
 
 #: gui/src/routemanagerdialog.cpp:612
 msgid "Start Date"
@@ -8106,11 +8106,11 @@ msgstr "Chiều dài"
 
 #: gui/src/routemanagerdialog.cpp:630
 msgid "&Start Track"
-msgstr "&Bắt đầu theo dõi"
+msgstr "&Bắt đầu ghi vết"
 
 #: gui/src/routemanagerdialog.cpp:655
 msgid "Route from Track"
-msgstr "&Tuyến đường từ Lộ trình theo dõi"
+msgstr "Tạo tuyến hành trình từ vết tàu"
 
 #: gui/src/routemanagerdialog.cpp:663 gui/src/routemanagerdialog.cpp:809
 msgid "Send to &Peer"
@@ -8126,7 +8126,7 @@ msgstr "Tên điểm đánh dấu"
 
 #: gui/src/routemanagerdialog.cpp:749
 msgid "Distance from own ship"
-msgstr "Khoảng cách từ tàu của tôi"
+msgstr "Khoảng cách từ tàu mình"
 
 #: gui/src/routemanagerdialog.cpp:765
 msgid "&New"
@@ -8134,7 +8134,7 @@ msgstr "&Mới"
 
 #: gui/src/routemanagerdialog.cpp:790
 msgid "&Go To"
-msgstr "&Đi đến"
+msgstr "&Đi tới"
 
 #: gui/src/routemanagerdialog.cpp:802
 msgid "&Send to GPS"
@@ -8146,11 +8146,11 @@ msgstr "Xóa tất cả"
 
 #: gui/src/routemanagerdialog.cpp:831
 msgid "I&mport GPX..."
-msgstr "Nhập GPX..."
+msgstr "&Nhập GPX..."
 
 #: gui/src/routemanagerdialog.cpp:843
 msgid "Export All Visible..."
-msgstr "Xuất tất cả..."
+msgstr "Xuất tất cả mục đang hiện..."
 
 #: gui/src/routemanagerdialog.cpp:849
 msgid "Backup..."
@@ -8166,11 +8166,11 @@ msgstr "Hiện tất cả lớp"
 
 #: gui/src/routemanagerdialog.cpp:941
 msgid "Layer Name"
-msgstr "Tên Lớp"
+msgstr "Tên lớp"
 
 #: gui/src/routemanagerdialog.cpp:943
 msgid "No. of items"
-msgstr "Số lượng đối tượng"
+msgstr "Số đối tượng"
 
 #: gui/src/routemanagerdialog.cpp:945
 msgid "Layer type"
@@ -8186,11 +8186,11 @@ msgstr "Tạo lớp cố định"
 
 #: gui/src/routemanagerdialog.cpp:987
 msgid "Show WPT names"
-msgstr "Hiển thị tên WPT"
+msgstr "Hiện tên WPT"
 
 #: gui/src/routemanagerdialog.cpp:996
 msgid "List contents"
-msgstr "Danh sách nội dung"
+msgstr "Liệt kê nội dung"
 
 #: gui/src/routemanagerdialog.cpp:1291 gui/src/routemanagerdialog.cpp:1550
 msgid " - "
@@ -8198,7 +8198,7 @@ msgstr " - "
 
 #: gui/src/routemanagerdialog.cpp:1455
 msgid "Are you sure you want to delete <ALL> routes?"
-msgstr "Bạn có chắc bạn muốn xóa <ALL> lộ trình?"
+msgstr "Bạn có chắc muốn xóa <TẤT CẢ> tuyến hành trình?"
 
 #: gui/src/routemanagerdialog.cpp:1624
 msgid "Send Route(s) to OpenCPN Peer"
@@ -8206,15 +8206,15 @@ msgstr "Gửi tuyến tới OpenCPN khác"
 
 #: gui/src/routemanagerdialog.cpp:1656
 msgid "Send Waypoint(s) to OpenCPN Peer"
-msgstr "Gửi điểm đường tới OpenCPN khác"
+msgstr "Gửi điểm chuyển hướng tới OpenCPN khác"
 
 #: gui/src/routemanagerdialog.cpp:1688
 msgid "Send Track(s) to OpenCPN Peer"
-msgstr "Gửi lộ trình tới OpenCPN khác"
+msgstr "Gửi vết tàu tới OpenCPN khác"
 
 #: gui/src/routemanagerdialog.cpp:1855
 msgid "&Merge Selected Tracks"
-msgstr "&Hợp nhất đường đi đã chọn"
+msgstr "&Gộp các vết tàu đã chọn"
 
 #: gui/src/routemanagerdialog.cpp:1857
 msgid "Reduce Data..."
@@ -8222,19 +8222,19 @@ msgstr "Giảm dữ liệu..."
 
 #: gui/src/routemanagerdialog.cpp:1859
 msgid "&Copy as text"
-msgstr "& Sao chép như văn bản"
+msgstr "&Sao chép dạng văn bản"
 
 #: gui/src/routemanagerdialog.cpp:1887
 msgid ""
 "Select the maximum error allowed (in meters)\n"
 "after data reduction:"
 msgstr ""
-"Chọn lỗi tối đa cho phép (m) \n"
-"sau khi dữ liệu giảm:"
+"Chọn sai số tối đa cho phép (mét)\n"
+"sau khi giảm dữ liệu:"
 
 #: gui/src/routemanagerdialog.cpp:1889
 msgid "Reduce Data Precision"
-msgstr "Làm giảm độ chính xác của dữ liệu"
+msgstr "Giảm độ chi tiết dữ liệu"
 
 #: gui/src/routemanagerdialog.cpp:1927
 #, c-format
@@ -8242,28 +8242,28 @@ msgid ""
 "The amount of data used by the track\n"
 " was reduced by %d%%."
 msgstr ""
-"Số lượng dữ liệu được sử dụng bởi đường đi\n"
-" giảm xuống bởi %d%%."
+"Dung lượng dữ liệu của vết tàu\n"
+" đã giảm %d%%."
 
 #: gui/src/routemanagerdialog.cpp:2030
 msgid ""
 "The currently running Track was not merged.\n"
 "You can merge it later when it is completed."
 msgstr ""
-"Đường đi đang chạy không được hợp nhất. \n"
-"Bạn có thể hợp nhất nó sau khi nó được hoàn thành."
+"Vết tàu đang ghi không được gộp.\n"
+"Bạn có thể gộp sau khi ghi xong."
 
 #: gui/src/routemanagerdialog.cpp:2243 gui/src/routemanagerdialog.cpp:2692
 msgid "Are you sure you want to delete the selected object(s)"
-msgstr "Bạn có chắc bạn muốn xóa đối tượng đã chọn"
+msgstr "Bạn có chắc muốn xóa các đối tượng đã chọn"
 
 #: gui/src/routemanagerdialog.cpp:2311
 msgid "OpenCPN Converting Track to Route...."
-msgstr "OpenCPN chuyển đổi đường đi thành tuyến...."
+msgstr "OpenCPN đang chuyển vết tàu thành tuyến hành trình...."
 
 #: gui/src/routemanagerdialog.cpp:2312
 msgid "Processing Waypoints..."
-msgstr "Xử lý điểm đường..."
+msgstr "Đang xử lý điểm chuyển hướng..."
 
 #: gui/src/routemanagerdialog.cpp:2323
 msgid "Done."
@@ -8271,7 +8271,7 @@ msgstr "Hoàn thành."
 
 #: gui/src/routemanagerdialog.cpp:2345
 msgid "Are you sure you want to delete <ALL> tracks?"
-msgstr "Bạn có chắc bạn muốn xóa <TẤT CẢ> đường đi?"
+msgstr "Bạn có chắc muốn xóa <TẤT CẢ> vết tàu?"
 
 #: gui/src/routemanagerdialog.cpp:2415
 msgid "Overruled"
@@ -8279,11 +8279,11 @@ msgstr "Bị ghi đè"
 
 #: gui/src/routemanagerdialog.cpp:2722
 msgid "The waypoint you want to delete is used in a route, do you really want to delete it?"
-msgstr "Điểm đường bạn muốn xóa bỏ được sử dụng trong một tuyến, bạn thực sự muốn xoá nó?"
+msgstr "Điểm chuyển hướng bạn muốn xóa đang nằm trong một tuyến hành trình, bạn có thực sự muốn xóa?"
 
 #: gui/src/routemanagerdialog.cpp:2849
 msgid "Are you sure you want to delete <ALL> waypoints?"
-msgstr "Bạn có chắc bạn muốn xóa <TẤT CẢ> điểm đường?"
+msgstr "Bạn có chắc muốn xóa <TẤT CẢ> điểm chuyển hướng?"
 
 #: gui/src/routemanagerdialog.cpp:2854
 msgid ""
@@ -8291,11 +8291,15 @@ msgid ""
 " Do you want to delete them as well?\n"
 " This will change the routes and disable the anchor alarms.\n"
 " Answering No keeps the waypoints used in routes or alarms."
-msgstr "Có một số điểm đường được sử dụng trong các tuyến đường hoặc báo động neo. \\ N Bạn có muốn xóa chúng? \\ N Điều này sẽ thay đổi các tuyến đường và vô hiệu hóa các báo động neo. \\ N Trả lời Không giữ các điểmđường được sử dụng trong các tuyến đường hoặc cảnh báo."
+msgstr ""
+"Có một số điểm chuyển hướng đang dùng trong tuyến hành trình hoặc báo động neo.\n"
+" Bạn có muốn xóa luôn các điểm đó?\n"
+" Việc này sẽ làm thay đổi tuyến hành trình và tắt báo động neo.\n"
+" Chọn Không để giữ lại các điểm đang dùng trong tuyến hoặc báo động."
 
 #: gui/src/routemanagerdialog.cpp:3017
 msgid "Are you sure you want to delete this layer and <ALL> of its contents?"
-msgstr "Bạn có chắc bạn muốn xoá bỏ lớp này và <TẤT CẢ>nội dung của nó?"
+msgstr "Bạn có chắc muốn xóa lớp này và <TẤT CẢ> nội dung của nó?"
 
 #: gui/src/routemanagerdialog.cpp:3021
 msgid "The file will also be deleted from OpenCPN's layer directory."
@@ -8303,7 +8307,7 @@ msgstr "Tệp cũng sẽ bị xóa khỏi thư mục lớp của OpenCPN."
 
 #: gui/src/routemanagerdialog.cpp:3267
 msgid "(Unnamed Layer)"
-msgstr "(Không rõ tên lớp)"
+msgstr "(Lớp chưa đặt tên)"
 
 #: gui/src/routemanagerdialog.cpp:3326
 msgid "Backup successful"
@@ -8323,11 +8327,11 @@ msgstr ""
 
 #: gui/src/routeman_gui.cpp:61
 msgid "You are trying to delete an active AIS MOB route, are you REALLY sure?"
-msgstr "Bạn đang cố gắng để xóa một tuyến đường hoạt động AIS MOB, bạn thực sự chắc chắn?"
+msgstr "Bạn đang xóa một tuyến hành trình AIS MOB đang hoạt động, bạn THỰC SỰ chắc chắn?"
 
 #: gui/src/route_point_gui.cpp:771
 msgid "The ScaMin value for new waypoints is set to"
-msgstr "Giá trị ScaMin cho điểm đường mới được đặt là"
+msgstr "Giá trị ScaMin cho điểm chuyển hướng mới được đặt là"
 
 #: gui/src/route_point_gui.cpp:772
 msgid "but current chartscale is"
@@ -8335,23 +8339,23 @@ msgstr "nhưng tỷ lệ hải đồ hiện tại là"
 
 #: gui/src/route_point_gui.cpp:774
 msgid "Therefore the new waypoint will not be visible at this zoom level."
-msgstr "Vì vậy điểm đường mới sẽ không hiện ở mức phóng này."
+msgstr "Vì vậy điểm chuyển hướng mới sẽ không hiện ở mức phóng này."
 
 #: gui/src/route_point_gui.cpp:913
 msgid "Waypoint(s) Transmitted."
-msgstr "Đã truyền điểm đường."
+msgstr "Đã truyền điểm chuyển hướng."
 
 #: gui/src/route_point_gui.cpp:917
 msgid "Error on Waypoint Upload. Garmin GPS not connected"
-msgstr "Lỗi tải điểm đường lên. Chưa kết nối GPS Garmin"
+msgstr "Lỗi tải điểm chuyển hướng lên. Chưa kết nối GPS Garmin"
 
 #: gui/src/route_point_gui.cpp:920
 msgid "Error on Waypoint Upload. GPS driver not available"
-msgstr "Lỗi tải điểm đường lên. Không có trình điều khiển GPS"
+msgstr "Lỗi tải điểm chuyển hướng lên. Không có trình điều khiển GPS"
 
 #: gui/src/route_point_gui.cpp:924
 msgid "Error on Waypoint Upload. Please check logfiles..."
-msgstr "Lỗi tải điểm đường lên. Vui lòng kiểm tra tệp nhật ký..."
+msgstr "Lỗi tải điểm chuyển hướng lên. Vui lòng kiểm tra tệp nhật ký..."
 
 #: gui/src/route_printout.cpp:74
 msgid "Route Print"
@@ -8359,7 +8363,7 @@ msgstr "In tuyến"
 
 #: gui/src/route_printout.cpp:81 gui/src/route_prop_dlg.cpp:369 gui/src/track_printout.cpp:74 gui/src/track_prop_dlg.cpp:305
 msgid "Leg"
-msgstr "Chặng hành trình"
+msgstr "Chặng"
 
 #: gui/src/route_printout.cpp:99 gui/src/route_prop_dlg.cpp:402
 msgid "ETA"
@@ -8383,7 +8387,7 @@ msgstr "Đến"
 
 #: gui/src/route_prop_dlg.cpp:150
 msgid "Total route distance calculated using rhumb line (Mercator) distances between waypoints. Rhumb lines maintain a constant bearing but may not represent the shortest path between points."
-msgstr "Tổng quãng đường tuyến tính theo đường loxodromy (Mercator) giữa các điểm đường. Đường loxodromy giữ phương vị không đổi nhưng có thể không phải đường ngắn nhất giữa các điểm."
+msgstr "Tổng quãng đường tuyến tính theo đường loxodromy (Mercator) giữa các điểm chuyển hướng. Đường loxodromy giữ phương vị không đổi nhưng có thể không phải đường ngắn nhất giữa các điểm."
 
 #: gui/src/route_prop_dlg.cpp:163
 msgid "Plan speed"
@@ -8391,7 +8395,7 @@ msgstr "Tốc độ kế hoạch"
 
 #: gui/src/route_prop_dlg.cpp:171
 msgid "Default speed in knots used for route time calculations. This speed is used for all legs unless individual waypoints have their own planned speed values. Time calculations use both the planned speed and the rhumb line distances between waypoints."
-msgstr "Tốc độ mặc định (hải lý/giờ) dùng để tính thời gian tuyến. Tốc độ này áp dụng cho mọi chặng trừ khi từng điểm đường có tốc độ dự kiến riêng. Việc tính thời gian dùng cả tốc độ dự kiến và quãng đường loxodromy giữa các điểm đường."
+msgstr "Tốc độ mặc định (hải lý/giờ) dùng để tính thời gian tuyến. Tốc độ này áp dụng cho mọi chặng trừ khi từng điểm chuyển hướng có tốc độ dự kiến riêng. Việc tính thời gian dùng cả tốc độ dự kiến và quãng đường loxodromy giữa các điểm chuyển hướng."
 
 #: gui/src/route_prop_dlg.cpp:186
 msgid "Enroute"
@@ -8399,7 +8403,7 @@ msgstr "Trên đường"
 
 #: gui/src/route_prop_dlg.cpp:194
 msgid "Estimated total time to complete the route based on planned speeds and rhumb line distances. For each leg, the calculation uses the waypoint's planned speed if available, or the route's default speed if not specified. The time is calculated as: distance Ã· speed for each leg, then summed for the entire route."
-msgstr "Tổng thời gian ước tính để đi hết tuyến dựa trên tốc độ dự kiến và quãng đường loxodromy. Với mỗi chặng, phép tính dùng tốc độ dự kiến của điểm đường nếu có, hoặc tốc độ mặc định của tuyến nếu không chỉ định. Thời gian được tính bằng: quãng đường ÷ tốc độ cho mỗi chặng, rồi cộng lại cho cả tuyến."
+msgstr "Tổng thời gian ước tính để đi hết tuyến dựa trên tốc độ dự kiến và quãng đường loxodromy. Với mỗi chặng, phép tính dùng tốc độ dự kiến của điểm chuyển hướng nếu có, hoặc tốc độ mặc định của tuyến nếu không chỉ định. Thời gian được tính bằng: quãng đường ÷ tốc độ cho mỗi chặng, rồi cộng lại cho cả tuyến."
 
 #: gui/src/route_prop_dlg.cpp:210
 msgid "Departure"
@@ -8419,7 +8423,7 @@ msgstr "Theo cài đặt chung"
 
 #: gui/src/route_prop_dlg.cpp:310 gui/src/track_prop_dlg.cpp:523 gui/src/track_prop_dlg.cpp:765
 msgid "Width"
-msgstr "Chiều Rộng"
+msgstr "Độ rộng"
 
 #: gui/src/route_prop_dlg.cpp:316
 msgid "1 px"
@@ -8463,7 +8467,7 @@ msgstr "10 px"
 
 #: gui/src/route_prop_dlg.cpp:330
 msgid "To waypoint"
-msgstr "Tới điểm đường"
+msgstr "Tới điểm chuyển hướng"
 
 #: gui/src/route_prop_dlg.cpp:340
 msgid "To WP"
@@ -8479,7 +8483,7 @@ msgstr "ETE"
 
 #: gui/src/route_prop_dlg.cpp:463 gui/src/track_prop_dlg.cpp:914
 msgid "wxFB Website"
-msgstr "trang web wxFB"
+msgstr "Trang web wxFB"
 
 #: gui/src/route_prop_dlg.cpp:507 gui/src/route_prop_dlg_impl.cpp:1340 gui/src/track_prop_dlg.cpp:954 gui/src/track_prop_dlg.cpp:1641
 msgid "Links are opened in the default browser."
@@ -8495,19 +8499,19 @@ msgstr "Mở rộng"
 
 #: gui/src/route_prop_dlg.cpp:553
 msgid "Extend this route by connecting it to another route. The button is disabled when: the route is active, is part of a layer, or there is no suitable route to connect to. A suitable route must be visible, different from this route, and share a common waypoint with this route (or have a waypoint very close to the last point of this route)."
-msgstr "Kéo dài tuyến này bằng cách nối với tuyến khác. Nút bị vô hiệu khi: tuyến đang hoạt động, thuộc một lớp, hoặc không có tuyến phù hợp để nối. Tuyến phù hợp phải đang hiện, khác tuyến này và có chung một điểm đường với tuyến này (hoặc có điểm đường rất gần điểm cuối của tuyến này)."
+msgstr "Kéo dài tuyến này bằng cách nối với tuyến khác. Nút bị vô hiệu khi: tuyến đang hoạt động, thuộc một lớp, hoặc không có tuyến phù hợp để nối. Tuyến phù hợp phải đang hiện, khác tuyến này và có chung một điểm chuyển hướng với tuyến này (hoặc có điểm chuyển hướng rất gần điểm cuối của tuyến này)."
 
 #: gui/src/route_prop_dlg.cpp:560 gui/src/track_prop_dlg.cpp:591 gui/src/track_prop_dlg.cpp:993
 msgid "Split"
-msgstr "Chia tách"
+msgstr "Tách"
 
 #: gui/src/route_prop_dlg_impl.cpp:94
 msgid "MoTwilight"
-msgstr "MoTwilight"
+msgstr "Lúc rạng sáng"
 
 #: gui/src/route_prop_dlg_impl.cpp:96
 msgid "Sunrise"
-msgstr "Rạng đông"
+msgstr "Mặt trời mọc"
 
 #: gui/src/route_prop_dlg_impl.cpp:98
 msgid "Daytime"
@@ -8515,11 +8519,11 @@ msgstr "Ban ngày"
 
 #: gui/src/route_prop_dlg_impl.cpp:100
 msgid "Sunset"
-msgstr "Hoàng hôn"
+msgstr "Mặt trời lặn"
 
 #: gui/src/route_prop_dlg_impl.cpp:102
 msgid "EvTwilight"
-msgstr "EvTwilight"
+msgstr "Lúc chạng vạng"
 
 #: gui/src/route_prop_dlg_impl.cpp:104
 msgid "Nighttime"
@@ -8535,11 +8539,11 @@ msgstr "Khởi hành từ"
 
 #: gui/src/route_prop_dlg_impl.cpp:770 gui/src/track_prop_dlg.cpp:394 gui/src/track_prop_dlg.cpp:789 gui/src/track_prop_dlg.cpp:1359
 msgid "Total distance"
-msgstr "Tổng số khoảng cách"
+msgstr "Tổng quãng đường"
 
 #: gui/src/route_prop_dlg_impl.cpp:771
 msgid "Speed (Kts)"
-msgstr "Tốc độ (Kts)"
+msgstr "Tốc độ (hải lý/giờ)"
 
 #: gui/src/route_prop_dlg_impl.cpp:773 gui/src/track_prop_dlg.cpp:1362
 msgid "Departure Time"
@@ -8547,31 +8551,31 @@ msgstr "Thời gian khởi hành"
 
 #: gui/src/route_prop_dlg_impl.cpp:775 gui/src/track_prop_dlg.cpp:807 gui/src/track_prop_dlg.cpp:1364
 msgid "Time enroute"
-msgstr "Thời gian quãng đường đi"
+msgstr "Thời gian hành trình"
 
 #: gui/src/route_prop_dlg_impl.cpp:820
 msgid "Are you sure you want to move Up this waypoint?"
-msgstr "Bạn có chắc muốn chuyển điểm đường này lên?"
+msgstr "Bạn có chắc muốn chuyển điểm chuyển hướng này lên?"
 
 #: gui/src/route_prop_dlg_impl.cpp:821
 msgid "Are you sure you want to move Down this waypoint?"
-msgstr "Bạn có chắc muốn chuyển điểm đường này xuống?"
+msgstr "Bạn có chắc muốn chuyển điểm chuyển hướng này xuống?"
 
 #: gui/src/route_prop_dlg_impl.cpp:823
 msgid "OpenCPN Move Waypoint"
-msgstr "Di chuyển điểm đường OpenCPN"
+msgstr "Di chuyển điểm chuyển hướng OpenCPN"
 
 #: gui/src/route_prop_dlg_impl.cpp:860
 msgid "Are you sure you want to remove this waypoint?"
-msgstr "Bạn có chắc chắn muốn xóa điểm này?"
+msgstr "Bạn có chắc muốn xóa điểm chuyển hướng này?"
 
 #: gui/src/route_prop_dlg_impl.cpp:861
 msgid "OpenCPN Remove Waypoint"
-msgstr "OpenCPN Xóa Điểm"
+msgstr "Xóa điểm chuyển hướng OpenCPN"
 
 #: gui/src/route_prop_dlg_impl.cpp:937 gui/src/track_prop_dlg.cpp:1417
 msgid "&Copy all as text"
-msgstr "& Sao chép tất cả như văn bản"
+msgstr "&Sao chép tất cả dạng văn bản"
 
 #: gui/src/route_prop_dlg_impl.cpp:1080 gui/src/track_prop_dlg.cpp:1300
 msgid "_plus"
@@ -8603,9 +8607,9 @@ msgid ""
 "ENC features may be incomplete or inaccurate.\n"
 "Check the logfile for details."
 msgstr ""
-"Ô S57 cập nhật chuỗi chưa đầy đủ.\n"
-"các tính năng của Nec có thể không đầy đủ hoặc không chính xác.\n"
-"kiểm tra tệp nhật ký để biết chi tiết."
+"Chuỗi cập nhật ô S57 chưa đầy đủ.\n"
+"Đối tượng ENC có thể không đầy đủ hoặc không chính xác.\n"
+"Kiểm tra tệp nhật ký để biết chi tiết."
 
 #: gui/src/s57chart.cpp:5803
 msgid "this file is not available"
@@ -8629,7 +8633,7 @@ msgstr "Ngày bắt đầu: "
 
 #: gui/src/s57chart.cpp:5946
 msgid "<font size=-2>(Sector angles are True Bearings from Seaward)</font><br>"
-msgstr "<font size=-2> (góc khu vực là đúng vòng bi từ biển)</font> <br>"
+msgstr "<font size=-2>(Góc cung đèn là phương vị thật nhìn từ ngoài biển vào)</font><br>"
 
 #: gui/src/safe_mode_gui.cpp:45
 msgid " The last opencpn run seems to have failed."
@@ -8665,11 +8669,11 @@ msgstr "Đang chuẩn bị hải đồ vector "
 
 #: gui/src/send_to_gps_dlg.cpp:101
 msgid "GPS/Plotter Port"
-msgstr "Cổng GPS/Plotter"
+msgstr "Cổng GPS/Máy vẽ hải đồ"
 
 #: gui/src/send_to_gps_dlg.cpp:183
 msgid "Prepare GPS for Route/Waypoint upload and press Send..."
-msgstr "Chuẩn bị GPS cho tuyến đường/điểm đường tải lên và nhấn gửi..."
+msgstr "Chuẩn bị GPS để nhận tuyến hành trình/điểm chuyển hướng rồi bấm Gửi..."
 
 #: gui/src/send_to_gps_dlg.cpp:187
 msgid "Progress..."
@@ -8729,15 +8733,15 @@ msgstr "Kích hoạt sau khi truyền"
 
 #: gui/src/tcmgr.cpp:686
 msgid "It seems you have no tide/current harmonic data installed."
-msgstr "Có vẻ như bạn có không có thủy triều/hiện tại hài hóa dữ liệu đã được cài đặt."
+msgstr "Có vẻ bạn chưa cài dữ liệu hằng số điều hòa thủy triều/dòng triều."
 
 #: gui/src/tcmgr.cpp:1028 gui/src/tc_win.cpp:639
 msgid "LW"
-msgstr "LW"
+msgstr "Nước ròng"
 
 #: gui/src/tcmgr.cpp:1030 gui/src/tc_win.cpp:639
 msgid "HW"
-msgstr "HW"
+msgstr "Nước lớn"
 
 #: gui/src/tcmgr.cpp:1032
 msgid "Unavailable"
@@ -8753,7 +8757,7 @@ msgstr "Trước"
 
 #: gui/src/tc_win.cpp:324
 msgid "Next"
-msgstr "Tiếp theo"
+msgstr "Tiếp"
 
 #: gui/src/tc_win.cpp:328
 msgid "LMT@Station"
@@ -8765,11 +8769,11 @@ msgstr "Chọn hiển thị giờ thủy triều theo UTC hay Giờ trung bình 
 
 #: gui/src/tc_win.cpp:397
 msgid "Reference Station :"
-msgstr "Trạm tham khảo:"
+msgstr "Trạm chuẩn :"
 
 #: gui/src/tc_win.cpp:411
 msgid "Data Source :"
-msgstr "Dữ liệu nguồn:"
+msgstr "Nguồn dữ liệu :"
 
 #: gui/src/tc_win.cpp:847
 msgid "Today"
@@ -8781,23 +8785,23 @@ msgstr "Ngày mai"
 
 #: gui/src/toolbar.cpp:2089
 msgid "No, I don't want to hide it."
-msgstr "Không, tôi không muốn để ẩn nó."
+msgstr "Không, tôi không muốn ẩn."
 
 #: gui/src/toolbar.cpp:2093
 msgid "No, and permanently remove the option to hide it."
-msgstr "Không, và loại bỏ vĩnh viễn các tùy chọn để ẩn nó."
+msgstr "Không, và bỏ hẳn tùy chọn ẩn nút này."
 
 #: gui/src/toolbar.cpp:2097
 msgid "Yes, hide it."
-msgstr "Có, giấu nó."
+msgstr "Có, ẩn đi."
 
 #: gui/src/toolbar.cpp:2104
 msgid ""
 "The Man Over Board button could be an important safety feature.\n"
 "Are you sure you want to hide it?"
 msgstr ""
-"Nút Man bên trên bảng điều khiển có thể là một tính năng an toàn quan trọng.\n"
-"bạn có chắc chắn muốn ẩn nó?"
+"Nút Người rơi xuống nước (MOB) là tính năng an toàn quan trọng.\n"
+"Bạn có chắc muốn ẩn nó?"
 
 #: gui/src/toolbar.cpp:2191
 msgid "Choose Toolbar Icons"
@@ -8805,11 +8809,11 @@ msgstr "Chọn biểu tượng thanh công cụ"
 
 #: gui/src/track_printout.cpp:66
 msgid "Track Print"
-msgstr "In lộ trình"
+msgstr "In vết tàu"
 
 #: gui/src/track_printout.cpp:107
 msgid " "
-msgstr "  "
+msgstr " "
 
 #: gui/src/track_prop_dlg.cpp:313
 msgid "Timestamp"
@@ -8821,7 +8825,7 @@ msgstr "Tốc độ trung bình"
 
 #: gui/src/track_prop_dlg.cpp:420
 msgid "Time Enroute"
-msgstr "Thời gian quãng đường đi"
+msgstr "Thời gian hành trình"
 
 #: gui/src/track_prop_dlg.cpp:451 gui/src/track_prop_dlg.cpp:826
 msgid "Time shown as"
@@ -8869,7 +8873,7 @@ msgstr "10 pixel"
 
 #: gui/src/track_prop_dlg.cpp:540
 msgid "Waypoints"
-msgstr "Điểm"
+msgstr "Điểm chuyển hướng"
 
 #: gui/src/track_prop_dlg.cpp:600
 msgid ""
@@ -8877,17 +8881,17 @@ msgid ""
 "Disabled when the track is active, the track is in a layer, or no suitable track to connect to exists.\n"
 "A suitable track is one that is visible, is different from this track, and has its last point's timestamp earlier than or equal to this track's first point's timestamp."
 msgstr ""
-"Kéo dài lộ trình này bằng cách nối với lộ trình khác.\n"
-"Bị vô hiệu khi lộ trình đang hoạt động, thuộc một lớp, hoặc không có lộ trình phù hợp để nối.\n"
-"Lộ trình phù hợp là lộ trình đang hiện, khác lộ trình này và có thời điểm của điểm cuối sớm hơn hoặc bằng thời điểm của điểm đầu lộ trình này."
+"Kéo dài vết tàu này bằng cách nối với vết tàu khác.\n"
+"Bị vô hiệu khi vết tàu đang hoạt động, thuộc một lớp, hoặc không có vết tàu phù hợp để nối.\n"
+"Vết tàu phù hợp là vết tàu đang hiện, khác vết tàu này và có thời điểm của điểm cuối sớm hơn hoặc bằng thời điểm của điểm đầu vết tàu này."
 
 #: gui/src/track_prop_dlg.cpp:609 gui/src/track_prop_dlg.cpp:1004
 msgid "To route"
-msgstr "Đến lộ trình"
+msgstr "Thành tuyến hành trình"
 
 #: gui/src/track_prop_dlg.cpp:727
 msgid "Display parameters"
-msgstr "Hiển thị các thông số"
+msgstr "Thông số hiển thị"
 
 #: gui/src/track_prop_dlg.cpp:782
 msgid "Statistics"
@@ -8895,15 +8899,15 @@ msgstr "Thống kê"
 
 #: gui/src/track_prop_dlg.cpp:820
 msgid "Recorded points"
-msgstr "Các điểm đã lưu"
+msgstr "Số điểm đã ghi"
 
 #: gui/src/track_prop_dlg.cpp:844
 msgid "LMT@Track Start"
-msgstr "LMT@Đầu lộ trình"
+msgstr "LMT@Đầu vết tàu"
 
 #: gui/src/track_prop_dlg.cpp:999
 msgid "Extend track"
-msgstr "Kéo dài lộ trình"
+msgstr "Kéo dài vết tàu"
 
 #: gui/src/track_prop_dlg.cpp:1362
 msgid "(m/d/y h:m)"
@@ -8911,7 +8915,7 @@ msgstr "(m/d/y h:m)"
 
 #: gui/src/track_prop_dlg.cpp:1470
 msgid "track"
-msgstr "theo dõi"
+msgstr "vết tàu"
 
 #: gui/src/track_prop_dlg.cpp:1879
 msgid "--"
@@ -9055,7 +9059,7 @@ msgstr "Xóa điểm đánh dấu"
 
 #: gui/src/undo.cpp:77
 msgid "Move Waypoint"
-msgstr "Di chuyển điểm"
+msgstr "Dời điểm chuyển hướng"
 
 #: gui/src/update_mgr.cpp:168
 msgid "Install"

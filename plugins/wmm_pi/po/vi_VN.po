@@ -36,9 +36,9 @@ msgid ""
 "The World Magnetic Model Plugin was written by Pavel Kalian and extended by Sean D'Epagnier to support plotting."
 msgstr ""
 "\n"
-"Vẽ Mô hình từ trường Trái Đất cho phép người dùng đối chiếu giá trị độ lệch từ in trên nhiều hải đồ raster.\n"
+"Vẽ Mô hình từ trường Trái Đất cho phép người dùng đối chiếu giá trị độ lệch địa từ in trên nhiều hải đồ raster.\n"
 "\n"
-"Độ lệch từ là góc giữa hướng Bắc thật và Bắc từ.\n"
+"Độ lệch địa từ là góc giữa hướng Bắc thật và Bắc từ.\n"
 "Độ từ khuynh (dip) là góc thẳng đứng của từ trường.\n"
 "\t(+- 90 tại các cực từ)\n"
 "Cường độ từ trường tính bằng nano tesla, từ\n"
@@ -160,7 +160,7 @@ msgstr "Vari"
 
 #: src/WmmUIDialog.cpp:128 src/WmmUIDialog.cpp:238
 msgid "Magnetic Variation"
-msgstr "Độ lệch từ"
+msgstr "Độ lệch địa từ"
 
 #: src/WmmUIDialog.cpp:146
 msgid "Cursor"
@@ -184,7 +184,7 @@ msgstr "Mở rộng"
 
 #: src/WmmUIDialog.cpp:343
 msgid "Variation only"
-msgstr "Chỉ độ lệch từ"
+msgstr "Chỉ độ lệch địa từ"
 
 #: src/WmmUIDialog.cpp:345
 msgid "View"
@@ -216,7 +216,7 @@ msgstr "Hủy"
 
 #: src/WmmUIDialog.cpp:412 src/MagneticPlotMap.cpp:399
 msgid "Variation"
-msgstr "Độ lệch từ"
+msgstr "Độ lệch địa từ"
 
 #: src/WmmUIDialog.cpp:422 src/WmmUIDialog.cpp:436
 msgid "Degrees"
