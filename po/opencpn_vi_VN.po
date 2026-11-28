@@ -20,7 +20,7 @@ msgstr ""
 
 #: model/include/model/track.h:154 gui/src/ocpn_frame.cpp:3170 gui/src/ocpn_frame.cpp:6275 gui/src/ocpn_frame.cpp:6392
 msgid "(Unnamed Track)"
-msgstr "(Vết tàu chưa đặt tên)"
+msgstr "(Vệt nước chưa đặt tên)"
 
 #: model/include/model/track.h:162 model/include/model/track.h:167
 msgid "(Unknown Date)"
@@ -2430,7 +2430,7 @@ msgid ""
 "The received route already exists on this system.\n"
 "Replace?"
 msgstr ""
-"Tuyến hành trình nhận được đã có trên hệ thống này.\n"
+"Tuyến đường nhận được đã có trên hệ thống này.\n"
 "Thay thế?"
 
 #: model/src/rest_server.cpp:646 model/src/rest_server.cpp:689 model/src/rest_server.cpp:730
@@ -2442,7 +2442,7 @@ msgid ""
 "The received track already exists on this system.\n"
 "Replace?"
 msgstr ""
-"Vết tàu nhận được đã có trên hệ thống này.\n"
+"Vệt nước nhận được đã có trên hệ thống này.\n"
 "Thay thế?"
 
 #: model/src/rest_server.cpp:729
@@ -2450,7 +2450,7 @@ msgid ""
 "The received waypoint already exists on this system.\n"
 "Replace?"
 msgstr ""
-"Điểm chuyển hướng nhận được đã có trên hệ thống này.\n"
+"Điểm tham chiếu nhận được đã có trên hệ thống này.\n"
 "Thay thế?"
 
 #: model/src/route.cpp:137
@@ -2463,9 +2463,9 @@ msgid ""
 "\n"
 "Do you want to rename the waypoints?"
 msgstr ""
-"Các điểm chuyển hướng có thể được đổi tên theo thứ tự mới, tên sẽ là '001', '002' v.v.\n"
+"Các điểm tham chiếu có thể được đổi tên theo thứ tự mới, tên sẽ là '001', '002' v.v.\n"
 "\n"
-"Bạn có muốn đổi tên các điểm chuyển hướng không?"
+"Bạn có muốn đổi tên các điểm tham chiếu không?"
 
 #: model/src/routeman.cpp:930
 msgid ""
@@ -2473,9 +2473,9 @@ msgid ""
 "\n"
 "Do you want to rename the waypoints?"
 msgstr ""
-"Các điểm chuyển hướng sẽ được đổi tên theo thứ tự tự nhiên, tên sẽ là '001', '002' v.v.\n"
+"Các điểm tham chiếu sẽ được đổi tên theo thứ tự tự nhiên, tên sẽ là '001', '002' v.v.\n"
 "\n"
-"Bạn có muốn đổi tên các điểm chuyển hướng không?"
+"Bạn có muốn đổi tên các điểm tham chiếu không?"
 
 #: model/src/std_serial_io.cpp:84
 msgid "NMEA input device open failed: "
@@ -2507,7 +2507,7 @@ msgstr "Thuộc tính liên kết"
 
 #: gui/include/gui/mark_info.h:95 gui/include/gui/mark_info.h:424 gui/src/chcanv.cpp:10955 gui/src/routemanagerdialog.cpp:2659 gui/src/route_prop_dlg_impl.cpp:895
 msgid "Waypoint Properties"
-msgstr "Thuộc tính điểm chuyển hướng"
+msgstr "Thuộc tính điểm tham chiếu"
 
 #: gui/include/gui/n0183_ctx_factory.h:39
 msgid "Overwrite Garmin device route number 1?"
@@ -2535,15 +2535,15 @@ msgstr "In hải đồ"
 
 #: gui/include/gui/route_printout.h:63
 msgid "Print Route"
-msgstr "In tuyến hành trình"
+msgstr "In tuyến đường"
 
 #: gui/include/gui/route_printout.h:65
 msgid "Print Waypoint Name"
-msgstr "In tên điểm chuyển hướng"
+msgstr "In tên điểm tham chiếu"
 
 #: gui/include/gui/route_printout.h:67
 msgid "Print Waypoint Position"
-msgstr "In vị trí điểm chuyển hướng"
+msgstr "In vị trí điểm tham chiếu"
 
 #: gui/include/gui/route_printout.h:69
 msgid "Print Waypoint Course to Next"
@@ -2571,11 +2571,11 @@ msgstr "Sự kiện thủy triều kế tiếp"
 
 #: gui/include/gui/route_printout.h:81
 msgid "Print Waypoint Description"
-msgstr "In mô tả điểm chuyển hướng"
+msgstr "In mô tả điểm tham chiếu"
 
 #: gui/include/gui/route_prop_dlg.h:173 gui/include/gui/route_prop_dlg_impl.h:104 gui/src/canvas_menu.cpp:1881 gui/src/chcanv.cpp:8551 gui/src/route_prop_dlg_impl.cpp:489
 msgid "Route Properties"
-msgstr "Thuộc tính tuyến hành trình"
+msgstr "Thuộc tính tuyến đường"
 
 #: gui/include/gui/s57_query_dlg.h:99 gui/include/gui/s57_query_dlg.h:105 gui/src/s57_query_dlg.cpp:216
 msgid "Extra Object Info"
@@ -2587,31 +2587,31 @@ msgstr "Gửi tới thiết bị khác"
 
 #: gui/include/gui/track_printout.h:59
 msgid "Print Track"
-msgstr "In vết tàu"
+msgstr "In vệt nước"
 
 #: gui/include/gui/track_printout.h:61
 msgid "Print Track Position"
-msgstr "In vị trí vết tàu"
+msgstr "In vị trí vệt nước"
 
 #: gui/include/gui/track_printout.h:63
 msgid "Print Track Course"
-msgstr "In hướng vết tàu"
+msgstr "In hướng vệt nước"
 
 #: gui/include/gui/track_printout.h:65
 msgid "Print Track Distance"
-msgstr "In khoảng cách vết tàu"
+msgstr "In khoảng cách vệt nước"
 
 #: gui/include/gui/track_printout.h:67
 msgid "Print Track Time"
-msgstr "In thời gian vết tàu"
+msgstr "In thời gian vệt nước"
 
 #: gui/include/gui/track_printout.h:69
 msgid "Print Track Speed"
-msgstr "In tốc độ vết tàu"
+msgstr "In tốc độ vệt nước"
 
 #: gui/include/gui/track_prop_dlg.h:197 gui/src/track_prop_dlg.cpp:1234 gui/src/track_prop_dlg.cpp:1248
 msgid "Track properties"
-msgstr "Thuộc tính vết tàu"
+msgstr "Thuộc tính vệt nước"
 
 #: gui/include/gui/wiz_ui.h:68 gui/include/gui/wiz_ui_proto.h:87
 msgid "OpenCPN Initial Configuration"
@@ -3079,15 +3079,15 @@ msgstr "Báo cáo từ tàu: Thông tin khác - xem nội dung kèm theo"
 
 #: gui/src/ais.cpp:214
 msgid "Route: Recommended route"
-msgstr "Tuyến hành trình: Tuyến khuyến nghị"
+msgstr "Tuyến đường: Tuyến khuyến nghị"
 
 #: gui/src/ais.cpp:215
 msgid "Route: Alternative route"
-msgstr "Tuyến hành trình: Tuyến thay thế"
+msgstr "Tuyến đường: Tuyến thay thế"
 
 #: gui/src/ais.cpp:216
 msgid "Route: Recommended route through ice"
-msgstr "Tuyến hành trình: Tuyến khuyến nghị qua vùng băng"
+msgstr "Tuyến đường: Tuyến khuyến nghị qua vùng băng"
 
 #: gui/src/ais.cpp:219
 msgid "Other - Define in associated text field"
@@ -3115,7 +3115,7 @@ msgid ""
 msgstr ""
 "\n"
 "Mục tiêu AIS này đang bật Theo dõi liên tục trong thuộc tính MMSI\n"
-"Vì vậy việc ghi vết tàu liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
+"Vì vậy việc ghi vệt nước liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
 "\n"
 "Bạn có muốn dừng Theo dõi liên tục cho mục tiêu này không?\n"
 
@@ -3137,7 +3137,7 @@ msgstr "&Nhảy tới"
 
 #: gui/src/ais_target_alert_dlg.cpp:192 gui/src/ais_target_query_dlg.cpp:274
 msgid "Create Waypoint"
-msgstr "Tạo điểm chuyển hướng"
+msgstr "Tạo điểm tham chiếu"
 
 #: gui/src/ais_target_alert_dlg.cpp:198
 msgid "&Acknowledge"
@@ -3205,15 +3205,15 @@ msgstr "Tạo WPT"
 
 #: gui/src/ais_target_list_dlg.cpp:729
 msgid "Hide All Tracks"
-msgstr "Ẩn tất cả vết tàu"
+msgstr "Ẩn tất cả vệt nước"
 
 #: gui/src/ais_target_list_dlg.cpp:737
 msgid "Show All Tracks"
-msgstr "Hiển thị tất cả vết tàu"
+msgstr "Hiển thị tất cả vệt nước"
 
 #: gui/src/ais_target_list_dlg.cpp:745
 msgid "Toggle track"
-msgstr "Bật/tắt vết tàu"
+msgstr "Bật/tắt vệt nước"
 
 #: gui/src/ais_target_list_dlg.cpp:753
 msgid "Copy MMSI"
@@ -3245,14 +3245,14 @@ msgstr "Tách danh sách mục tiêu"
 
 #: gui/src/ais_target_query_dlg.cpp:139 gui/src/ais_target_query_dlg.cpp:278 gui/src/ais_target_query_dlg.cpp:309
 msgid "Record Track"
-msgstr "Ghi vết tàu"
+msgstr "Ghi vệt nước"
 
 #: gui/src/ais_target_query_dlg.cpp:172
 msgid ""
 "The recently captured track of this target has been recorded.\n"
 "Do you want to continue recording until the end of the current OpenCPN session?"
 msgstr ""
-"Vết gần đây của mục tiêu này đã được ghi lại.\n"
+"Vệt nước gần đây của mục tiêu này đã được ghi lại.\n"
 "Bạn có muốn tiếp tục ghi tới khi kết thúc phiên OpenCPN hiện tại không?"
 
 #: gui/src/ais_target_query_dlg.cpp:195 gui/src/font_mgr.cpp:538
@@ -3265,11 +3265,11 @@ msgstr "OK"
 
 #: gui/src/ais_target_query_dlg.cpp:307
 msgid "Save Track"
-msgstr "Lưu vết tàu"
+msgstr "Lưu vệt nước"
 
 #: gui/src/api_121.cpp:374 gui/src/canvas_menu.cpp:1198
 msgid "Temporary GOTO Route"
-msgstr "Tuyến hành trình GOTO tạm thời"
+msgstr "Tuyến đường GOTO tạm thời"
 
 #: gui/src/api_121.cpp:375 gui/src/api_121.cpp:549 gui/src/canvas_menu.cpp:1199 gui/src/canvas_menu.cpp:1271 gui/src/routemanagerdialog.cpp:2784
 msgid "Here"
@@ -3281,7 +3281,7 @@ msgstr "Tại kia"
 
 #: gui/src/api_121.cpp:545 gui/src/canvas_menu.cpp:1267 gui/src/routemanagerdialog.cpp:2419 gui/src/routemanagerdialog.cpp:2780
 msgid "(Unnamed Waypoint)"
-msgstr "(Điểm chuyển hướng chưa đặt tên)"
+msgstr "(Điểm tham chiếu chưa đặt tên)"
 
 #: gui/src/api_121.cpp:546 gui/src/canvas_menu.cpp:1268 gui/src/routemanagerdialog.cpp:2781
 msgid "Go to "
@@ -3305,7 +3305,7 @@ msgstr "Làm lại"
 
 #: gui/src/canvas_menu.cpp:349
 msgid "End Route"
-msgstr "Kết thúc tuyến hành trình"
+msgstr "Kết thúc tuyến đường"
 
 #: gui/src/canvas_menu.cpp:355
 msgid "Measure Off"
@@ -3333,7 +3333,7 @@ msgstr "Thả điểm đánh dấu"
 
 #: gui/src/canvas_menu.cpp:477
 msgid "New Route..."
-msgstr "Tuyến hành trình mới..."
+msgstr "Tuyến đường mới..."
 
 #: gui/src/canvas_menu.cpp:481
 msgid "Move Boat Here"
@@ -3369,15 +3369,15 @@ msgstr "Đặt XTE về 0"
 
 #: gui/src/canvas_menu.cpp:536
 msgid "Paste Waypoint"
-msgstr "Dán điểm chuyển hướng"
+msgstr "Dán điểm tham chiếu"
 
 #: gui/src/canvas_menu.cpp:540 gui/src/canvas_menu.cpp:548
 msgid "Paste Route"
-msgstr "Dán tuyến hành trình"
+msgstr "Dán tuyến đường"
 
 #: gui/src/canvas_menu.cpp:544 gui/src/canvas_menu.cpp:549
 msgid "Paste Track"
-msgstr "Dán vết tàu"
+msgstr "Dán vệt nước"
 
 #: gui/src/canvas_menu.cpp:559
 msgid "CM93 Offset Dialog..."
@@ -3417,11 +3417,11 @@ msgstr "Danh sách mục tiêu..."
 
 #: gui/src/canvas_menu.cpp:644
 msgid "Hide Target Track"
-msgstr "Ẩn vết mục tiêu"
+msgstr "Ẩn vệt nước mục tiêu"
 
 #: gui/src/canvas_menu.cpp:647
 msgid "Show Target Track"
-msgstr "Hiện vết mục tiêu"
+msgstr "Hiện vệt nước mục tiêu"
 
 #: gui/src/canvas_menu.cpp:651
 msgid "Copy Target MMSI"
@@ -3453,7 +3453,7 @@ msgstr "Tuyến chưa đặt tên"
 
 #: gui/src/canvas_menu.cpp:715
 msgid "Layer Route"
-msgstr "Tuyến hành trình trong lớp"
+msgstr "Tuyến đường trong lớp"
 
 #: gui/src/canvas_menu.cpp:716 gui/src/canvas_menu.cpp:733 gui/src/canvas_menu.cpp:805 gui/src/canvas_menu.cpp:808 gui/src/canvas_menu.cpp:835 gui/src/canvas_menu.cpp:842 gui/src/canvas_menu.cpp:912 gui/src/canvas_menu.cpp:916
 msgid "Properties"
@@ -3461,7 +3461,7 @@ msgstr "Thuộc tính"
 
 #: gui/src/canvas_menu.cpp:723 gui/src/canvas_menu.cpp:740 gui/src/canvas_menu.cpp:854
 msgid "Activate Next Waypoint"
-msgstr "Kích hoạt điểm chuyển hướng kế tiếp"
+msgstr "Kích hoạt điểm tham chiếu kế tiếp"
 
 #: gui/src/canvas_menu.cpp:725 gui/src/canvas_menu.cpp:742 gui/src/routemanagerdialog.cpp:1364
 msgid "Deactivate"
@@ -3473,15 +3473,15 @@ msgstr "Kích hoạt"
 
 #: gui/src/canvas_menu.cpp:732 gui/src/chcanv.cpp:4073 gui/src/chcanv.cpp:11863 gui/src/concanv.cpp:130 gui/src/concanv.cpp:145 gui/src/concanv.cpp:182 gui/src/concanv.cpp:529 gui/src/concanv.cpp:544 gui/src/concanv.cpp:582
 msgid "Route"
-msgstr "Tuyến hành trình"
+msgstr "Tuyến đường"
 
 #: gui/src/canvas_menu.cpp:748
 msgid "Insert Waypoint"
-msgstr "Chèn điểm chuyển hướng"
+msgstr "Chèn điểm tham chiếu"
 
 #: gui/src/canvas_menu.cpp:749 gui/src/undo.cpp:80
 msgid "Append Waypoint"
-msgstr "Thêm điểm chuyển hướng vào cuối"
+msgstr "Thêm điểm tham chiếu vào cuối"
 
 #: gui/src/canvas_menu.cpp:754
 msgid "Split around Leg"
@@ -3501,15 +3501,15 @@ msgstr "Đảo ngược..."
 
 #: gui/src/canvas_menu.cpp:762
 msgid "Hide Waypoint Names"
-msgstr "Ẩn tên điểm chuyển hướng"
+msgstr "Ẩn tên điểm tham chiếu"
 
 #: gui/src/canvas_menu.cpp:765
 msgid "Show Waypoint Names"
-msgstr "Hiện tên điểm chuyển hướng"
+msgstr "Hiện tên điểm tham chiếu"
 
 #: gui/src/canvas_menu.cpp:768
 msgid "Resequence Waypoints..."
-msgstr "Sắp xếp lại số thứ tự điểm chuyển hướng..."
+msgstr "Sắp xếp lại số thứ tự điểm tham chiếu..."
 
 #: gui/src/canvas_menu.cpp:782 gui/src/canvas_menu.cpp:885
 msgid "Send to new GPS"
@@ -3517,31 +3517,31 @@ msgstr "Gửi đến GPS mới"
 
 #: gui/src/canvas_menu.cpp:804
 msgid "Layer Track"
-msgstr "Vết tàu trong lớp"
+msgstr "Vệt nước trong lớp"
 
 #: gui/src/canvas_menu.cpp:807 gui/src/chcanv.cpp:4249
 msgid "Track"
-msgstr "Vết tàu"
+msgstr "Vệt nước"
 
 #: gui/src/canvas_menu.cpp:825
 msgid "Unnamed Waypoint"
-msgstr "Điểm chuyển hướng chưa đặt tên"
+msgstr "Điểm tham chiếu chưa đặt tên"
 
 #: gui/src/canvas_menu.cpp:833 gui/src/canvas_menu.cpp:910
 msgid "Layer Waypoint"
-msgstr "Điểm chuyển hướng trong lớp"
+msgstr "Điểm tham chiếu trong lớp"
 
 #: gui/src/canvas_menu.cpp:840 gui/src/route_printout.cpp:84
 msgid "Waypoint"
-msgstr "Điểm chuyển hướng"
+msgstr "Điểm tham chiếu"
 
 #: gui/src/canvas_menu.cpp:859
 msgid "Remove from Route"
-msgstr "Bỏ khỏi tuyến hành trình"
+msgstr "Bỏ khỏi tuyến đường"
 
 #: gui/src/canvas_menu.cpp:865
 msgid "Split Route at Waypoint"
-msgstr "Tách tuyến tại điểm chuyển hướng"
+msgstr "Tách tuyến tại điểm tham chiếu"
 
 #: gui/src/canvas_menu.cpp:902
 msgid "Unnamed Mark"
@@ -3573,11 +3573,11 @@ msgstr "Hiện thông tin thủy triều"
 
 #: gui/src/canvas_menu.cpp:1021
 msgid "Show Current Information"
-msgstr "Hiện thông tin dòng triều"
+msgstr "Hiện thông tin dòng chảy"
 
 #: gui/src/canvas_menu.cpp:1507 gui/src/canvas_menu.cpp:1541 gui/src/routemanagerdialog.cpp:1539
 msgid "Rename Waypoints?"
-msgstr "Đổi tên điểm chuyển hướng?"
+msgstr "Đổi tên điểm tham chiếu?"
 
 #: gui/src/canvas_menu.cpp:1682 gui/src/route_prop_dlg_impl.cpp:1020 gui/src/track_prop_dlg.cpp:1326
 msgid "_A"
@@ -3589,23 +3589,23 @@ msgstr "_B"
 
 #: gui/src/canvas_menu.cpp:1762
 msgid "Send Waypoint to OpenCPN Peer"
-msgstr "Gửi điểm chuyển hướng tới OpenCPN khác"
+msgstr "Gửi điểm tham chiếu tới OpenCPN khác"
 
 #: gui/src/canvas_menu.cpp:1806
 msgid "Send Route to OpenCPN Peer"
-msgstr "Gửi tuyến hành trình tới OpenCPN khác"
+msgstr "Gửi tuyến đường tới OpenCPN khác"
 
 #: gui/src/canvas_menu.cpp:1895
 msgid "Are you sure you want to delete this track?"
-msgstr "Bạn có chắc muốn xóa vết tàu này?"
+msgstr "Bạn có chắc muốn xóa vệt nước này?"
 
 #: gui/src/canvas_menu.cpp:1896 gui/src/routeman_gui.cpp:266
 msgid "OpenCPN Track Delete"
-msgstr "Xóa vết tàu OpenCPN"
+msgstr "Xóa vệt nước OpenCPN"
 
 #: gui/src/canvas_menu.cpp:1938
 msgid "Send Track to OpenCPN Peer"
-msgstr "Gửi vết tàu tới OpenCPN khác"
+msgstr "Gửi vệt nước tới OpenCPN khác"
 
 #: gui/src/canvas_options.cpp:107
 msgid "Chart Panel Options"
@@ -3669,7 +3669,7 @@ msgstr "Hiện trạm thủy triều"
 
 #: gui/src/canvas_options.cpp:244 gui/src/ocpn_frame.cpp:3658
 msgid "Show Currents"
-msgstr "Hiện dòng triều"
+msgstr "Hiện dòng chảy"
 
 #: gui/src/canvas_options.cpp:255
 msgid "Vector Charts"
@@ -3954,7 +3954,7 @@ msgstr "\" trống, chuyển sang nhóm \"Tất cả hải đồ đang dùng\"."
 
 #: gui/src/chcanv.cpp:4075 gui/src/chcanv.cpp:11865
 msgid "Layer Route: "
-msgstr "Lớp tuyến hành trình: "
+msgstr "Lớp tuyến đường: "
 
 #: gui/src/chcanv.cpp:4078 gui/src/chcanv.cpp:4254
 msgid "(unnamed)"
@@ -3986,11 +3986,11 @@ msgstr "%H:%M"
 
 #: gui/src/chcanv.cpp:4251
 msgid "Layer Track: "
-msgstr "Vết tàu trong lớp: "
+msgstr "Vệt nước trong lớp: "
 
 #: gui/src/chcanv.cpp:4258
 msgid "Total Track: "
-msgstr "Tổng vết tàu: "
+msgstr "Tổng vệt nước: "
 
 #: gui/src/chcanv.cpp:4283
 msgid "Segment Created: "
@@ -4034,15 +4034,15 @@ msgstr "Phóng to để xem thêm thông tin"
 
 #: gui/src/chcanv.cpp:8719 gui/src/chcanv.cpp:9348
 msgid "Use nearby waypoint?"
-msgstr "Dùng điểm chuyển hướng gần đó?"
+msgstr "Dùng điểm tham chiếu gần đó?"
 
 #: gui/src/chcanv.cpp:8724
 msgid "Use nearby nameless waypoint and name it M with a unique number?"
-msgstr "Dùng điểm chuyển hướng không tên gần đó và đặt tên M kèm số duy nhất?"
+msgstr "Dùng điểm tham chiếu không tên gần đó và đặt tên M kèm số duy nhất?"
 
 #: gui/src/chcanv.cpp:8730 gui/src/chcanv.cpp:8778 gui/src/chcanv.cpp:8799 gui/src/chcanv.cpp:8862 gui/src/chcanv.cpp:9348 gui/src/chcanv.cpp:9386 gui/src/chcanv.cpp:9406 gui/src/chcanv.cpp:9465 gui/src/chcanv.cpp:9884 gui/src/chcanv.cpp:9902 gui/src/chcanv.cpp:10157 gui/src/chcanv.cpp:10175
 msgid "OpenCPN Route Create"
-msgstr "Tạo tuyến hành trình OpenCPN"
+msgstr "Tạo tuyến đường OpenCPN"
 
 #: gui/src/chcanv.cpp:8770 gui/src/chcanv.cpp:9378
 msgid "Insert first part of this route in the new route?"
@@ -4074,11 +4074,11 @@ msgstr ""
 
 #: gui/src/chcanv.cpp:8855 gui/src/chcanv.cpp:9460
 msgid "Would you like include the Great Circle routing points for this leg?"
-msgstr "Bạn có muốn thêm các điểm chuyển hướng theo cung vòng lớn cho chặng này không?"
+msgstr "Bạn có muốn thêm các điểm tham chiếu theo cung vòng lớn cho chặng này không?"
 
 #: gui/src/chcanv.cpp:9850 gui/src/chcanv.cpp:10124
 msgid "Replace this RoutePoint by the nearby Waypoint?"
-msgstr "Thay điểm tuyến này bằng điểm chuyển hướng gần đó?"
+msgstr "Thay điểm tuyến này bằng điểm tham chiếu gần đó?"
 
 #: gui/src/chcanv.cpp:9852 gui/src/chcanv.cpp:10126
 msgid "OpenCPN RoutePoint change"
@@ -4102,7 +4102,7 @@ msgstr "Chèn toàn bộ tuyến vào tuyến đang kéo?"
 
 #: gui/src/chcanv.cpp:9915 gui/src/chcanv.cpp:10188
 msgid "Do you really want to delete and replace this WayPoint"
-msgstr "Bạn có thực sự muốn xóa và thay thế điểm chuyển hướng này"
+msgstr "Bạn có thực sự muốn xóa và thay thế điểm tham chiếu này"
 
 #: gui/src/chcanv.cpp:9917 gui/src/chcanv.cpp:10190
 msgid "which has been created manually?"
@@ -4125,32 +4125,32 @@ msgid ""
 "There is an existing waypoint at the same location as the one you are pasting. Would you like to merge the pasted data with it?\n"
 "\n"
 msgstr ""
-"Đã có một điểm chuyển hướng trùng vị trí với điểm bạn đang dán. Bạn có muốn gộp dữ liệu dán vào điểm đó không?\n"
+"Đã có một điểm tham chiếu trùng vị trí với điểm bạn đang dán. Bạn có muốn gộp dữ liệu dán vào điểm đó không?\n"
 "\n"
 
 #: gui/src/chcanv.cpp:11047
 msgid "Answering 'No' will create a new waypoint at the same location."
-msgstr "Chọn 'Không' sẽ tạo điểm chuyển hướng mới tại cùng vị trí."
+msgstr "Chọn 'Không' sẽ tạo điểm tham chiếu mới tại cùng vị trí."
 
 #: gui/src/chcanv.cpp:11048
 msgid "Merge waypoint?"
-msgstr "Gộp điểm chuyển hướng?"
+msgstr "Gộp điểm tham chiếu?"
 
 #: gui/src/chcanv.cpp:11114
 msgid ""
 "There are existing waypoints at the same location as some of the ones you are pasting. Would you like to just merge the pasted data into them?\n"
 "\n"
 msgstr ""
-"Đã có các điểm chuyển hướng trùng vị trí với một số điểm bạn đang dán. Bạn có muốn gộp dữ liệu dán vào các điểm đó không?\n"
+"Đã có các điểm tham chiếu trùng vị trí với một số điểm bạn đang dán. Bạn có muốn gộp dữ liệu dán vào các điểm đó không?\n"
 "\n"
 
 #: gui/src/chcanv.cpp:11117
 msgid "Answering 'No' will create all new waypoints for this route."
-msgstr "Chọn 'Không' sẽ tạo toàn bộ điểm chuyển hướng mới cho tuyến hành trình này."
+msgstr "Chọn 'Không' sẽ tạo toàn bộ điểm tham chiếu mới cho tuyến đường này."
 
 #: gui/src/chcanv.cpp:11118
 msgid "Merge waypoints?"
-msgstr "Gộp các điểm chuyển hướng?"
+msgstr "Gộp các điểm tham chiếu?"
 
 #: gui/src/chcanv.cpp:11647 gui/src/font_mgr.cpp:272 gui/src/font_mgr.cpp:542 gui/src/rollover_win.cpp:137 gui/src/rollover_win.cpp:304
 msgid "RouteLegInfoRollover"
@@ -4636,12 +4636,12 @@ msgid ""
 "the only transmitted messages.\n"
 msgstr ""
 "\n"
-"Thông thường OpenCPN gửi câu RMB (khoảng cách và hướng tới điểm chuyển hướng\n"
+"Thông thường OpenCPN gửi câu RMB (khoảng cách và hướng tới điểm tham chiếu\n"
 "v.v.) và RMC (vị trí, hướng v.v.) khi có\n"
-"điểm chuyển hướng đang hoạt động. Talker ID mặc định là EC.\n"
+"điểm tham chiếu đang hoạt động. Talker ID mặc định là EC.\n"
 "\n"
 "Trong một số trường hợp các bản tin này (ECRMB và ECRMC) cũng cần\n"
-"ngay cả khi không có điểm chuyển hướng hoạt động. Tùy chọn này cho phép điều đó.\n"
+"ngay cả khi không có điểm tham chiếu hoạt động. Tùy chọn này cho phép điều đó.\n"
 "\n"
 "Rõ ràng, tùy chọn này có rủi ro với tàu có\n"
 "lái tự động không được gài thủ công -- các bản tin RMB \"giả\"\n"
@@ -5234,11 +5234,11 @@ msgstr "Tuyến OpenCPN"
 
 #: gui/src/kml.cpp:510
 msgid "OpenCPN Track"
-msgstr "Vết tàu OpenCPN"
+msgstr "Vệt nước OpenCPN"
 
 #: gui/src/kml.cpp:559
 msgid "OpenCPN Waypoint"
-msgstr "Điểm chuyển hướng OpenCPN"
+msgstr "Điểm tham chiếu OpenCPN"
 
 #: gui/src/kml.cpp:630
 msgid "Choose Format for Copy"
@@ -5250,7 +5250,7 @@ msgstr "Chuẩn KML (Google Earth và những phần mềm khác)"
 
 #: gui/src/kml.cpp:642
 msgid "KML with extended waypoint data (QtVlm)"
-msgstr "KML kèm dữ liệu mở rộng của điểm chuyển hướng (QtVlm)"
+msgstr "KML kèm dữ liệu mở rộng của điểm tham chiếu (QtVlm)"
 
 #: gui/src/link_prop_dlg.cpp:47
 msgid "Link"
@@ -5370,11 +5370,11 @@ msgstr "Cơ bản"
 
 #: gui/src/mark_info.cpp:306
 msgid "This waypoint is part of a layer and can't be edited"
-msgstr "Điểm chuyển hướng này thuộc một lớp và không thể sửa"
+msgstr "Điểm tham chiếu này thuộc một lớp và không thể sửa"
 
 #: gui/src/mark_info.cpp:323 gui/src/mark_info.cpp:492
 msgid "Show waypoint name"
-msgstr "Hiện tên điểm chuyển hướng"
+msgstr "Hiện tên điểm tham chiếu"
 
 #: gui/src/mark_info.cpp:336 gui/src/options.cpp:2217 gui/src/options.cpp:2280
 msgid "Combo!"
@@ -5450,7 +5450,7 @@ msgstr "Trạm thủy triều"
 
 #: gui/src/mark_info.cpp:583
 msgid "Associate this waypoint with a tide station to quickly access tide predictions. Select from nearby stations or leave empty for no association."
-msgstr "Gắn điểm chuyển hướng này với một trạm thủy triều để xem nhanh dự báo thủy triều. Chọn trạm gần đó hoặc để trống nếu không gắn."
+msgstr "Gắn điểm tham chiếu này với một trạm thủy triều để xem nhanh dự báo thủy triều. Chọn trạm gần đó hoặc để trống nếu không gắn."
 
 #: gui/src/mark_info.cpp:594
 msgid "Arrival Radius"
@@ -5458,7 +5458,7 @@ msgstr "Bán kính đến"
 
 #: gui/src/mark_info.cpp:601
 msgid "Distance from the waypoint at which OpenCPN will consider the waypoint reached. Used for automatic waypoint advancement during active navigation."
-msgstr "Khoảng cách tới điểm chuyển hướng mà OpenCPN coi là đã đến điểm. Dùng để tự động chuyển điểm chuyển hướng khi đang dẫn đường."
+msgstr "Khoảng cách tới điểm tham chiếu mà OpenCPN coi là đã đến điểm. Dùng để tự động chuyển điểm tham chiếu khi đang dẫn đường."
 
 #: gui/src/mark_info.cpp:613
 msgid "Planned Speed"
@@ -5470,9 +5470,9 @@ msgid ""
 "\n"
 "If left blank, the route's default speed will be used for this leg. Individual waypoint speeds override the route-level speed setting."
 msgstr ""
-"Nhập tốc độ tàu dự kiến cho chặng SAU điểm chuyển hướng này. Tốc độ này dùng khi đi TỪ điểm chuyển hướng này TỚI điểm kế tiếp trong tuyến. Giá trị dùng để tính thời gian dự kiến đến điểm kế tiếp dựa trên ETD tại điểm này.\n"
+"Nhập tốc độ tàu dự kiến cho chặng SAU điểm tham chiếu này. Tốc độ này dùng khi đi TỪ điểm tham chiếu này TỚI điểm kế tiếp trong tuyến. Giá trị dùng để tính thời gian dự kiến đến điểm kế tiếp dựa trên ETD tại điểm này.\n"
 "\n"
-"Nếu để trống, tốc độ mặc định của tuyến sẽ được dùng cho chặng này. Tốc độ riêng của từng điểm chuyển hướng sẽ ghi đè tốc độ của tuyến."
+"Nếu để trống, tốc độ mặc định của tuyến sẽ được dùng cho chặng này. Tốc độ riêng của từng điểm tham chiếu sẽ ghi đè tốc độ của tuyến."
 
 #: gui/src/mark_info.cpp:636 gui/src/mark_info.cpp:1527 gui/src/route_printout.cpp:102 gui/src/route_prop_dlg.cpp:422
 msgid "ETD"
@@ -5483,8 +5483,8 @@ msgid ""
 "Enable to manually set a planned departure time (ETD) for this waypoint.\n"
 "When checked, the specified date and time will be used instead of the automatically calculated ETD. This affects ETA calculations for subsequent waypoints in the route."
 msgstr ""
-"Bật để tự đặt thời gian rời dự kiến (ETD) cho điểm chuyển hướng này.\n"
-"Khi chọn, ngày giờ chỉ định sẽ được dùng thay cho ETD tính tự động. Điều này ảnh hưởng tới việc tính ETA cho các điểm chuyển hướng tiếp theo trong tuyến."
+"Bật để tự đặt thời gian rời dự kiến (ETD) cho điểm tham chiếu này.\n"
+"Khi chọn, ngày giờ chỉ định sẽ được dùng thay cho ETD tính tự động. Điều này ảnh hưởng tới việc tính ETA cho các điểm tham chiếu tiếp theo trong tuyến."
 
 #: gui/src/mark_info.cpp:654
 msgid ""
@@ -5492,8 +5492,8 @@ msgid ""
 "Used together with the time control to calculate arrival times at subsequent waypoints.\n"
 "ETD information is only used for route planning and does not affect navigation."
 msgstr ""
-"Chọn ngày rời dự kiến (ETD) cho điểm chuyển hướng này.\n"
-"Dùng cùng ô chọn giờ để tính thời gian đến các điểm chuyển hướng tiếp theo.\n"
+"Chọn ngày rời dự kiến (ETD) cho điểm tham chiếu này.\n"
+"Dùng cùng ô chọn giờ để tính thời gian đến các điểm tham chiếu tiếp theo.\n"
 "Thông tin ETD chỉ dùng để lập kế hoạch tuyến, không ảnh hưởng tới dẫn đường."
 
 #: gui/src/mark_info.cpp:1084 gui/src/mark_info.cpp:1133
@@ -5525,8 +5525,8 @@ msgid ""
 "Check which properties of current waypoint\n"
 " should be set as default for NEW waypoints."
 msgstr ""
-"Chọn các thuộc tính của điểm chuyển hướng hiện tại\n"
-" sẽ được đặt làm mặc định cho điểm chuyển hướng MỚI."
+"Chọn các thuộc tính của điểm tham chiếu hiện tại\n"
+" sẽ được đặt làm mặc định cho điểm tham chiếu MỚI."
 
 #: gui/src/mark_info.cpp:1791 gui/src/mark_info.cpp:1811
 msgid "Do use"
@@ -5538,7 +5538,7 @@ msgstr "Không dùng"
 
 #: gui/src/mark_info.cpp:1794
 msgid "Show Waypoint Name"
-msgstr "Hiện tên điểm chuyển hướng"
+msgstr "Hiện tên điểm tham chiếu"
 
 #: gui/src/mark_info.cpp:1825
 msgid "Arrival radius"
@@ -5623,7 +5623,7 @@ msgstr "Tạm thời"
 
 #: gui/src/navutil.cpp:2838
 msgid "duplicate waypoints detected during import and ignored."
-msgstr "điểm chuyển hướng trùng lặp được phát hiện khi nhập và đã bỏ qua."
+msgstr "điểm tham chiếu trùng lặp được phát hiện khi nhập và đã bỏ qua."
 
 #: gui/src/notification_manager_gui.cpp:133
 msgid "Repeat:"
@@ -5675,7 +5675,7 @@ msgstr "Đồng ý"
 
 #: gui/src/ocpn_app.cpp:557
 msgid "Cannot load route or waypoint file: "
-msgstr "Không thể nạp tệp tuyến hoặc điểm chuyển hướng: "
+msgstr "Không thể nạp tệp tuyến hoặc điểm tham chiếu: "
 
 #: gui/src/ocpn_app.cpp:815
 msgid ""
@@ -5842,7 +5842,7 @@ msgid ""
 "Do you instead want to stop Persistent tracking for this target?"
 msgstr ""
 "Mục tiêu AIS này đang bật Theo dõi liên tục trong thuộc tính MMSI\n"
-"Vì vậy việc ghi vết tàu liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
+"Vì vậy việc ghi vệt nước liên tục sẽ được bắt đầu lại cho mục tiêu này.\n"
 "\n"
 "Bạn có muốn dừng Theo dõi liên tục cho mục tiêu này không?"
 
@@ -5912,11 +5912,11 @@ msgstr "  Vị trí: "
 
 #: gui/src/ocpn_frame.cpp:3147 gui/src/ocpn_frame.cpp:6952
 msgid "Disable Tracking"
-msgstr "Tắt ghi vết tàu"
+msgstr "Tắt ghi vệt nước"
 
 #: gui/src/ocpn_frame.cpp:3220 gui/src/ocpn_frame.cpp:3589 gui/src/ocpn_frame.cpp:6898
 msgid "Enable Tracking"
-msgstr "Bật ghi vết tàu"
+msgstr "Bật ghi vệt nước"
 
 #: gui/src/ocpn_frame.cpp:3588
 msgid "Auto Follow"
@@ -5992,7 +5992,7 @@ msgstr "Ẩn mục tiêu AIS đang buộc cầu"
 
 #: gui/src/ocpn_frame.cpp:3682
 msgid "Show AIS Target Tracks"
-msgstr "Hiện vết tàu mục tiêu AIS"
+msgstr "Hiện vệt nước mục tiêu AIS"
 
 #: gui/src/ocpn_frame.cpp:3683
 msgid "Show CPA Alert Dialogs"
@@ -6020,7 +6020,7 @@ msgstr "Quản lý Tuyến && Điểm đánh dấu..."
 
 #: gui/src/ocpn_frame.cpp:3713 gui/src/ocpn_frame.cpp:6886
 msgid "Create Route"
-msgstr "Tạo tuyến hành trình"
+msgstr "Tạo tuyến đường"
 
 #: gui/src/ocpn_frame.cpp:3716
 msgid "Drop Mark at Boat"
@@ -6072,7 +6072,7 @@ msgstr "Chế độ xoay"
 
 #: gui/src/ocpn_frame.cpp:6318 gui/src/ocpn_frame.cpp:6375 gui/src/routemanagerdialog.cpp:1286
 msgid "(Unnamed Route)"
-msgstr "(Tuyến hành trình chưa đặt tên)"
+msgstr "(Tuyến đường chưa đặt tên)"
 
 #: gui/src/ocpn_frame.cpp:6537 gui/src/ocpn_frame.cpp:6595
 msgid "AIS MAN OVERBOARD"
@@ -6104,7 +6104,7 @@ msgstr "CẬP NHẬT AIS NGƯỜI RƠI XUỐNG BIỂN"
 
 #: gui/src/ocpn_frame.cpp:6892 gui/src/routemanagerdialog.cpp:312
 msgid "Route & Mark Manager"
-msgstr "Quản lý tuyến hành trình & điểm đánh dấu"
+msgstr "Quản lý tuyến đường & điểm đánh dấu"
 
 #: gui/src/ocpn_frame.cpp:6916
 msgid "Print Chart"
@@ -6182,15 +6182,15 @@ msgstr "Đặt tên cho tàu hoặc thiết bị này. Nếu được chỉ đ�
 
 #: gui/src/options.cpp:811
 msgid "Tracking"
-msgstr "Ghi vết"
+msgstr "Ghi vệt nước"
 
 #: gui/src/options.cpp:812
 msgid "Control how tracks are created for this MMSI"
-msgstr "Điều khiển cách tạo vết tàu cho MMSI này"
+msgstr "Điều khiển cách tạo vệt nước cho MMSI này"
 
 #: gui/src/options.cpp:818
 msgid "Default tracking"
-msgstr "Ghi vết mặc định"
+msgstr "Ghi vệt nước mặc định"
 
 #: gui/src/options.cpp:821
 msgid "Use the global tracking settings for this vessel"
@@ -6198,23 +6198,23 @@ msgstr "Dùng cài đặt theo dõi chung cho tàu này"
 
 #: gui/src/options.cpp:825
 msgid "Always track"
-msgstr "Luôn ghi vết"
+msgstr "Luôn ghi vệt nước"
 
 #: gui/src/options.cpp:827
 msgid "Always create a track for this vessel, regardless of global settings"
-msgstr "Luôn tạo vết tàu cho tàu này, bất kể cài đặt chung"
+msgstr "Luôn tạo vệt nước cho tàu này, bất kể cài đặt chung"
 
 #: gui/src/options.cpp:830
 msgid " Never track"
-msgstr " Không ghi vết"
+msgstr " Không ghi vệt nước"
 
 #: gui/src/options.cpp:832
 msgid "Never create a track for this vessel, regardless of global settings"
-msgstr "Không bao giờ tạo vết tàu cho tàu này, bất kể cài đặt chung"
+msgstr "Không bao giờ tạo vệt nước cho tàu này, bất kể cài đặt chung"
 
 #: gui/src/options.cpp:837
 msgid "Save this vessel's track between OpenCPN sessions. Useful for vessels you want to monitor continuously over time."
-msgstr "Lưu vết tàu của tàu này giữa các phiên OpenCPN. Hữu ích cho tàu bạn muốn theo dõi liên tục theo thời gian."
+msgstr "Lưu vệt nước của tàu này giữa các phiên OpenCPN. Hữu ích cho tàu bạn muốn theo dõi liên tục theo thời gian."
 
 #: gui/src/options.cpp:844
 msgid "Ignore this MMSI"
@@ -6274,7 +6274,7 @@ msgstr "Thuộc tính MMSI"
 
 #: gui/src/options.cpp:1208
 msgid "Track Mode"
-msgstr "Chế độ ghi vết"
+msgstr "Chế độ ghi vệt nước"
 
 #: gui/src/options.cpp:1210
 msgid "Ignore"
@@ -6432,7 +6432,7 @@ msgstr "Màu vòng cự ly"
 
 #: gui/src/options.cpp:2023
 msgid "Show direction to Active Waypoint"
-msgstr "Hiện hướng tới điểm chuyển hướng đang hoạt động"
+msgstr "Hiện hướng tới điểm tham chiếu đang hoạt động"
 
 #: gui/src/options.cpp:2028 gui/src/route_prop_dlg.cpp:291 gui/src/track_prop_dlg.cpp:503 gui/src/track_prop_dlg.cpp:752
 msgid "Style"
@@ -6532,15 +6532,15 @@ msgstr "MMSI tàu mình. (Nếu có) Chín chữ số"
 
 #: gui/src/options.cpp:2089 gui/src/routemanagerdialog.cpp:541
 msgid "Tracks"
-msgstr "Vết tàu"
+msgstr "Vệt nước"
 
 #: gui/src/options.cpp:2095
 msgid "Automatic Daily Tracks at midnight"
-msgstr "Tự động tách vết tàu theo ngày lúc nửa đêm"
+msgstr "Tự động tách vệt nước theo ngày lúc nửa đêm"
 
 #: gui/src/options.cpp:2103
 msgid "Automatic Daily Tracks at"
-msgstr "Tự động tách vết tàu theo ngày lúc"
+msgstr "Tự động tách vệt nước theo ngày lúc"
 
 #: gui/src/options.cpp:2120
 msgid "Computer"
@@ -6548,7 +6548,7 @@ msgstr "Máy tính"
 
 #: gui/src/options.cpp:2145
 msgid "Highlight Tracks"
-msgstr "Tô sáng vết tàu"
+msgstr "Tô sáng vệt nước"
 
 #: gui/src/options.cpp:2149
 msgid "Highlight Color"
@@ -6556,7 +6556,7 @@ msgstr "Màu tô sáng"
 
 #: gui/src/options.cpp:2163
 msgid "Tracking Precision"
-msgstr "Độ chính xác ghi vết"
+msgstr "Độ chính xác ghi vệt nước"
 
 #: gui/src/options.cpp:2166
 msgid "Low"
@@ -6588,15 +6588,15 @@ msgstr "Giữ tuyến đang hoạt động, tự động kích hoạt khi khởi
 
 #: gui/src/options.cpp:2212
 msgid "Waypoint default icon"
-msgstr "Biểu tượng mặc định điểm chuyển hướng"
+msgstr "Biểu tượng mặc định điểm tham chiếu"
 
 #: gui/src/options.cpp:2238
 msgid "Waypoint Arrival Circle Radius (NMi)"
-msgstr "Bán kính vòng đến điểm chuyển hướng (hải lý)"
+msgstr "Bán kính vòng đến điểm tham chiếu (hải lý)"
 
 #: gui/src/options.cpp:2247
 msgid "Advance route waypoint on arrival only"
-msgstr "Chỉ chuyển điểm chuyển hướng của tuyến khi đã đến"
+msgstr "Chỉ chuyển điểm tham chiếu của tuyến khi đã đến"
 
 #: gui/src/options.cpp:2260
 msgid "New Marks"
@@ -6624,7 +6624,7 @@ msgstr "Vòng cự ly điểm đánh dấu"
 
 #: gui/src/options.cpp:2372
 msgid "Waypoint Range Ring Colors"
-msgstr "Màu vòng cự ly điểm chuyển hướng"
+msgstr "Màu vòng cự ly điểm tham chiếu"
 
 #: gui/src/options.cpp:2393
 msgid "Control Options"
@@ -6632,11 +6632,11 @@ msgstr "Tùy chọn điều khiển"
 
 #: gui/src/options.cpp:2402
 msgid "Lock marks and waypoints (Unless object property dialog visible)"
-msgstr "Khóa điểm đánh dấu và điểm chuyển hướng (trừ khi đang mở hộp thoại thuộc tính)"
+msgstr "Khóa điểm đánh dấu và điểm tham chiếu (trừ khi đang mở hộp thoại thuộc tính)"
 
 #: gui/src/options.cpp:2408
 msgid "Confirm deletion of tracks and routes"
-msgstr "Xác nhận khi xóa vết tàu và tuyến hành trình"
+msgstr "Xác nhận khi xóa vệt nước và tuyến đường"
 
 #: gui/src/options.cpp:2466
 msgid "Chart Files"
@@ -6928,7 +6928,7 @@ msgstr "Đặt lại theo CHUẨN"
 
 #: gui/src/options.cpp:3767
 msgid "Tides && Currents"
-msgstr "Thủy triều && dòng triều"
+msgstr "Thủy triều && dòng chảy"
 
 #: gui/src/options.cpp:3772
 msgid "Active Datasets"
@@ -7276,11 +7276,11 @@ msgstr "Đồng bộ độ dài mũi tên AIS với mũi tên dự báo COG củ
 
 #: gui/src/options.cpp:5289
 msgid "Show target tracks, length (min)"
-msgstr "Hiện vết mục tiêu, độ dài (phút)"
+msgstr "Hiện vệt nước mục tiêu, độ dài (phút)"
 
 #: gui/src/options.cpp:5291
 msgid "Display the recent track (history) of each AIS target for the specified number of minutes."
-msgstr "Hiện vết đi gần đây (lịch sử) của mỗi mục tiêu AIS trong số phút đã chỉ định."
+msgstr "Hiện vệt nước gần đây (lịch sử) của mỗi mục tiêu AIS trong số phút đã chỉ định."
 
 #: gui/src/options.cpp:5300
 msgid "Suppress anchored/moored targets, speed max (kn)"
@@ -7671,7 +7671,7 @@ msgstr "Nhóm hải đồ mới"
 
 #: gui/src/options.cpp:9423 gui/src/options.cpp:9437
 msgid "Select Tide/Current Data"
-msgstr "Chọn dữ liệu thủy triều/dòng triều"
+msgstr "Chọn dữ liệu thủy triều/dòng chảy"
 
 #: gui/src/options.cpp:9493
 msgid "Texture Compression"
@@ -8022,11 +8022,11 @@ msgstr "Bạn có chắc muốn xóa %d tuyến?"
 
 #: gui/src/route_gui.cpp:649
 msgid "Are you sure you want to delete this route?"
-msgstr "Bạn có chắc muốn xóa tuyến hành trình này?"
+msgstr "Bạn có chắc muốn xóa tuyến đường này?"
 
 #: gui/src/routemanagerdialog.cpp:352
 msgid "Routes"
-msgstr "Tuyến hành trình"
+msgstr "Tuyến đường"
 
 #: gui/src/routemanagerdialog.cpp:389
 msgid "Show all routes"
@@ -8034,7 +8034,7 @@ msgstr "Hiện tất cả tuyến"
 
 #: gui/src/routemanagerdialog.cpp:428
 msgid "Route Name"
-msgstr "Tên tuyến hành trình"
+msgstr "Tên tuyến đường"
 
 #: gui/src/routemanagerdialog.cpp:430
 msgid "From <-> To"
@@ -8062,7 +8062,7 @@ msgstr "&Xóa"
 
 #: gui/src/routemanagerdialog.cpp:486
 msgid "&Resequence Waypoints"
-msgstr "&Sắp xếp lại điểm chuyển hướng"
+msgstr "&Sắp xếp lại điểm tham chiếu"
 
 #: gui/src/routemanagerdialog.cpp:487 gui/src/routemanagerdialog.cpp:649 gui/src/routemanagerdialog.cpp:796
 msgid "&Export selected..."
@@ -8090,11 +8090,11 @@ msgstr "&Xóa tất cả"
 
 #: gui/src/routemanagerdialog.cpp:566
 msgid "Show all tracks"
-msgstr "Hiện tất cả vết tàu"
+msgstr "Hiện tất cả vệt nước"
 
 #: gui/src/routemanagerdialog.cpp:610
 msgid "Track Name"
-msgstr "Tên vết tàu"
+msgstr "Tên vệt nước"
 
 #: gui/src/routemanagerdialog.cpp:612
 msgid "Start Date"
@@ -8106,11 +8106,11 @@ msgstr "Chiều dài"
 
 #: gui/src/routemanagerdialog.cpp:630
 msgid "&Start Track"
-msgstr "&Bắt đầu ghi vết"
+msgstr "&Bắt đầu ghi vệt nước"
 
 #: gui/src/routemanagerdialog.cpp:655
 msgid "Route from Track"
-msgstr "Tạo tuyến hành trình từ vết tàu"
+msgstr "Tạo tuyến đường từ vệt nước"
 
 #: gui/src/routemanagerdialog.cpp:663 gui/src/routemanagerdialog.cpp:809
 msgid "Send to &Peer"
@@ -8198,7 +8198,7 @@ msgstr " - "
 
 #: gui/src/routemanagerdialog.cpp:1455
 msgid "Are you sure you want to delete <ALL> routes?"
-msgstr "Bạn có chắc muốn xóa <TẤT CẢ> tuyến hành trình?"
+msgstr "Bạn có chắc muốn xóa <TẤT CẢ> tuyến đường?"
 
 #: gui/src/routemanagerdialog.cpp:1624
 msgid "Send Route(s) to OpenCPN Peer"
@@ -8206,15 +8206,15 @@ msgstr "Gửi tuyến tới OpenCPN khác"
 
 #: gui/src/routemanagerdialog.cpp:1656
 msgid "Send Waypoint(s) to OpenCPN Peer"
-msgstr "Gửi điểm chuyển hướng tới OpenCPN khác"
+msgstr "Gửi điểm tham chiếu tới OpenCPN khác"
 
 #: gui/src/routemanagerdialog.cpp:1688
 msgid "Send Track(s) to OpenCPN Peer"
-msgstr "Gửi vết tàu tới OpenCPN khác"
+msgstr "Gửi vệt nước tới OpenCPN khác"
 
 #: gui/src/routemanagerdialog.cpp:1855
 msgid "&Merge Selected Tracks"
-msgstr "&Gộp các vết tàu đã chọn"
+msgstr "&Gộp các vệt nước đã chọn"
 
 #: gui/src/routemanagerdialog.cpp:1857
 msgid "Reduce Data..."
@@ -8242,7 +8242,7 @@ msgid ""
 "The amount of data used by the track\n"
 " was reduced by %d%%."
 msgstr ""
-"Dung lượng dữ liệu của vết tàu\n"
+"Dung lượng dữ liệu của vệt nước\n"
 " đã giảm %d%%."
 
 #: gui/src/routemanagerdialog.cpp:2030
@@ -8250,7 +8250,7 @@ msgid ""
 "The currently running Track was not merged.\n"
 "You can merge it later when it is completed."
 msgstr ""
-"Vết tàu đang ghi không được gộp.\n"
+"Vệt nước đang ghi không được gộp.\n"
 "Bạn có thể gộp sau khi ghi xong."
 
 #: gui/src/routemanagerdialog.cpp:2243 gui/src/routemanagerdialog.cpp:2692
@@ -8259,11 +8259,11 @@ msgstr "Bạn có chắc muốn xóa các đối tượng đã chọn"
 
 #: gui/src/routemanagerdialog.cpp:2311
 msgid "OpenCPN Converting Track to Route...."
-msgstr "OpenCPN đang chuyển vết tàu thành tuyến hành trình...."
+msgstr "OpenCPN đang chuyển vệt nước thành tuyến đường...."
 
 #: gui/src/routemanagerdialog.cpp:2312
 msgid "Processing Waypoints..."
-msgstr "Đang xử lý điểm chuyển hướng..."
+msgstr "Đang xử lý điểm tham chiếu..."
 
 #: gui/src/routemanagerdialog.cpp:2323
 msgid "Done."
@@ -8271,7 +8271,7 @@ msgstr "Hoàn thành."
 
 #: gui/src/routemanagerdialog.cpp:2345
 msgid "Are you sure you want to delete <ALL> tracks?"
-msgstr "Bạn có chắc muốn xóa <TẤT CẢ> vết tàu?"
+msgstr "Bạn có chắc muốn xóa <TẤT CẢ> vệt nước?"
 
 #: gui/src/routemanagerdialog.cpp:2415
 msgid "Overruled"
@@ -8279,11 +8279,11 @@ msgstr "Bị ghi đè"
 
 #: gui/src/routemanagerdialog.cpp:2722
 msgid "The waypoint you want to delete is used in a route, do you really want to delete it?"
-msgstr "Điểm chuyển hướng bạn muốn xóa đang nằm trong một tuyến hành trình, bạn có thực sự muốn xóa?"
+msgstr "Điểm tham chiếu bạn muốn xóa đang nằm trong một tuyến đường, bạn có thực sự muốn xóa?"
 
 #: gui/src/routemanagerdialog.cpp:2849
 msgid "Are you sure you want to delete <ALL> waypoints?"
-msgstr "Bạn có chắc muốn xóa <TẤT CẢ> điểm chuyển hướng?"
+msgstr "Bạn có chắc muốn xóa <TẤT CẢ> điểm tham chiếu?"
 
 #: gui/src/routemanagerdialog.cpp:2854
 msgid ""
@@ -8292,9 +8292,9 @@ msgid ""
 " This will change the routes and disable the anchor alarms.\n"
 " Answering No keeps the waypoints used in routes or alarms."
 msgstr ""
-"Có một số điểm chuyển hướng đang dùng trong tuyến hành trình hoặc báo động neo.\n"
+"Có một số điểm tham chiếu đang dùng trong tuyến đường hoặc báo động neo.\n"
 " Bạn có muốn xóa luôn các điểm đó?\n"
-" Việc này sẽ làm thay đổi tuyến hành trình và tắt báo động neo.\n"
+" Việc này sẽ làm thay đổi tuyến đường và tắt báo động neo.\n"
 " Chọn Không để giữ lại các điểm đang dùng trong tuyến hoặc báo động."
 
 #: gui/src/routemanagerdialog.cpp:3017
@@ -8327,11 +8327,11 @@ msgstr ""
 
 #: gui/src/routeman_gui.cpp:61
 msgid "You are trying to delete an active AIS MOB route, are you REALLY sure?"
-msgstr "Bạn đang xóa một tuyến hành trình AIS MOB đang hoạt động, bạn THỰC SỰ chắc chắn?"
+msgstr "Bạn đang xóa một tuyến đường AIS MOB đang hoạt động, bạn THỰC SỰ chắc chắn?"
 
 #: gui/src/route_point_gui.cpp:771
 msgid "The ScaMin value for new waypoints is set to"
-msgstr "Giá trị ScaMin cho điểm chuyển hướng mới được đặt là"
+msgstr "Giá trị ScaMin cho điểm tham chiếu mới được đặt là"
 
 #: gui/src/route_point_gui.cpp:772
 msgid "but current chartscale is"
@@ -8339,23 +8339,23 @@ msgstr "nhưng tỷ lệ hải đồ hiện tại là"
 
 #: gui/src/route_point_gui.cpp:774
 msgid "Therefore the new waypoint will not be visible at this zoom level."
-msgstr "Vì vậy điểm chuyển hướng mới sẽ không hiện ở mức phóng này."
+msgstr "Vì vậy điểm tham chiếu mới sẽ không hiện ở mức phóng này."
 
 #: gui/src/route_point_gui.cpp:913
 msgid "Waypoint(s) Transmitted."
-msgstr "Đã truyền điểm chuyển hướng."
+msgstr "Đã truyền điểm tham chiếu."
 
 #: gui/src/route_point_gui.cpp:917
 msgid "Error on Waypoint Upload. Garmin GPS not connected"
-msgstr "Lỗi tải điểm chuyển hướng lên. Chưa kết nối GPS Garmin"
+msgstr "Lỗi tải điểm tham chiếu lên. Chưa kết nối GPS Garmin"
 
 #: gui/src/route_point_gui.cpp:920
 msgid "Error on Waypoint Upload. GPS driver not available"
-msgstr "Lỗi tải điểm chuyển hướng lên. Không có trình điều khiển GPS"
+msgstr "Lỗi tải điểm tham chiếu lên. Không có trình điều khiển GPS"
 
 #: gui/src/route_point_gui.cpp:924
 msgid "Error on Waypoint Upload. Please check logfiles..."
-msgstr "Lỗi tải điểm chuyển hướng lên. Vui lòng kiểm tra tệp nhật ký..."
+msgstr "Lỗi tải điểm tham chiếu lên. Vui lòng kiểm tra tệp nhật ký..."
 
 #: gui/src/route_printout.cpp:74
 msgid "Route Print"
@@ -8387,7 +8387,7 @@ msgstr "Đến"
 
 #: gui/src/route_prop_dlg.cpp:150
 msgid "Total route distance calculated using rhumb line (Mercator) distances between waypoints. Rhumb lines maintain a constant bearing but may not represent the shortest path between points."
-msgstr "Tổng quãng đường tuyến tính theo đường loxodromy (Mercator) giữa các điểm chuyển hướng. Đường loxodromy giữ phương vị không đổi nhưng có thể không phải đường ngắn nhất giữa các điểm."
+msgstr "Tổng quãng đường tuyến tính theo đường loxodromy (Mercator) giữa các điểm tham chiếu. Đường loxodromy giữ phương vị không đổi nhưng có thể không phải đường ngắn nhất giữa các điểm."
 
 #: gui/src/route_prop_dlg.cpp:163
 msgid "Plan speed"
@@ -8395,7 +8395,7 @@ msgstr "Tốc độ kế hoạch"
 
 #: gui/src/route_prop_dlg.cpp:171
 msgid "Default speed in knots used for route time calculations. This speed is used for all legs unless individual waypoints have their own planned speed values. Time calculations use both the planned speed and the rhumb line distances between waypoints."
-msgstr "Tốc độ mặc định (hải lý/giờ) dùng để tính thời gian tuyến. Tốc độ này áp dụng cho mọi chặng trừ khi từng điểm chuyển hướng có tốc độ dự kiến riêng. Việc tính thời gian dùng cả tốc độ dự kiến và quãng đường loxodromy giữa các điểm chuyển hướng."
+msgstr "Tốc độ mặc định (hải lý/giờ) dùng để tính thời gian tuyến. Tốc độ này áp dụng cho mọi chặng trừ khi từng điểm tham chiếu có tốc độ dự kiến riêng. Việc tính thời gian dùng cả tốc độ dự kiến và quãng đường loxodromy giữa các điểm tham chiếu."
 
 #: gui/src/route_prop_dlg.cpp:186
 msgid "Enroute"
@@ -8403,7 +8403,7 @@ msgstr "Trên đường"
 
 #: gui/src/route_prop_dlg.cpp:194
 msgid "Estimated total time to complete the route based on planned speeds and rhumb line distances. For each leg, the calculation uses the waypoint's planned speed if available, or the route's default speed if not specified. The time is calculated as: distance Ã· speed for each leg, then summed for the entire route."
-msgstr "Tổng thời gian ước tính để đi hết tuyến dựa trên tốc độ dự kiến và quãng đường loxodromy. Với mỗi chặng, phép tính dùng tốc độ dự kiến của điểm chuyển hướng nếu có, hoặc tốc độ mặc định của tuyến nếu không chỉ định. Thời gian được tính bằng: quãng đường ÷ tốc độ cho mỗi chặng, rồi cộng lại cho cả tuyến."
+msgstr "Tổng thời gian ước tính để đi hết tuyến dựa trên tốc độ dự kiến và quãng đường loxodromy. Với mỗi chặng, phép tính dùng tốc độ dự kiến của điểm tham chiếu nếu có, hoặc tốc độ mặc định của tuyến nếu không chỉ định. Thời gian được tính bằng: quãng đường ÷ tốc độ cho mỗi chặng, rồi cộng lại cho cả tuyến."
 
 #: gui/src/route_prop_dlg.cpp:210
 msgid "Departure"
@@ -8467,7 +8467,7 @@ msgstr "10 px"
 
 #: gui/src/route_prop_dlg.cpp:330
 msgid "To waypoint"
-msgstr "Tới điểm chuyển hướng"
+msgstr "Tới điểm tham chiếu"
 
 #: gui/src/route_prop_dlg.cpp:340
 msgid "To WP"
@@ -8499,7 +8499,7 @@ msgstr "Mở rộng"
 
 #: gui/src/route_prop_dlg.cpp:553
 msgid "Extend this route by connecting it to another route. The button is disabled when: the route is active, is part of a layer, or there is no suitable route to connect to. A suitable route must be visible, different from this route, and share a common waypoint with this route (or have a waypoint very close to the last point of this route)."
-msgstr "Kéo dài tuyến này bằng cách nối với tuyến khác. Nút bị vô hiệu khi: tuyến đang hoạt động, thuộc một lớp, hoặc không có tuyến phù hợp để nối. Tuyến phù hợp phải đang hiện, khác tuyến này và có chung một điểm chuyển hướng với tuyến này (hoặc có điểm chuyển hướng rất gần điểm cuối của tuyến này)."
+msgstr "Kéo dài tuyến này bằng cách nối với tuyến khác. Nút bị vô hiệu khi: tuyến đang hoạt động, thuộc một lớp, hoặc không có tuyến phù hợp để nối. Tuyến phù hợp phải đang hiện, khác tuyến này và có chung một điểm tham chiếu với tuyến này (hoặc có điểm tham chiếu rất gần điểm cuối của tuyến này)."
 
 #: gui/src/route_prop_dlg.cpp:560 gui/src/track_prop_dlg.cpp:591 gui/src/track_prop_dlg.cpp:993
 msgid "Split"
@@ -8555,23 +8555,23 @@ msgstr "Thời gian hành trình"
 
 #: gui/src/route_prop_dlg_impl.cpp:820
 msgid "Are you sure you want to move Up this waypoint?"
-msgstr "Bạn có chắc muốn chuyển điểm chuyển hướng này lên?"
+msgstr "Bạn có chắc muốn chuyển điểm tham chiếu này lên?"
 
 #: gui/src/route_prop_dlg_impl.cpp:821
 msgid "Are you sure you want to move Down this waypoint?"
-msgstr "Bạn có chắc muốn chuyển điểm chuyển hướng này xuống?"
+msgstr "Bạn có chắc muốn chuyển điểm tham chiếu này xuống?"
 
 #: gui/src/route_prop_dlg_impl.cpp:823
 msgid "OpenCPN Move Waypoint"
-msgstr "Di chuyển điểm chuyển hướng OpenCPN"
+msgstr "Di chuyển điểm tham chiếu OpenCPN"
 
 #: gui/src/route_prop_dlg_impl.cpp:860
 msgid "Are you sure you want to remove this waypoint?"
-msgstr "Bạn có chắc muốn xóa điểm chuyển hướng này?"
+msgstr "Bạn có chắc muốn xóa điểm tham chiếu này?"
 
 #: gui/src/route_prop_dlg_impl.cpp:861
 msgid "OpenCPN Remove Waypoint"
-msgstr "Xóa điểm chuyển hướng OpenCPN"
+msgstr "Xóa điểm tham chiếu OpenCPN"
 
 #: gui/src/route_prop_dlg_impl.cpp:937 gui/src/track_prop_dlg.cpp:1417
 msgid "&Copy all as text"
@@ -8673,7 +8673,7 @@ msgstr "Cổng GPS/Máy vẽ hải đồ"
 
 #: gui/src/send_to_gps_dlg.cpp:183
 msgid "Prepare GPS for Route/Waypoint upload and press Send..."
-msgstr "Chuẩn bị GPS để nhận tuyến hành trình/điểm chuyển hướng rồi bấm Gửi..."
+msgstr "Chuẩn bị GPS để nhận tuyến đường/điểm tham chiếu rồi bấm Gửi..."
 
 #: gui/src/send_to_gps_dlg.cpp:187
 msgid "Progress..."
@@ -8733,7 +8733,7 @@ msgstr "Kích hoạt sau khi truyền"
 
 #: gui/src/tcmgr.cpp:686
 msgid "It seems you have no tide/current harmonic data installed."
-msgstr "Có vẻ bạn chưa cài dữ liệu hằng số điều hòa thủy triều/dòng triều."
+msgstr "Có vẻ bạn chưa cài dữ liệu hằng số điều hòa thủy triều/dòng chảy."
 
 #: gui/src/tcmgr.cpp:1028 gui/src/tc_win.cpp:639
 msgid "LW"
@@ -8809,7 +8809,7 @@ msgstr "Chọn biểu tượng thanh công cụ"
 
 #: gui/src/track_printout.cpp:66
 msgid "Track Print"
-msgstr "In vết tàu"
+msgstr "In vệt nước"
 
 #: gui/src/track_printout.cpp:107
 msgid " "
@@ -8873,7 +8873,7 @@ msgstr "10 pixel"
 
 #: gui/src/track_prop_dlg.cpp:540
 msgid "Waypoints"
-msgstr "Điểm chuyển hướng"
+msgstr "Điểm tham chiếu"
 
 #: gui/src/track_prop_dlg.cpp:600
 msgid ""
@@ -8881,13 +8881,13 @@ msgid ""
 "Disabled when the track is active, the track is in a layer, or no suitable track to connect to exists.\n"
 "A suitable track is one that is visible, is different from this track, and has its last point's timestamp earlier than or equal to this track's first point's timestamp."
 msgstr ""
-"Kéo dài vết tàu này bằng cách nối với vết tàu khác.\n"
-"Bị vô hiệu khi vết tàu đang hoạt động, thuộc một lớp, hoặc không có vết tàu phù hợp để nối.\n"
-"Vết tàu phù hợp là vết tàu đang hiện, khác vết tàu này và có thời điểm của điểm cuối sớm hơn hoặc bằng thời điểm của điểm đầu vết tàu này."
+"Kéo dài vệt nước này bằng cách nối với vệt nước khác.\n"
+"Bị vô hiệu khi vệt nước đang hoạt động, thuộc một lớp, hoặc không có vệt nước phù hợp để nối.\n"
+"Vệt nước phù hợp là vệt nước đang hiện, khác vệt nước này và có thời điểm của điểm cuối sớm hơn hoặc bằng thời điểm của điểm đầu vệt nước này."
 
 #: gui/src/track_prop_dlg.cpp:609 gui/src/track_prop_dlg.cpp:1004
 msgid "To route"
-msgstr "Thành tuyến hành trình"
+msgstr "Thành tuyến đường"
 
 #: gui/src/track_prop_dlg.cpp:727
 msgid "Display parameters"
@@ -8903,11 +8903,11 @@ msgstr "Số điểm đã ghi"
 
 #: gui/src/track_prop_dlg.cpp:844
 msgid "LMT@Track Start"
-msgstr "LMT@Đầu vết tàu"
+msgstr "LMT@Đầu vệt nước"
 
 #: gui/src/track_prop_dlg.cpp:999
 msgid "Extend track"
-msgstr "Kéo dài vết tàu"
+msgstr "Kéo dài vệt nước"
 
 #: gui/src/track_prop_dlg.cpp:1362
 msgid "(m/d/y h:m)"
@@ -8915,7 +8915,7 @@ msgstr "(m/d/y h:m)"
 
 #: gui/src/track_prop_dlg.cpp:1470
 msgid "track"
-msgstr "vết tàu"
+msgstr "vệt nước"
 
 #: gui/src/track_prop_dlg.cpp:1879
 msgid "--"
@@ -9059,7 +9059,7 @@ msgstr "Xóa điểm đánh dấu"
 
 #: gui/src/undo.cpp:77
 msgid "Move Waypoint"
-msgstr "Dời điểm chuyển hướng"
+msgstr "Dời điểm tham chiếu"
 
 #: gui/src/update_mgr.cpp:168
 msgid "Install"
