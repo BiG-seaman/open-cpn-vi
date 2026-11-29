@@ -80,8 +80,9 @@ public class LicenseActivity extends Activity {
         sp = getSharedPreferences("ocpn_vi_license", MODE_PRIVATE);
         id = machineId(this);
         Lic l = current();
-        if (l != null) {               // còn hạn: vào app ngay, làm mới giấy phép ngầm
+        if (l != null) {               // còn hạn: làm mới giấy phép ngầm
             refreshInBackground();
+            if (l.type == 1) { showTrial(l); return; }   // đang dùng thử: hiện mục mua bản quyền
             launchMain();
             return;
         }
@@ -331,6 +332,10 @@ public class LicenseActivity extends Activity {
         TextView st = text(head, 16, RED, true); st.setPadding(0, dp(16), 0, dp(4)); c.addView(st);
         c.addView(text("Mua bản quyền 1 năm bằng chuyển khoản QR (tự kích hoạt), hoặc nhập mã kích hoạt người bán gửi.", 14, 0xFF34495E, false));
 
+        purchaseBlock(c, old, r.err);
+    }
+
+    void purchaseBlock(LinearLayout c, Lic old, String err) {
         // ID máy
         LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setBackground(round(0xFFEAF2F8, 10));
         box.setPadding(dp(14), dp(10), dp(14), dp(10));
@@ -357,20 +362,35 @@ public class LicenseActivity extends Activity {
         c.addView(button("Kiểm tra lại", TEAL, v -> recheck()));
 
         status = text("", 14, 0xFF34495E, false); status.setPadding(0, dp(12), 0, 0); c.addView(status);
-        if (r.err != null && old != null) status.setText(r.err);
+        if (err != null && old != null) status.setText(err);
         if (old != null) status.append((status.length() > 0 ? "\n" : "") + "Hạn cũ: " + new SimpleDateFormat("dd/MM/yyyy", Locale.ROOT).format(new Date(old.exp)));
 
         TextView ct = text("Liên hệ mua bản quyền: 0586 568 569", 14, TEAL, true); ct.setPadding(0, dp(16), 0, 0);
         ct.setOnClickListener(v -> { try { startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + PHONE))); } catch (Exception ignored) {} });
         c.addView(ct);
+        }
+
+    boolean trialScreen;
+    void showTrial(Lic l) {
+        trialScreen = true;
+        LinearLayout c = page();
+        long left = Math.max(0, (l.exp - System.currentTimeMillis() + 86399999L) / 86400000L);
+        TextView st = text("Đang dùng thử – còn " + left + " ngày (đến " + date(l.exp) + ")", 16, TEAL, true);
+        st.setPadding(0, dp(16), 0, dp(4)); c.addView(st);
+        c.addView(button("Tiếp tục dùng thử", NAVY, v -> launchMain()));
+        TextView h = text("Mua bản quyền", 18, NAVY, true); h.setPadding(0, dp(22), 0, dp(2)); c.addView(h);
+        c.addView(text("Thanh toán QR để dùng 365 ngày (tự kích hoạt), hoặc nhập mã kích hoạt người bán gửi.", 14, 0xFF34495E, false));
+        purchaseBlock(c, null, null);
     }
+
     void busy(String msg) { status.setText(msg); }
     void recheck() {
         busy("Đang kiểm tra…");
         new Thread(() -> {
             Res r = callTrial();
             ui.post(() -> {
-                if (r.lic != null && r.lic.valid()) { save(r.code); Toast.makeText(this, "Đã kích hoạt đến " + date(r.lic.exp), Toast.LENGTH_LONG).show(); launchMain(); }
+                if (r.lic != null && r.lic.valid() && (r.lic.type == 2 || !trialScreen)) { save(r.code); Toast.makeText(this, (r.lic.type == 2 ? "Đã kích hoạt bản quyền đến " : "Dùng thử đến ") + date(r.lic.exp), Toast.LENGTH_LONG).show(); launchMain(); }
+                else if (r.lic != null && r.lic.valid()) busy("Chưa nhận được thanh toán. Máy vẫn đang dùng thử đến " + date(r.lic.exp) + ".");
                 else busy(r.err != null ? r.err : "Chưa có giấy phép mới cho máy này.");
             });
         }).start();
