@@ -98,7 +98,56 @@ public class LicenseActivity extends Activity {
     @Override
     protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); }
 
+    /** Còn bản quyền hợp lệ không (dùng cho Kho hải đồ). */
+    static boolean hasValidLicense(Context c) {
+        SharedPreferences p = c.getSharedPreferences("ocpn_vi_license", MODE_PRIVATE);
+        Lic l = verify(p.getString("code", null), machineId(c));
+        return l != null && l.valid() && System.currentTimeMillis() + 86400000L >= p.getLong("seen", 0);
+    }
+
+    /** OpenCPN (Qt) đang chạy trong tiến trình này chưa. */
+    boolean qtRunning() {
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            for (android.app.ActivityManager.AppTask t : am.getAppTasks()) {
+                android.app.ActivityManager.RecentTaskInfo i = t.getTaskInfo();
+                if ((i.baseActivity != null && MAIN.equals(i.baseActivity.getClassName())) || (i.topActivity != null && MAIN.equals(i.topActivity.getClassName()))) return true;
+            }
+        } catch (Exception ignored) {}
+        return false;
+    }
+
+    /** Thêm thư mục Kho hải đồ vào danh sách thư mục hải đồ của OpenCPN (opencpn.conf) nếu chưa có. */
+    void ensureChartDir() {
+        try {
+            if (qtRunning()) return;                      // OpenCPN đang chạy sẽ ghi đè tệp cấu hình khi thoát
+            java.io.File base = getExternalFilesDir(null);
+            java.io.File conf = new java.io.File(base, "opencpn.conf");
+            if (!conf.exists()) return;                   // lần chạy đầu: để OpenCPN tự tạo cấu hình
+            String dir = ChartStoreActivity.chartDir(this).getAbsolutePath();
+            java.util.List<String> lines = java.nio.file.Files.readAllLines(conf.toPath(), StandardCharsets.UTF_8);
+            int sec = -1, end = lines.size(), max = 0;
+            for (int i = 0; i < lines.size(); i++) {
+                String l = lines.get(i).trim();
+                if (l.startsWith("[")) { if (sec >= 0 && end == lines.size()) end = i; if (l.equalsIgnoreCase("[ChartDirectories]")) { sec = i; end = lines.size(); } continue; }
+                if (sec >= 0 && end == lines.size() && l.startsWith("ChartDir")) {
+                    int eq = l.indexOf('=');
+                    if (eq > 0) {
+                        String v = l.substring(eq + 1);
+                        if (v.startsWith(dir)) return;          // đã có
+                        try { max = Math.max(max, Integer.parseInt(l.substring(8, eq).trim())); } catch (Exception ignored) {}
+                    }
+                }
+            }
+            String entry = "ChartDir" + (max + 1) + "=" + dir + "^";
+            if (sec < 0) { lines.add(""); lines.add("[ChartDirectories]"); lines.add(entry); }
+            else { int at = end; while (at > sec + 1 && lines.get(at - 1).trim().isEmpty()) at--; lines.add(at, entry); }
+            java.nio.file.Files.write(conf.toPath(), lines, StandardCharsets.UTF_8);
+        } catch (Exception ignored) {}
+    }
+
     void launchMain() {
+        ensureChartDir();
         Intent src = getIntent();
         Intent i = new Intent(src);
         i.setClassName(getPackageName(), MAIN);
