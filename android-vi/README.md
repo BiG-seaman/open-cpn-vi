@@ -17,6 +17,7 @@ Các tệp ở đây được chèn vào APK OpenCPN 5.14.2 chính thức bằng
 
 Biên dịch: `javac --release 11 -cp android.jar` → `d8 --min-api 24` → `classes4.dex`; trong AndroidManifest chuyển intent-filter MAIN/LAUNCHER và SEND từ `org.opencpn.MyQtActivity` sang `org.opencpn.vi.LicenseActivity`.
 
-## Kho hải đồ
 
-`ChartStoreActivity.java` (biểu tượng riêng "Kho hải đồ" trên màn hình chính): dán link Google Drive/Dropbox/link trực tiếp → tải bằng DownloadManager (chạy nền, tự nối lại khi rớt mạng) vào `Android/data/org.opencpn.opencpn/files/Charts/KhoHaiDo`. Tệp .zip được tự giải nén. Lần mở OpenCPN kế tiếp, `LicenseActivity` tự thêm thư mục này vào `[ChartDirectories]` trong `opencpn.conf`.
+## Tối ưu đồ họa
+
+Lần mở đầu tiên sau khi đã có `opencpn.conf`, `LicenseActivity` đặt một lần: OpenGL=1, UseAcceleratedPanning=1, GPUTextureCompression(+Caching)=1, GPUTextureMemSize=256, ShowChartOutlines=0, PolygonSmoothing=0, SmoothPanZoom=0. Manifest bật `largeHeap`.

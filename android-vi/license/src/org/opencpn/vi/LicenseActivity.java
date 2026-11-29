@@ -98,13 +98,6 @@ public class LicenseActivity extends Activity {
     @Override
     protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); }
 
-    /** Còn bản quyền hợp lệ không (dùng cho Kho hải đồ). */
-    static boolean hasValidLicense(Context c) {
-        SharedPreferences p = c.getSharedPreferences("ocpn_vi_license", MODE_PRIVATE);
-        Lic l = verify(p.getString("code", null), machineId(c));
-        return l != null && l.valid() && System.currentTimeMillis() + 86400000L >= p.getLong("seen", 0);
-    }
-
     /** OpenCPN (Qt) đang chạy trong tiến trình này chưa. */
     boolean qtRunning() {
         try {
@@ -117,37 +110,48 @@ public class LicenseActivity extends Activity {
         return false;
     }
 
-    /** Thêm thư mục Kho hải đồ vào danh sách thư mục hải đồ của OpenCPN (opencpn.conf) nếu chưa có. */
-    void ensureChartDir() {
+    /**
+     * Tối ưu đồ họa một lần: bật OpenGL, tăng tốc kéo dịch, nén + bộ đệm texture, tắt viền hải đồ.
+     * Chỉ áp dụng khi OpenCPN chưa chạy và đã có opencpn.conf; sau đó người dùng vẫn tự đổi được trong Cài đặt.
+     */
+    void applyPerformanceDefaults() {
+        final String FLAG = "perf_v1";
+        if (sp.getBoolean(FLAG, false) || qtRunning()) return;
         try {
-            if (qtRunning()) return;                      // OpenCPN đang chạy sẽ ghi đè tệp cấu hình khi thoát
-            java.io.File base = getExternalFilesDir(null);
-            java.io.File conf = new java.io.File(base, "opencpn.conf");
-            if (!conf.exists()) return;                   // lần chạy đầu: để OpenCPN tự tạo cấu hình
-            String dir = ChartStoreActivity.chartDir(this).getAbsolutePath();
-            java.util.List<String> lines = java.nio.file.Files.readAllLines(conf.toPath(), StandardCharsets.UTF_8);
-            int sec = -1, end = lines.size(), max = 0;
+            java.io.File conf = new java.io.File(getExternalFilesDir(null), "opencpn.conf");
+            if (!conf.exists()) return;
+            String[][] kv = {
+                {"OpenGL", "1"}, {"UseAcceleratedPanning", "1"},
+                {"GPUTextureCompression", "1"}, {"GPUTextureCompressionCaching", "1"},
+                {"GPUTextureMemSize", "256"}, {"ShowChartOutlines", "0"},
+                {"PolygonSmoothing", "0"}, {"SmoothPanZoom", "0"}
+            };
+            java.util.List<String> lines = new java.util.ArrayList<>(java.nio.file.Files.readAllLines(conf.toPath(), StandardCharsets.UTF_8));
+            int sec = -1, end = lines.size();
             for (int i = 0; i < lines.size(); i++) {
                 String l = lines.get(i).trim();
-                if (l.startsWith("[")) { if (sec >= 0 && end == lines.size()) end = i; if (l.equalsIgnoreCase("[ChartDirectories]")) { sec = i; end = lines.size(); } continue; }
-                if (sec >= 0 && end == lines.size() && l.startsWith("ChartDir")) {
-                    int eq = l.indexOf('=');
-                    if (eq > 0) {
-                        String v = l.substring(eq + 1);
-                        if (v.startsWith(dir)) return;          // đã có
-                        try { max = Math.max(max, Integer.parseInt(l.substring(8, eq).trim())); } catch (Exception ignored) {}
-                    }
+                if (l.startsWith("[")) {
+                    if (sec >= 0 && end == lines.size()) end = i;
+                    if (l.equalsIgnoreCase("[Settings]")) { sec = i; end = lines.size(); }
                 }
             }
-            String entry = "ChartDir" + (max + 1) + "=" + dir + "^";
-            if (sec < 0) { lines.add(""); lines.add("[ChartDirectories]"); lines.add(entry); }
-            else { int at = end; while (at > sec + 1 && lines.get(at - 1).trim().isEmpty()) at--; lines.add(at, entry); }
+            if (sec < 0) { lines.add("[Settings]"); sec = lines.size() - 1; end = lines.size(); }
+            for (String[] p : kv) {
+                boolean found = false;
+                for (int i = sec + 1; i < end; i++) {
+                    String l = lines.get(i);
+                    int eq = l.indexOf('=');
+                    if (eq > 0 && l.substring(0, eq).trim().equals(p[0])) { lines.set(i, p[0] + "=" + p[1]); found = true; break; }
+                }
+                if (!found) { lines.add(sec + 1, p[0] + "=" + p[1]); end++; }
+            }
             java.nio.file.Files.write(conf.toPath(), lines, StandardCharsets.UTF_8);
+            sp.edit().putBoolean(FLAG, true).apply();
         } catch (Exception ignored) {}
     }
 
     void launchMain() {
-        ensureChartDir();
+        applyPerformanceDefaults();
         Intent src = getIntent();
         Intent i = new Intent(src);
         i.setClassName(getPackageName(), MAIN);
