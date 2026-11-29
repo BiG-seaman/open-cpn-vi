@@ -1,0 +1,13 @@
+    <string-array name="vi_device_names">
+        <item>@string/vi_dev_phone</item>
+        <item>@string/vi_dev_phone_big</item>
+        <item>@string/vi_dev_tablet</item>
+        <item>@string/vi_dev_tablet_big</item>
+    </string-array>
+    <string-array name="vi_device_values">
+        <item>30</item>
+        <item>60</item>
+        <item>50</item>
+        <item>70</item>
+    </string-array>
+</resources>

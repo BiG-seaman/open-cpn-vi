@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/vi_cat_device">
+        <ListPreference android:key="prefs_UIScaleFactor" android:title="@string/vi_device_profile" android:summary="%s" android:dialogTitle="@string/vi_device_profile" android:entries="@array/vi_device_names" android:entryValues="@array/vi_device_values" android:defaultValue="50" />
+        <org.opencpn.SeekBarPreference android:max="100" android:title="@string/ocpn_prefs_display_chartscalefactor" android:key="prefs_chartScaleFactor" android:summary="@string/ocpn_prefs_display_summary_chartscalefactor" android:defaultValue="50" />
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_nosleep" android:key="prefb_noSleep" android:summary="@string/ocpn_prefs_display_summary_nosleep" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/vi_cat_nav">
+        <ListPreference android:entries="@array/navmodeListArray" android:title="@string/ocpn_prefs_display_navigation_mode" android:key="prefs_navmode" android:summary="%s" android:defaultValue="North Up" android:entryValues="@array/navmodeListValues" />
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_lookahead_mode" android:key="prefb_lookahead" android:summary="@string/ocpn_prefs_display_summary_nav_mode" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/vi_cat_chart">
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_enablequilt" android:key="prefb_quilt" android:summary="@string/ocpn_prefs_display_summary_quilt" android:defaultValue="true" />
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_showgrid" android:key="prefb_showgrid" android:summary="@string/ocpn_prefs_display_summary_grid" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_showoutlines" android:key="prefb_showoutlines" android:summary="@string/ocpn_prefs_display_summary_outlines" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_showdepthunits" android:key="prefb_showdepthunits" android:summary="@string/ocpn_prefs_display_summary_depthunits" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/vi_cat_edit">
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_lockwaypoints" android:key="prefb_lockwp" android:summary="@string/ocpn_prefs_display_summary_lockwpt" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_confirmdelete" android:key="prefb_confirmdelete" android:summary="@string/ocpn_prefs_display_summary_confirmdelete" android:defaultValue="true" />
+        <CheckBoxPreference android:title="@string/ocpn_prefs_display_expertmode" android:key="prefb_expertmode" android:summary="@string/ocpn_prefs_display_summary_expertmode" android:defaultValue="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
