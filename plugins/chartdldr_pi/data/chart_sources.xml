@@ -2,6 +2,17 @@
 <ChartCatalog>
   <sections>
     <section>
+      <name>Việt Nam - Biển Đông (OSM)</name>
+      <catalogs>
+        <catalog>
+          <name>Hải đồ nền Biển Đông L8-L16 (OpenStreetMap)</name>
+          <type>RNC</type>
+          <location>https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/VN_OSM_Catalog.xml</location>
+          <dir>{USERDATA}/Charts/VN_OSM</dir>
+        </catalog>
+      </catalogs>
+    </section>
+    <section>
       <name>GSHHG basemap</name>
       <catalogs>
         <catalog>
