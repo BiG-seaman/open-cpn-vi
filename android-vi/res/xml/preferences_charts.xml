@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:title="@string/vi_store_label" android:summary="@string/vi_store_sum">
+        <intent android:targetPackage="org.opencpn.opencpn" android:targetClass="org.opencpn.vi.ChartStoreActivity" />
+    </Preference>
+    <org.opencpn.ChartFilesDialogPreference android:title="@string/ocpn_prefs_charts_files" android:key="pref_ChartFiles" android:summary="@string/ocpn_prefs_charts_summary_chartfiles" android:positiveButtonText="@string/ocpn_prefs_charts_positive" android:negativeButtonText="@string/ocpn_prefs_charts_negative" />
+    <PreferenceScreen android:title="@string/ocpn_prefs_charts_vectorchartsettings" android:key="pref_s52Options" android:summary="@string/ocpn_prefs_charts_summary_vectorchartsettings" android:fragment="org.opencpn.OCPNSettingsActivity$ChartsVectorSettings" />
+</PreferenceScreen>

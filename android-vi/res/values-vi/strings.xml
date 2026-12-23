@@ -579,4 +579,6 @@
     <string name="vi_dev_tablet">Máy tính bảng (mặc định)</string>
     <string name="vi_dev_tablet_big">Máy tính bảng lớn (10 inch trở lên)</string>
     <string name="vi_dev_default">Mặc định OpenCPN</string>
+    <string name="vi_store_label">Kho hải đồ</string>
+    <string name="vi_store_sum">Tải hải đồ Biển Đông và hải đồ từ link của bạn</string>
 </resources>

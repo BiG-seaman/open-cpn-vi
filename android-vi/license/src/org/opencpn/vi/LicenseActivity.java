@@ -99,16 +99,11 @@ public class LicenseActivity extends Activity {
     @Override
     protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); }
 
-    /** OpenCPN (Qt) đang chạy trong tiến trình này chưa. */
-    boolean qtRunning() {
-        try {
-            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
-            for (android.app.ActivityManager.AppTask t : am.getAppTasks()) {
-                android.app.ActivityManager.RecentTaskInfo i = t.getTaskInfo();
-                if ((i.baseActivity != null && MAIN.equals(i.baseActivity.getClassName())) || (i.topActivity != null && MAIN.equals(i.topActivity.getClassName()))) return true;
-            }
-        } catch (Exception ignored) {}
-        return false;
+    /** Còn bản quyền hoặc còn hạn dùng thử (Kho hải đồ hỏi). */
+    static boolean hasValidLicense(Context c) {
+        SharedPreferences p = c.getSharedPreferences("ocpn_vi_license", MODE_PRIVATE);
+        Lic l = verify(p.getString("code", null), machineId(c));
+        return l != null && l.valid() && System.currentTimeMillis() + 86400000L >= p.getLong("seen", 0);
     }
 
     /**
@@ -117,7 +112,7 @@ public class LicenseActivity extends Activity {
      */
     void applyPerformanceDefaults() {
         final String FLAG = "perf_v1";
-        if (sp.getBoolean(FLAG, false) || qtRunning()) return;
+        if (sp.getBoolean(FLAG, false)) return;
         try {
             java.io.File conf = new java.io.File(getExternalFilesDir(null), "opencpn.conf");
             if (!conf.exists()) return;
@@ -152,7 +147,10 @@ public class LicenseActivity extends Activity {
     }
 
     void launchMain() {
-        applyPerformanceDefaults();
+        if (!ViInit.qtAlive()) {                          // OpenCPN đang chạy thì tệp cấu hình thuộc về nó
+            applyPerformanceDefaults();
+            try { ChartConf.apply(getExternalFilesDir(null)); } catch (Exception e) { android.util.Log.e(ViInit.TAG, "chart dir", e); }
+        }
         Intent src = getIntent();
         Intent i = new Intent(src);
         i.setClassName(getPackageName(), MAIN);

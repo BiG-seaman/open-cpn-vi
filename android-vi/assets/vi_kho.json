@@ -1,0 +1,146 @@
+{
+ "v": 1,
+ "source": "© OpenStreetMap contributors (ODbL)",
+ "cats": [
+  {
+   "key": "tongquat",
+   "name": "Tổng quát Biển Đông",
+   "note": "Tỷ lệ 1:1.400.000 và 1:400.000. Nên tải trước.",
+   "files": [
+    {
+     "id": "VN_OSM_L8_01",
+     "name": "Toàn Biển Đông – Đông Nam Á (1:1.400.000)",
+     "note": "Nhìn toàn vùng",
+     "size": 11222521,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L8_01.zip"
+    },
+    {
+     "id": "VN_OSM_L10_01",
+     "name": "Biển Đông – Vịnh Bắc Bộ – Vịnh Thái Lan (1:400.000)",
+     "note": "Cả Hoàng Sa, Trường Sa, Singapore",
+     "size": 14075239,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L10_01.zip"
+    }
+   ]
+  },
+  {
+   "key": "venbien",
+   "name": "Ven biển",
+   "note": "Tỷ lệ khoảng 1:100.000",
+   "files": [
+    {
+     "id": "VN_OSM_L12_01",
+     "name": "Việt Nam từ Móng Cái đến Phú Quốc, TP HCM",
+     "note": "Cả Hồng Kông, Hải Nam, Manila, Bangkok",
+     "size": 62404500,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L12_01.zip"
+    },
+    {
+     "id": "VN_OSM_L12_02",
+     "name": "Vũng Tàu, Rạch Giá, Trường Sa, Singapore",
+     "note": "Cả Kuching, Kota Kinabalu",
+     "size": 20231178,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L12_02.zip"
+    }
+   ]
+  },
+  {
+   "key": "tiepcan",
+   "name": "Tiếp cận cảng",
+   "note": "Tỷ lệ khoảng 1:25.000",
+   "files": [
+    {
+     "id": "VN_OSM_L14_02",
+     "name": "Vịnh Bắc Bộ: Móng Cái, Hạ Long, Hải Phòng, Nghi Sơn, Vũng Áng",
+     "note": "Cả Hải Khẩu, Trạm Giang, Hồng Kông, Cao Hùng",
+     "size": 58736223,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L14_02.zip"
+    },
+    {
+     "id": "VN_OSM_L14_03",
+     "name": "Miền Trung: Chân Mây, Đà Nẵng, Dung Quất, Quy Nhơn, Nha Trang, Cam Ranh",
+     "note": "Cả Hoàng Sa, Laem Chabang, Manila",
+     "size": 58722336,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L14_03.zip"
+    },
+    {
+     "id": "VN_OSM_L14_04",
+     "name": "Miền Nam: Vũng Tàu, TP HCM, Côn Đảo, Phú Quốc, Rạch Giá",
+     "note": "Cả Trường Sa, Sihanoukville, Kota Kinabalu",
+     "size": 54075692,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L14_04.zip"
+    },
+    {
+     "id": "VN_OSM_L14_05",
+     "name": "Singapore, Kuching",
+     "note": "1:27.000",
+     "size": 31164918,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L14_05.zip"
+    },
+    {
+     "id": "VN_OSM_L14_01",
+     "name": "Phúc Kiến, Đài Loan",
+     "note": "Vĩ độ 22,3°–26,9° Bắc",
+     "size": 57019539,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L14_01.zip"
+    }
+   ]
+  },
+  {
+   "key": "cang",
+   "name": "Chi tiết cảng, luồng",
+   "note": "Tỷ lệ khoảng 1:6.000",
+   "files": [
+    {
+     "id": "VN_OSM_L16_03",
+     "name": "Hạ Long, Hải Phòng, Nghi Sơn, Hòn La, Đà Nẵng, Dung Quất, Quy Nhơn",
+     "note": "Cả Hải Khẩu, Hoàng Sa",
+     "size": 43781040,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L16_03.zip"
+    },
+    {
+     "id": "VN_OSM_L16_04",
+     "name": "Vũng Rô, Nha Trang, Cam Ranh, Cà Ná",
+     "note": "Cả Laem Chabang, Sihanoukville",
+     "size": 35289062,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L16_04.zip"
+    },
+    {
+     "id": "VN_OSM_L16_05",
+     "name": "Côn Đảo, Trường Sa",
+     "note": "Vĩ độ 8,2°–10,6° Bắc",
+     "size": 35180091,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L16_05.zip"
+    },
+    {
+     "id": "VN_OSM_L16_06",
+     "name": "Singapore, Kota Kinabalu",
+     "note": "Vĩ độ 1,1°–8,2° Bắc",
+     "size": 41851828,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L16_06.zip"
+    },
+    {
+     "id": "VN_OSM_L16_07",
+     "name": "Nam Singapore, Batam",
+     "note": "Vĩ độ 0,4°–1,2° Bắc",
+     "size": 6230488,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L16_07.zip"
+    },
+    {
+     "id": "VN_OSM_L16_02",
+     "name": "Phòng Thành, Trạm Giang, Hồng Kông",
+     "note": "Vĩ độ 20,9°–22,6° Bắc",
+     "size": 54446573,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L16_02.zip"
+    },
+    {
+     "id": "VN_OSM_L16_01",
+     "name": "Phúc Kiến, Đài Loan",
+     "note": "Vĩ độ 22,5°–26,3° Bắc",
+     "size": 52884947,
+     "url": "https://raw.githubusercontent.com/BiG-seaman/open-cpn-vi/hai-do-nen/charts/VN_OSM_L16_01.zip"
+    }
+   ]
+  }
+ ]
+}
