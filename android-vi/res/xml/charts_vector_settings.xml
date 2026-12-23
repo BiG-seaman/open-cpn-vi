@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="@string/ocpn_prefs_charts_vectorshowimportant" android:key="prefb_showimptext" android:summary="" android:defaultValue="false" />
+    <CheckBoxPreference android:title="@string/ocpn_prefs_charts_vectorshowreduced" android:key="prefb_showSCAMIN" android:summary="" android:defaultValue="false" />
+    <EditTextPreference android:title="@string/ocpn_prefs_charts_vectorshallowdepth" android:key="prefs_shallowdepth" android:summary="" android:defaultValue="2" />
+    <EditTextPreference android:title="@string/ocpn_prefs_charts_vectorsafetydepth" android:key="prefs_safetydepth" android:summary="" android:defaultValue="3" />
+    <EditTextPreference android:title="@string/ocpn_prefs_charts_vectordeepdepth" android:key="prefs_deepdepth" android:summary="" android:defaultValue="4" />
+    <ListPreference android:entries="@array/vectorGraphicsStyleListArray" android:title="@string/ocpn_prefs_charts_vectordisplaygraphstyle" android:key="prefs_vectorgraphicsstyle" android:defaultValue="0" android:entryValues="@array/vectorGraphicsStyleListValues" />
+    <ListPreference android:entries="@array/vectorBoundaryStyleListArray" android:title="@string/ocpn_prefs_charts_vectordisplayareaboundstyle" android:key="prefs_vectorboundarystyle" android:defaultValue="0" android:entryValues="@array/vectorBoundaryStyleListValues" />
+    <ListPreference android:entries="@array/vectorChartColorsListArray" android:title="@string/ocpn_prefs_charts_vectordisplaychartcolors" android:key="prefs_vectorchartcolors" android:defaultValue="0" android:entryValues="@array/vectorChartColorsListValues" />
+    <ListPreference android:entries="@array/vi_elsewhere4" android:title="@string/vi_elsewhere_enc" android:key="prefs_displaycategory" android:defaultValue="0" android:entryValues="@array/displayCategoryListValues" android:enabled="false" />
+</PreferenceScreen>

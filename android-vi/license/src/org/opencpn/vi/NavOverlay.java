@@ -2,8 +2,10 @@ package org.opencpn.vi;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.DownloadManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -15,6 +17,7 @@ import android.os.Looper;
 import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -25,10 +28,10 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.lang.reflect.Field;
+import java.io.File;
 import java.util.Locale;
 
-/** Lớp phủ trên hải đồ OpenCPN: hoa la bàn và cột nút (la bàn, Bắc/Mũi, Kho) như Hải đồ VN. */
+/** Lớp phủ trên hải đồ OpenCPN: hoa la bàn, cột nút (la bàn, Kho, MOB) và menu ⋮. */
 class NavOverlay {
     private static final int TICK = 250;
     final Activity act;
@@ -38,13 +41,15 @@ class NavOverlay {
     final CompassView rose;
     final LinearLayout col;
     private final View roseBtn;
-    private final TextView orientBtn;
+    private final TextView khoBtn, mobBtn;
+    private final Bridge br;
     private final Handler h = new Handler(Looper.getMainLooper());
-    private Object app; private Field ready;       // AppController.m_backButtonEnable
     private boolean shown;
+    private int ticks, khoState = -1;
 
     NavOverlay(Activity a) {
         act = a;
+        br = new Bridge(a);
         sp = a.getSharedPreferences("ocpn_vi_nav", Activity.MODE_PRIVATE);
         nav = new PhoneNav(a.getApplicationContext());
         host = new FrameLayout(a);
@@ -63,17 +68,18 @@ class NavOverlay {
         roseBtn = new RoseIcon();
         roseBtn.setContentDescription("Đóng / mở hoa la bàn");
         col.addView(roseBtn, new LinearLayout.LayoutParams(dp(46), dp(46)));
-        orientBtn = pill("");
-        orientBtn.setContentDescription("Hoa la bàn: Bắc thực / Mũi tàu");
-        TextView kho = pill("☁ Kho");
-        kho.setContentDescription("Kho hải đồ");
-        for (View v : new View[]{orientBtn, kho}) {
+        khoBtn = pill("☁ Kho");
+        khoBtn.setContentDescription("Kho hải đồ");
+        mobBtn = pill("MOB");
+        mobBtn.setContentDescription("Người rơi xuống nước: giữ 1 giây để đánh dấu");
+        mobBtn.setBackground(box(0xF0B3392F, 0x8CFFFFFF, 9));
+        for (View v : new View[]{khoBtn, mobBtn}) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2); lp.topMargin = dp(8); col.addView(v, lp);
         }
         host.addView(col, new FrameLayout.LayoutParams(-2, -2));
         drag(roseBtn, col, "col", this::toggleRose, null);
-        drag(orientBtn, col, "col", this::toggleHead, null);
-        drag(kho, col, "col", this::openStore, null);
+        drag(khoBtn, col, "col", this::openStore, null);
+        drag(mobBtn, col, "col", () -> toast("Giữ nút MOB 1 giây để đánh dấu người rơi xuống nước."), this::mob, 1000);
         host.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol || b - t != ob - ot) place(); });
         rose.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (b - t != ob - ot) place(); });
         col.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol || b - t != ob - ot) place(); });
@@ -89,7 +95,8 @@ class NavOverlay {
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
-            boolean want = mapInFront() && follow();
+            boolean want = br.chartInFront() && follow();
+            if (ticks++ % 8 == 0) { hookMenu(); if (want) kho(); }
             if (want != shown) {
                 shown = want;
                 host.setVisibility(want ? View.VISIBLE : View.GONE);
@@ -107,20 +114,37 @@ class NavOverlay {
         }
     };
 
-    /**
-     * OpenCPN đặt cờ này = true khi hải đồ đã sẵn sàng, = false khi mở hộp thoại Cài đặt / thuộc tính.
-     * Không đọc được thì không hiện (thà thiếu hoa la bàn còn hơn che mất hộp thoại).
-     */
-    private boolean mapInFront() {
+    /** Thay menu ⋮ gốc (một cột chữ dài) bằng AppMenu. OpenCPN tạo lại thanh công cụ khi xoay máy nên phải kiểm tra lại. */
+    private void hookMenu() {
+        int id = act.getResources().getIdentifier("btn_overflow", "id", act.getPackageName());
+        View b = id == 0 ? null : act.findViewById(id);
+        if (b == null || b.getTag(id) != null) return;
+        b.setTag(id, Boolean.TRUE);
+        b.setOnClickListener(v -> openMenu());
+    }
+    void openMenu() { if (br.menuAllowed()) new AppMenu(act, this, br).show(); }
+
+    /** Nút Kho đổi chữ khi đang tải hoặc khi có hải đồ mới chờ nạp, để không phải mở Kho ra xem. */
+    private void kho() {
+        int st = 0;
         try {
-            if (ready == null) {
-                app = act.getClass().getMethod("getAppController").invoke(act);
-                if (app == null) return false;
-                Field f = app.getClass().getDeclaredField("m_backButtonEnable");
-                f.setAccessible(true); ready = f;
+            File base = act.getExternalFilesDir(null);
+            if (base != null) {
+                String[] tmp = new File(ChartConf.storeDir(base), ".tai").list();
+                if (tmp != null && tmp.length > 0) st = downloading() ? 1 : 2;
+                else if (ChartConf.isDirty(base)) st = 2;
             }
-            return ready.getBoolean(app);
-        } catch (Throwable t) { return false; }
+        } catch (Exception ignored) {}
+        if (st == khoState) return;
+        khoState = st;
+        khoBtn.setText(st == 1 ? "☁ Đang tải" : st == 2 ? "☁ Nạp mới" : "☁ Kho");
+        khoBtn.setBackground(box(st == 2 ? 0xFF0A84D6 : 0xE00C2030, 0x59FFFFFF, 9));
+    }
+    private boolean downloading() {
+        DownloadManager dm = (DownloadManager) act.getSystemService(Activity.DOWNLOAD_SERVICE);
+        try (Cursor c = dm.query(new DownloadManager.Query().setFilterByStatus(DownloadManager.STATUS_RUNNING | DownloadManager.STATUS_PENDING | DownloadManager.STATUS_PAUSED))) {
+            return c != null && c.getCount() > 0;
+        }
     }
 
     /** Cho lớp phủ nằm khít vùng hải đồ (dưới thanh công cụ Android, trên thanh điều hướng). */
@@ -149,13 +173,11 @@ class NavOverlay {
     }
 
     // ---------- thao tác ----------
-    private boolean roseOn() { return sp.getBoolean("show", true); }
+    boolean roseOn() { return sp.getBoolean("show", true); }
 
     private void sync() {
         rose.setVisibility(roseOn() ? View.VISIBLE : View.INVISIBLE);
         roseBtn.setBackground(box(roseOn() ? 0xFF1565C0 : 0xE00C2030, roseOn() ? 0xBFFFFFFF : 0x52FFFFFF, 12));
-        orientBtn.setText(rose.headUp ? "Mũi ▲" : "Bắc ↑");
-        orientBtn.setBackground(box(rose.headUp ? 0xFF0A84D6 : 0xE00C2030, 0x59FFFFFF, 9));
         rose.changed();
     }
     void toggleRose() { sp.edit().putBoolean("show", !roseOn()).apply(); sync(); }
@@ -164,6 +186,12 @@ class NavOverlay {
         sp.edit().putBoolean("head", rose.headUp).apply(); sync();
         toast(rose.headUp ? "Hoa la bàn xoay theo mũi tàu. Muốn hải đồ cũng xoay: Tùy chọn khung hải đồ ▸ Mũi tàu hướng lên."
                           : "Hoa la bàn: Bắc thực ở trên.");
+    }
+    /** Đánh dấu vị trí tàu trong OpenCPN và tạo tuyến quay lại. */
+    void mob() {
+        mobBtn.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        toast(br.action("MOB_activate") ? "Đã đánh dấu MOB tại vị trí tàu trên hải đồ. Kiểm tra GPS đang có vị trí."
+                                        : "KHÔNG đánh dấu được MOB. Ghi lại vị trí bằng tay ngay!");
     }
     void openStore() {
         act.startActivity(new Intent(act, ChartStoreActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -200,7 +228,8 @@ class NavOverlay {
     }
 
     // ---------- kéo thả ----------
-    private void drag(View handle, View target, String key, Runnable tap, Runnable hold) {
+    private void drag(View handle, View target, String key, Runnable tap, Runnable hold) { drag(handle, target, key, tap, hold, 600); }
+    private void drag(View handle, View target, String key, Runnable tap, Runnable hold, int holdMs) {
         final int slop = ViewConfiguration.get(act).getScaledTouchSlop();
         final float[] s = new float[4]; final boolean[] st = new boolean[2];     // st: đang kéo, đã giữ lâu
         final Runnable onHold = () -> { st[1] = true; hold.run(); };
@@ -208,7 +237,7 @@ class NavOverlay {
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     s[0] = e.getRawX(); s[1] = e.getRawY(); s[2] = target.getX(); s[3] = target.getY(); st[0] = st[1] = false;
-                    if (hold != null) h.postDelayed(onHold, 600);
+                    if (hold != null) h.postDelayed(onHold, holdMs);
                     return true;
                 case MotionEvent.ACTION_MOVE:
                     float mx = e.getRawX() - s[0], my = e.getRawY() - s[1];

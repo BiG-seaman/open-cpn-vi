@@ -144,7 +144,7 @@
     <string name="ocpn_action_googlemaps">Chuyển sang Google Maps</string>
     <string name="ocpn_action_mob">Đánh dấu người rơi xuống nước</string>
     <string name="ocpn_action_routemanager">Quản lý tuyến đường</string>
-    <string name="ocpn_action_settings_basic">Cài đặt OpenCPN</string>
+    <string name="ocpn_action_settings_basic">Cài đặt nhanh</string>
     <string name="ocpn_action_tides">Hiện/Ẩn thủy triều</string>
     <string name="ocpn_action_toggle_fullscreen">Bật/tắt toàn màn hình</string>
     <string name="ocpn_action_tracktoggle_off">Dừng ghi vệt nước</string>
@@ -372,7 +372,7 @@
     <string name="ocpn_prefs_conn_prolificPL203">Prolific PL2303</string>
     <string name="ocpn_prefs_conn_summary_compatible">hoặc GPS tương thích</string>
     <string name="ocpn_prefs_conn_summary_continuous">...kể cả khi tạm dừng/màn hình tắt</string>
-    <string name="ocpn_prefs_conn_summary_internal">Bật GPS để dùng lựa chọn này.</string>
+    <string name="ocpn_prefs_conn_summary_internal">Dùng vị trí của điện thoại. Cần bật Vị trí trên máy.</string>
     <string name="ocpn_prefs_display_chartscalefactor">Cỡ ký hiệu hải đồ</string>
     <string name="ocpn_prefs_display_confirmdelete">Hỏi trước khi xóa</string>
     <string name="ocpn_prefs_display_enablequilt">Ghép hải đồ</string>
@@ -401,9 +401,9 @@
     <string name="ocpn_prefs_header_charts">Hải đồ</string>
     <string name="ocpn_prefs_header_connections">Kết nối</string>
     <string name="ocpn_prefs_header_display">Hiển thị</string>
-    <string name="ocpn_prefs_header_summary_charts">Nguồn hải đồ và tùy chọn</string>
-    <string name="ocpn_prefs_header_summary_connections">Tùy chọn vị trí GPS/AIS</string>
-    <string name="ocpn_prefs_header_summary_display">Tùy chọn hiển thị hải đồ</string>
+    <string name="ocpn_prefs_header_summary_charts">Kho hải đồ, thư mục hải đồ, hải đồ vector</string>
+    <string name="ocpn_prefs_header_summary_connections">GPS trong máy, thiết bị USB</string>
+    <string name="ocpn_prefs_header_summary_display">Kiểu thiết bị, cỡ ký hiệu, tuyến và điểm</string>
     <string name="CUSTOM">Tùy chỉnh</string>
     <string name="DEFAULT">Mặc định</string>
     <string name="DOWNLOADING_FILE">Đang tải tệp…</string>
@@ -581,4 +581,25 @@
     <string name="vi_dev_default">Mặc định OpenCPN</string>
     <string name="vi_store_label">Kho hải đồ</string>
     <string name="vi_store_sum">Tải hải đồ Biển Đông và hải đồ từ link của bạn</string>
+    <string name="vi_elsewhere_nav">Hướng hải đồ, lưới, ghép hải đồ, nhìn trước</string>
+    <string name="vi_elsewhere_enc">Mức hiển thị, số độ sâu, nhãn phao, đèn</string>
+    <string name="vi_elsewhere_sum">Chỉnh tại nút ☰ ở góc dưới bên phải hải đồ</string>
+    <string name="vi_track_toggle">Bật/tắt ghi vệt nước</string>
+    <string name="vi_loc_title">Chọn nơi lưu</string>
+    <string name="vi_loc_sub">Lưu tệp vào đâu?</string>
+    <string name="vi_loc_priv">Thư mục của OpenCPN</string>
+    <string name="vi_loc_priv_sum">Dễ lấy ra khi nối máy tính</string>
+    <string name="vi_loc_doc">Tài liệu trên máy</string>
+    <string name="vi_loc_doc_sum">Ứng dụng khác cũng mở được</string>
+    <string name="vi_loc_remember">Nhớ lựa chọn này</string>
+    <string name="vi_dir_title">Thư mục hải đồ đang dùng</string>
+    <string name="vi_dir_add">Thêm…</string>
+    <string name="vi_dir_remove">Bỏ thư mục</string>
+    <string name="vi_pick">Chọn mục này</string>
+    <string name="vi_grib_loading">Đang tải dữ liệu GRIB…</string>
+    <string name="vi_dev_mem">Bộ nhớ máy</string>
+    <string name="vi_dev_sd">Thẻ nhớ</string>
+    <string name="vi_rh">Hiện độ ẩm tương đối</string>
+    <string name="vi_rh_unit">Đơn vị độ ẩm tương đối</string>
+    <string name="vi_save_as">Lưu thành</string>
 </resources>

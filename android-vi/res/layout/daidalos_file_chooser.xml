@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="top" android:orientation="vertical" android:id="@id/rootLayout" android:padding="2.0dip" android:fitsSystemWindows="true" android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center" android:id="@id/linearLayoutSource" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <Button android:textColor="@color/background_material_light" android:id="@id/buttonDevice" android:background="@color/background_material_dark" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/vi_dev_mem" android:drawableLeft="@drawable/device" android:layout_weight="1.0" />
+        <Button android:textColor="@color/background_material_light" android:id="@id/buttonSDCard" android:background="@color/background_material_dark" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/vi_dev_sd" android:drawableLeft="@drawable/microsd" android:layout_weight="1.0" />
+    </LinearLayout>
+    <TextView android:textAppearance="?android:textAppearanceLarge" android:textColor="@android:color/primary_text_dark" android:gravity="center_horizontal" android:id="@id/afdLabelInfo" android:background="@color/background_material_light" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" />
+    <TextView android:textColor="@android:color/black" android:gravity="left" android:id="@id/afdLabelFileHdr" android:background="@color/background_material_light" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/ocpn_currentDirectory" />
+    <TextView android:textAppearance="?android:textAppearanceLarge" android:textColor="@color/colorPrimary" android:gravity="right" android:id="@id/afdLabelFile" android:background="@android:color/background_light" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" />
+    <ScrollView android:id="@id/scrollView1" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <LinearLayout android:gravity="top" android:orientation="vertical" android:id="@id/linearLayoutFiles" android:background="@color/daidalos_backgroud" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </ScrollView>
+    <ProgressBar android:layout_gravity="center_horizontal" android:id="@id/progressBar" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?android:progressBarStyleSmall" />
+    <LinearLayout android:layout_gravity="center" android:id="@id/linearLayoutButtons" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/buttonAdd" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/daidalos_new_file" android:drawableLeft="@drawable/add" android:layout_weight="1.0" />
+        <Button android:id="@id/buttonOk" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/daidalos_ok" android:drawableLeft="@drawable/tick" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

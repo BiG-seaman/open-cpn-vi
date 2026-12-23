@@ -2,14 +2,14 @@ package org.opencpn.vi;
 import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;
 import android.app.*; import android.content.*; import android.graphics.*; import android.hardware.*; import android.location.*; import android.os.*; import android.view.*; import android.widget.*;
-import org.junit.*; import org.junit.runner.RunWith; import org.opencpn.*; import org.robolectric.*; import org.robolectric.android.controller.ActivityController; import org.robolectric.annotation.*; import org.robolectric.shadows.*;
+import org.junit.*; import org.junit.runner.RunWith; import org.opencpn.MyQtActivity; import org.opencpn.MenuController; import org.opencpn.NativeBridgeManager; import org.opencpn.OCPNNativeLib; import org.opencpn.OCPNSettingsActivity; import org.robolectric.*; import org.robolectric.android.controller.ActivityController; import org.robolectric.annotation.*; import org.robolectric.shadows.*;
 import java.io.*; import java.nio.file.*; import java.time.Duration; import java.util.*; import java.util.zip.*;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk=34, qualifiers="w393dp-h851dp-xxhdpi", shadows={ViTest.Lic.class}, instrumentedPackages={"org.opencpn.vi"})
+@Config(sdk=34, application=Application.class, qualifiers="w393dp-h851dp-xxhdpi", instrumentedPackages={"org.opencpn.vi"})
 @GraphicsMode(GraphicsMode.Mode.NATIVE) @LooperMode(LooperMode.Mode.PAUSED)
 public class ViTest {
-  @Implements(LicenseActivity.class) public static class Lic { static boolean ok=true; @Implementation protected static boolean hasValidLicense(Context c){return ok;} }
+  @Implements(value=LicenseActivity.class,isInAndroidSdk=false) public static class Lic extends ShadowActivity { static boolean ok=true; @Implementation protected static boolean hasValidLicense(Context c){return ok;} }
   static Bitmap shot(View v,String n) throws Exception { v.jumpDrawablesToCurrentState(); Bitmap b=Bitmap.createBitmap(v.getWidth(),v.getHeight(),Bitmap.Config.ARGB_8888); Canvas c=new Canvas(b); v.draw(c); try(FileOutputStream o=new FileOutputStream("shots/"+n+".png")){b.compress(Bitmap.CompressFormat.PNG,100,o);} return b; }
   static void idle(long ms){ shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms)); }
   static <T extends View> T find(View v, Class<T> k, String s){ if(k.isInstance(v)&&(s==null||String.valueOf(v instanceof TextView?((TextView)v).getText():v.getContentDescription()).contains(s)&&v.getVisibility()==0)) return k.cast(v); if(v instanceof ViewGroup) for(int i=0;i<((ViewGroup)v).getChildCount();i++){ T r=find(((ViewGroup)v).getChildAt(i),k,s); if(r!=null) return r;} return null; }
@@ -82,7 +82,7 @@ public class ViTest {
   static File base(){ return RuntimeEnvironment.getApplication().getExternalFilesDir(null); }
   static void zip(File f,String... names) throws Exception { f.getParentFile().mkdirs(); try(ZipOutputStream z=new ZipOutputStream(new FileOutputStream(f))){ for(String n:names){ z.putNextEntry(new ZipEntry(n)); z.write(new byte[5000]); z.closeEntry(); } } }
   static void waitFor(java.util.concurrent.Callable<Boolean> c) throws Exception { for(int i=0;i<200&&!c.call();i++){ Thread.sleep(20); idle(1100);} assertTrue(c.call()); }
-  @Test public void store_download_then_restart() throws Exception {
+  @Test @Config(shadows=ViTest.Lic.class) public void store_download_then_restart() throws Exception {
     ShadowStatFs.registerStats(ChartConf.storeDir(base()).getAbsolutePath(), 20_000_000, 10_000_000, 10_000_000);
     ActivityController<ChartStoreActivity> c=Robolectric.buildActivity(ChartStoreActivity.class).setup(); ChartStoreActivity s=c.get(); idle(100);
     View d=s.getWindow().getDecorView(); assertEquals(4,s.cats.length()); shot(d,"store");
@@ -112,7 +112,7 @@ public class ViTest {
     ChartConf.markDirty(base()); new File(base(),"chartlist.dat").createNewFile(); assertTrue(ChartConf.apply(base())); assertEquals(conf,new String(Files.readAllBytes(new File(base(),"opencpn.conf").toPath()))); assertFalse(new File(base(),"chartlist.dat").exists());
     assertFalse("không có gì mới thì không đụng vào",ChartConf.apply(base()));
   }
-  @Test public void store_low_space_and_bad_zip() throws Exception {
+  @Test @Config(shadows=ViTest.Lic.class) public void store_low_space_and_bad_zip() throws Exception {
     ShadowStatFs.registerStats(ChartConf.storeDir(base()).getAbsolutePath(), 100_000, 30_000, 30_000); // ~117 MB
     ActivityController<ChartStoreActivity> c=Robolectric.buildActivity(ChartStoreActivity.class).setup(); ChartStoreActivity s=c.get(); View d=s.getWindow().getDecorView(); idle(100);
     find(d,TextView.class,"⬇ Chi tiết cảng").performClick(); idle(50); View dv=s.dialog.getWindow().getDecorView(); find(dv,TextView.class,"Chọn tệp chưa có").performClick(); idle(50);
@@ -130,5 +130,57 @@ public class ViTest {
     assertEquals("a_b.kap",ChartStoreActivity.safe("a/b.kap")); assertEquals("hidden",ChartStoreActivity.safe("..hidden"));
   }
   @Test @Config(qualifiers="w851dp-h393dp-land-xxhdpi") public void landscape() throws Exception { openQt(); a.app.setBackButtonState(1); idle(1200); shot(decor,"overlay_land"); View r=rose(),h=host(); assertTrue(r.getY()+r.getHeight()<=h.getHeight()); View c=((ViewGroup)h).getChildAt(1); assertTrue(c.getX()+c.getWidth()<=h.getWidth()); }
-  @Test @Config(qualifiers="w1280dp-h800dp-land-xhdpi") public void tablet() throws Exception { openQt(); a.app.setBackButtonState(1); idle(1200); shot(decor,"overlay_tablet"); ActivityController<ChartStoreActivity> c=Robolectric.buildActivity(ChartStoreActivity.class).setup(); idle(100); shot(c.get().getWindow().getDecorView(),"store_tablet"); }
+  @Test @Config(shadows=ViTest.Lic.class, qualifiers="w1280dp-h800dp-land-xhdpi") public void tablet() throws Exception { openQt(); a.app.setBackButtonState(1); idle(1200); shot(decor,"overlay_tablet"); ActivityController<ChartStoreActivity> c=Robolectric.buildActivity(ChartStoreActivity.class).setup(); idle(100); shot(c.get().getWindow().getDecorView(),"store_tablet"); }
+
+  static List<String> ev(){ return OCPNNativeLib.ev; }
+  static View dlg(){ return ShadowDialog.getLatestDialog().getWindow().getDecorView(); }
+  static void lay(View v,int w,int h){ v.measure(View.MeasureSpec.makeMeasureSpec(w,1<<30),View.MeasureSpec.makeMeasureSpec(h,1<<30)); v.layout(0,0,w,h); }
+  static View tile(String s){ TextView t=find(dlg(),TextView.class,s); assertNotNull(s,t); return (View)t.getParent(); }
+  void menuOpen(){ View b=a.findViewById(a.getResources().getIdentifier("btn_overflow","id",a.getPackageName())); b.performClick(); idle(100); }
+  static void state(Object mc,String n,boolean v) throws Exception { Object s=Bridge.field(MenuController.class,"menuState").get(mc); Bridge.field(s.getClass(),n).setBoolean(s,v); }
+  void ready(){ NativeBridgeManager.getInstance().setQtReady(); openQt(); a.app.setBackButtonState(1); a.app.menu.enableOptionItemAction(1); idle(2300); try{ java.lang.reflect.Method ab=MenuController.class.getDeclaredMethod("applyButtonState"); ab.setAccessible(true); ab.invoke(a.app.menu);}catch(Exception e){throw new RuntimeException(e);} idle(50); ev().clear(); }
+  @Test public void menu_with_real_controller() throws Exception {
+    ready(); menuOpen(); lay(dlg(),decor.getWidth(),decor.getHeight()); shot(dlg(),"menu");
+    int seen=0; for(String x:new String[]{"Tạo tuyến","Ghi vệt","la bàn","Người rơi","Kho hải đồ","Thủy triều","Dòng chảy","Google Maps","Chữ","Độ sâu","Đèn","Toàn màn hình","Cài đặt nhanh","Quản lý tệp","Bản quyền","Thoát"}){ View v=tile(x); assertTrue(x+" cao "+v.getHeight(),v.getHeight()>=200&&v.getWidth()>=200); assertTrue(x,((View)v.getParent()).getHeight()>=v.getHeight()); seen++; } assertEquals(16,seen);
+    String[][] m={{"Tạo tuyến","route_create"},{"Ghi vệt","track_toggle"},{"Người rơi","MOB_activate"},{"Thủy triều","tides_toggle"},{"Dòng chảy","currents_toggle"},{"Chữ","enc_text_toggle"},{"Độ sâu","enc_soundings_toggle"},{"Đèn","enc_lights_toggle"},{"Cài đặt nhanh","Settings_basic"}};
+    for(String[] x:m){ menuOpen(); ev().clear(); tile(x[0]).performClick(); idle(100); assertEquals(x[0],1,ev().size()); String e=ev().get(0); new org.json.JSONObject(e); assertTrue(e,e.contains("\"menuAction\"")&&e.contains("\""+x[1]+"\"")); assertFalse(ShadowDialog.getLatestDialog().isShowing()); }
+    state(a.app.menu,"routeActiveState",true); state(a.app.menu,"trackActive",true); menuOpen(); ev().clear(); tile("Kết thúc tuyến").performClick(); idle(50); assertTrue(ev().get(0).contains("route_finish")); menuOpen(); assertNotNull(tile("Dừng ghi vệt"));
+    lay(dlg(),decor.getWidth(),decor.getHeight()); shot(dlg(),"menu_active"); tile("Google Maps").performClick(); idle(50); assertTrue(shadowOf(a).getNextStartedActivity().getDataString().startsWith("geo:20.860000,106.720000?z="));
+    menuOpen(); tile("Bản quyền").performClick(); idle(50); Intent li=shadowOf(a).getNextStartedActivity(); assertEquals(LicenseActivity.class.getName(),li.getComponent().getClassName()); assertTrue(li.getBooleanExtra("info",false));
+    menuOpen(); tile("Quản lý tệp").performClick(); idle(50); assertTrue(shadowOf(a).getNextStartedActivity().getComponent().getClassName().endsWith("FileManagerActivity"));
+    menuOpen(); tile("Kho hải đồ").performClick(); idle(50); assertEquals(ChartStoreActivity.class.getName(),shadowOf(a).getNextStartedActivity().getComponent().getClassName());
+    menuOpen(); tile("Thoát").performClick(); idle(50); ((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-1).performClick(); idle(50); assertTrue(a.app.closed);
+    a.app.menu.enableOptionItemAction(0); idle(50); int n=ShadowDialog.getShownDialogs().size(); menuOpen(); assertEquals("OpenCPN khóa menu thì không mở",n,ShadowDialog.getShownDialogs().size());
+  }
+  @Test public void mob_button_needs_hold() throws Exception {
+    ready(); int[] p=new int[2]; TextView b=find(decor,TextView.class,"MOB"); b.getLocationInWindow(p);
+    tap(decor,p[0]+20,p[1]+20); idle(1500); assertEquals("chạm nhanh không được kích hoạt",0,ev().size());
+    touch(decor,0,p[0]+20,p[1]+20); idle(700); assertEquals(0,ev().size()); idle(400); assertEquals(1,ev().size()); assertTrue(ev().get(0).contains("MOB_activate")); touch(decor,1,p[0]+20,p[1]+20); idle(50); assertEquals(1,ev().size());
+  }
+  @Test public void kho_button_states() throws Exception {
+    ready(); assertNotNull(find(decor,TextView.class,"☁ Kho")); ChartConf.markDirty(base()); idle(2300); assertNotNull(find(decor,TextView.class,"☁ Nạp mới")); shot(decor,"overlay_new");
+    new File(base(),ChartConf.DIRTY).delete(); File t=new File(ChartConf.storeDir(base()),".tai"); t.mkdirs(); new File(t,"x").createNewFile(); idle(2300); assertNotNull("tải xong khi Kho đã đóng",find(decor,TextView.class,"☁ Nạp mới"));
+  }
+  static final String SET="ChartDir:/sdcard/Charts;ChartDir:/x/Kho;prefb_lookahead:0;prefb_quilt:1;prefb_showgrid:0;prefb_showoutlines:0;prefb_showdepthunits:1;prefb_lockwp:0;prefb_confirmdelete:1;prefb_expertmode:1;prefb_showlightldesc:0;prefb_showimptext:0;prefb_showSCAMIN:1;prefb_showsound:1;prefb_showATONLabels:1;prefs_navmode:North Up;prefs_chartInitDir:/sdcard;prefs_UIScaleFactor:30;prefs_chartScaleFactor:50;prefs_displaycategory:Standard;prefs_vectorgraphicsstyle:Paper Chart;prefs_vectorboundarystyle:Plain;prefs_vectorchartcolors:4 Color;prefs_shallowdepth:2;prefs_safetydepth:3;prefs_deepdepth:6;prefb_internalGPS:1;";
+  void settings(String frag,String shot) throws Exception {
+    Intent i=new Intent().putExtra("SettingsString",SET).putExtra("SETTINGS_STRING",SET).putExtra("DETECTEDSERIALPORTS_STRING",""); if(frag!=null) i.putExtra(android.preference.PreferenceActivity.EXTRA_SHOW_FRAGMENT,frag).putExtra(android.preference.PreferenceActivity.EXTRA_NO_HEADERS,true);
+    ActivityController<OCPNSettingsActivity> c=Robolectric.buildActivity(OCPNSettingsActivity.class,i).setup(); idle(300); shot(c.get().getWindow().getDecorView(),shot);
+    java.lang.reflect.Method m=OCPNSettingsActivity.class.getDeclaredMethod("createSettingsString"); m.setAccessible(true); m.invoke(c.get()); String s=(String)Bridge.field(OCPNSettingsActivity.class,"m_newSettings").get(c.get()); System.out.println("SETTINGS "+shot+" "+s); assertTrue("không được mất thư mục hải đồ: "+s,s.contains("ChartDir:/sdcard/Charts;ChartDir:/x/Kho;")); c.pause().stop().destroy(); }
+  @Test public void real_settings_headers() throws Exception { settings(null,"set_headers"); }
+  @Test public void real_settings_display() throws Exception { settings("org.opencpn.OCPNSettingsFragmentDisplay","set_display"); }
+  @Test public void real_settings_charts() throws Exception { settings("org.opencpn.OCPNSettingsFragmentCharts","set_charts"); }
+  @Test public void real_settings_conn() throws Exception { settings("org.opencpn.OCPNSettingsFragmentConnections","set_conn"); }
+  @Test public void real_settings_vector() throws Exception { settings("org.opencpn.OCPNSettingsActivity$ChartsVectorSettings","set_vector"); }
+  @Test public void license_clock_and_info() throws Exception {
+    ActivityController<LicenseActivity> c=Robolectric.buildActivity(LicenseActivity.class,new Intent().putExtra("info",true)); LicenseActivity l=c.get(); l.sp=RuntimeEnvironment.getApplication().getSharedPreferences("t",0); l.id="A12345678901"; l.info=true;
+    long now=System.currentTimeMillis(); l.sp.edit().putLong("seen",now+400L*86400000).commit(); l.save("X",now); assertEquals("giờ máy chủ sửa được mốc sai",now,l.sp.getLong("seen",0)); l.save("X",0); assertTrue(l.sp.getLong("seen",0)>=now);
+    LicenseActivity.Lic k=new LicenseActivity.Lic(); k.type=2; k.exp=now+200L*86400000; l.showInfo(k); View d=l.getWindow().getDecorView(); lay(d,1179,2553); l.keyBox.setText("HD-7K2M-QX4T-9A"); shot(d,"lic_info"); assertNotEquals("chữ phải khác màu nền",Color.WHITE,l.keyBox.getCurrentTextColor());
+  }
+  @Test public void geo_uri(){ assertTrue(Bridge.geo(20,106,0,3).endsWith("?z=12")); assertTrue(Bridge.geo(20,106,1e9,3).endsWith("?z=19")); assertTrue(Bridge.geo(20,106,1e-9,3).endsWith("?z=3")); }
+  @Test @Config(qualifiers="w851dp-h393dp-land-xxhdpi") public void menu_land() throws Exception { ready(); menuOpen(); lay(dlg(),decor.getWidth(),decor.getHeight()); shot(dlg(),"menu_land"); for(String x:new String[]{"Tạo tuyến","Kho hải đồ","Đèn ENC","Thoát"}){ int[] q=new int[2]; View v=tile(x); v.getLocationInWindow(q); assertTrue(x+" phải thấy ngay "+(q[1]+v.getHeight()),q[1]+v.getHeight()<=decor.getHeight()); } }
+  @Test @Config(sdk=35) public void bars_android15() throws Exception {
+    ActivityController<OCPNSettingsActivity> c=Robolectric.buildActivity(OCPNSettingsActivity.class,new Intent().putExtra("SettingsString",SET)).setup(); idle(100); View v=c.get().findViewById(android.R.id.content);
+    v.dispatchApplyWindowInsets(new WindowInsets.Builder().setInsets(WindowInsets.Type.statusBars(),android.graphics.Insets.of(0,120,0,0)).setInsets(WindowInsets.Type.navigationBars(),android.graphics.Insets.of(0,0,0,60)).build());
+    assertEquals(120,v.getPaddingTop()); assertEquals(60,v.getPaddingBottom());
+  }
 }

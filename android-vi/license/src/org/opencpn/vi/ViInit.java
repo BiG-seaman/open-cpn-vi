@@ -5,12 +5,16 @@ import android.app.Application;
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.database.Cursor;
+import android.graphics.Insets;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
 import android.util.Log;
+import android.view.View;
+import android.view.WindowInsets;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Method;
@@ -32,7 +36,7 @@ public class ViInit extends ContentProvider {
             private NavOverlay nav;
             private boolean is(Activity a) { return MAIN.equals(a.getClass().getName()); }
             @Override public void onActivityCreated(Activity a, Bundle b) { if (is(a)) { qt = new WeakReference<>(a); nav = null; } }
-            @Override public void onActivityStarted(Activity a) {}
+            @Override public void onActivityStarted(Activity a) { if (!is(a) && a.getClass().getName().startsWith("org.opencpn.OCPN")) keepBarsClear(a); }
             @Override public void onActivityResumed(Activity a) {
                 if (!is(a)) return;
                 // lỗi ở phần thêm vào không được phép làm hỏng OpenCPN
@@ -46,6 +50,20 @@ public class ViInit extends ContentProvider {
         return true;
     }
 
+    /** Android 15+ vẽ tràn dưới thanh trạng thái; các màn hình Cài đặt / GRIB gốc không chừa chỗ nên dòng đầu bị che. */
+    private static void keepBarsClear(Activity a) {
+        if (Build.VERSION.SDK_INT < 35) return;
+        View c = a.findViewById(android.R.id.content);
+        if (c == null || c.getTag() != null) return;
+        c.setTag(TAG);
+        c.setOnApplyWindowInsetsListener((v, in) -> {
+            Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(i.left, i.top, i.right, i.bottom);
+            return WindowInsets.CONSUMED;
+        });
+        c.requestApplyInsets();
+    }
+
     @Override public Bundle call(String method, String arg, Bundle extras) {
         Bundle r = new Bundle();
         r.putInt("pid", Process.myPid());
@@ -56,7 +74,7 @@ public class ViInit extends ContentProvider {
     }
 
     /** Thoát như khi bấm Back hai lần: dừng dịch vụ GPS, để OpenCPN lưu dữ liệu rồi tự đóng. */
-    private static void cleanExit(Activity a) {
+    static void cleanExit(Activity a) {
         try {
             Object app = a.getClass().getMethod("getAppController").invoke(a);
             Method m = app.getClass().getDeclaredMethod("preClose");

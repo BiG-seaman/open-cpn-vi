@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference android:entries="@array/GRIB_model_ListArray" android:title="@string/ocpn_grib_download_model" android:key="GRIB_prefs_model" android:summary="@string/ocpn_grib_download_summary_model" android:defaultValue="GFS100" android:entryValues="@array/GRIB_model_ListValues" />
+    <ListPreference android:entries="@array/GRIB_days_ListArray" android:title="@string/ocpn_grib_download_days" android:key="GRIB_prefs_days" android:summary="@string/ocpn_grib_download_summary_days" android:defaultValue="2" android:entryValues="@array/GRIB_days_ListValues" />
+    <ListPreference android:entries="@array/GRIB_region_ListArray" android:title="@string/ocpn_grib_download_region" android:key="GRIB_prefs_region" android:summary="@string/ocpn_grib_download_summary_region" android:defaultValue="2" android:entryValues="@array/GRIB_region_ListValues" />
+    <ListPreference android:entries="@array/GRIB_harmonie_data_ListArray" android:title="@string/ocpn_grib_download_harmonie_data" android:key="GRIB_prefs_harmonie_data" android:summary="@string/ocpn_grib_download_summary_harmonie_data" android:defaultValue="1" android:entryValues="@array/GRIB_harmonie_data_ListValues" />
+    <PreferenceCategory android:title="@string/ocpn_grib_download_timestep" android:key="GRIB_prefcat_timestep">
+        <ListPreference android:entries="@array/GRIB_timestep_ListArray" android:key="GRIB_prefs_timestep" android:summary="@string/ocpn_grib_download_summary_timestep" android:defaultValue="12" android:entryValues="@array/GRIB_timestep_ListValues" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/ocpn_grib_download_cat_general" android:key="GRIB_prefcat_general">
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_wind" android:key="GRIB_prefb_wind" android:summary="@string/ocpn_grib_download_summary_wind" android:defaultValue="true" />
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_pressure" android:key="GRIB_prefb_pressure" android:summary="@string/ocpn_grib_download_summary_pressure" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_windgust" android:key="GRIB_prefb_windgust" android:summary="@string/ocpn_grib_download_summary_windgust" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_rain" android:key="GRIB_prefb_rainfall" android:summary="@string/ocpn_grib_download_summary_rain" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_cloud" android:key="GRIB_prefb_cloudcover" android:summary="@string/ocpn_grib_download_summary_cloud" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_airtemp" android:key="GRIB_prefb_airtemp" android:summary="@string/ocpn_grib_download_summary_airtemp" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_cape" android:key="GRIB_prefb_CAPE" android:summary="@string/ocpn_grib_download_summary_cape" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/ocpn_grib_download_cat_waves" android:key="GRIB_prefcat_waves">
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_waves" android:key="GRIB_prefb_waves" android:summary="@string/ocpn_grib_download_summary_waves" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/ocpn_grib_download_cat_sea" android:key="GRIB_prefcat_sea">
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_current" android:key="GRIB_prefb_current" android:summary="@string/ocpn_grib_download_summary_current" android:defaultValue="false" />
+        <CheckBoxPreference android:title="@string/ocpn_grib_download_item_seatemp" android:key="GRIB_prefb_seatemp" android:summary="@string/ocpn_grib_download_summary_seatemp" android:defaultValue="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

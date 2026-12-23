@@ -72,6 +72,7 @@ public class LicenseActivity extends Activity {
     TextView status;
     EditText keyBox;
     ProgressBar spin;
+    boolean info;
 
     // ---------- vòng đời ----------
     @Override
@@ -80,6 +81,8 @@ public class LicenseActivity extends Activity {
         sp = getSharedPreferences("ocpn_vi_license", MODE_PRIVATE);
         id = machineId(this);
         Lic l = current();
+        info = getIntent().getBooleanExtra("info", false);
+        if (info && l != null) { showInfo(l); return; }      // mở từ menu: xem hạn, gia hạn
         if (l != null) {               // còn hạn: làm mới giấy phép ngầm
             refreshInBackground();
             if (l.type == 1) { showTrial(l); return; }   // đang dùng thử: hiện mục mua bản quyền
@@ -90,7 +93,7 @@ public class LicenseActivity extends Activity {
         new Thread(() -> {
             Res r = callTrial();
             ui.post(() -> {
-                if (r.lic != null && r.lic.valid()) { save(r.code); launchMain(); }
+                if (r.lic != null && r.lic.valid()) { save(r.code, r.time); launchMain(); }
                 else showLock(r);
             });
         }).start();
@@ -147,6 +150,7 @@ public class LicenseActivity extends Activity {
     }
 
     void launchMain() {
+        if (info && ViInit.qtAlive()) { finish(); return; }
         if (!ViInit.qtAlive()) {                          // OpenCPN đang chạy thì tệp cấu hình thuộc về nó
             applyPerformanceDefaults();
             try { ChartConf.apply(getExternalFilesDir(null)); } catch (Exception e) { android.util.Log.e(ViInit.TAG, "chart dir", e); }
@@ -177,7 +181,7 @@ public class LicenseActivity extends Activity {
 
     // ---------- giấy phép ----------
     static class Lic { int type; long exp; boolean valid() { return exp > System.currentTimeMillis(); } }
-    static class Res { String code; Lic lic; String err; boolean ended; String upd; long first; }
+    static class Res { String code; Lic lic; String err; boolean ended; String upd; long first, time; }
 
     Lic current() {
         Lic l = verify(sp.getString("code", null), id);
@@ -187,7 +191,14 @@ public class LicenseActivity extends Activity {
         if (now > seen) sp.edit().putLong("seen", now).apply();
         return l.valid() ? l : null;
     }
-    void save(String code) { if (code != null) sp.edit().putString("code", code).putLong("seen", Math.max(System.currentTimeMillis(), sp.getLong("seen", 0))).apply(); }
+    /**
+     * "seen" là mốc chống lùi đồng hồ. Khi vừa hỏi được máy chủ thì lấy đúng giờ máy chủ: nếu đồng hồ máy từng nhảy
+     * tới tương lai rồi được chỉnh lại, mốc cũ sẽ khóa app lúc ngoài khơi không có mạng dù bản quyền còn hạn.
+     */
+    void save(String code, long serverTime) {
+        if (code == null) return;
+        sp.edit().putString("code", code).putLong("seen", serverTime > EPOCH ? serverTime : Math.max(System.currentTimeMillis(), sp.getLong("seen", 0))).apply();
+    }
 
     static Lic verify(String code, String id) {
         try {
@@ -251,6 +262,7 @@ public class LicenseActivity extends Activity {
     }
 
     // ---------- mạng ----------
+    static volatile long serverTime;     // giờ máy chủ ở lần gọi gần nhất (tiêu đề Date)
     static JSONObject post(String path, JSONObject body) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(SERVER + path).openConnection();
         c.setConnectTimeout(12000); c.setReadTimeout(15000);
@@ -258,6 +270,7 @@ public class LicenseActivity extends Activity {
         c.setRequestProperty("Content-Type", "application/json");
         try (OutputStream os = c.getOutputStream()) { os.write(body.toString().getBytes(StandardCharsets.UTF_8)); }
         int code = c.getResponseCode();
+        serverTime = c.getDate();
         InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
         ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] buf = new byte[4096]; int n;
         if (in != null) while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
@@ -267,6 +280,7 @@ public class LicenseActivity extends Activity {
         Res r = new Res();
         try {
             JSONObject j = post("/trial", new JSONObject().put("id", id).put("plat", PLAT).put("ver", VER));
+            r.time = serverTime;
             if (j.has("error")) { r.err = j.getString("error"); return r; }
             r.code = j.optString("code", null);
             r.lic = verify(r.code, id);
@@ -282,7 +296,7 @@ public class LicenseActivity extends Activity {
         final Context app = getApplicationContext();
         new Thread(() -> {
             Res r = callTrial();
-            if (r.code != null && r.lic != null) save(r.code);   // gồm cả trường hợp bị End: lần mở sau sẽ khoá
+            if (r.code != null && r.lic != null) save(r.code, r.time);   // gồm cả trường hợp bị End: lần mở sau sẽ khoá
             if (r.upd != null) ui.post(() -> Toast.makeText(app, r.upd, Toast.LENGTH_LONG).show());
         }).start();
     }
@@ -309,6 +323,8 @@ public class LicenseActivity extends Activity {
         int w = Math.min(getResources().getDisplayMetrics().widthPixels - dp(32), dp(520));
         outer.addView(card, new LinearLayout.LayoutParams(w, -2));
         sv.addView(outer); setContentView(sv);
+        sv.setClipToPadding(false);
+        sv.setOnApplyWindowInsetsListener((v, in) -> { v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom()); return in; });
         TextView h = text("OpenCPN tiếng Việt", 24, NAVY, true); card.addView(h);
         card.addView(text("Hải đồ điện tử · Bản quyền Hải đồ VN", 14, 0xFF5D6D7E, false));
         return card;
@@ -323,7 +339,10 @@ public class LicenseActivity extends Activity {
         LinearLayout c = page();
         Lic old = verify(sp.getString("code", null), id);
         String head;
-        if (r.err != null && r.lic == null && old == null) head = r.err;
+        long now = System.currentTimeMillis(), seen = sp.getLong("seen", 0);
+        if (old != null && old.exp > now && now + 86400000L < seen)
+            head = "Đồng hồ máy đang chậm hơn lần dùng trước (" + date(seen) + "). Hãy chỉnh đúng ngày giờ, hoặc bật mạng rồi bấm Kiểm tra lại.";
+        else if (r.err != null && r.lic == null && old == null) head = r.err;
         else if (r.ended) head = "Bản dùng thử đã bị chấm dứt.";
         else if (r.lic != null && r.lic.type == 1) head = "Đã hết hạn dùng thử 7 ngày.";
         else head = "Giấy phép đã hết hạn.";
@@ -354,7 +373,10 @@ public class LicenseActivity extends Activity {
 
         keyBox = new EditText(this); keyBox.setHint("Mã kích hoạt HD-XXXX-XXXX-XX"); keyBox.setSingleLine(true);
         keyBox.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        keyBox.setTextSize(18); keyBox.setTypeface(Typeface.MONOSPACE);
+        keyBox.setTextSize(17); keyBox.setTypeface(Typeface.MONOSPACE);
+        keyBox.setTextColor(NAVY); keyBox.setHintTextColor(0xFF7F8C9A);      // chủ đề app nền tối, thẻ này nền trắng
+        GradientDrawable kb = round(0xFFF4F7FA, 10); kb.setStroke(dp(1.5f), 0xFF9FB3C4); keyBox.setBackground(kb);
+        keyBox.setPadding(dp(14), dp(13), dp(14), dp(13));
         LinearLayout.LayoutParams klp = new LinearLayout.LayoutParams(-1, -2); klp.topMargin = dp(18); c.addView(keyBox, klp);
         c.addView(button("Kích hoạt", NAVY, v -> redeem()));
         c.addView(button("Kiểm tra lại", TEAL, v -> recheck()));
@@ -367,6 +389,20 @@ public class LicenseActivity extends Activity {
         ct.setOnClickListener(v -> { try { startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + PHONE))); } catch (Exception ignored) {} });
         c.addView(ct);
         }
+
+    /** Mở từ menu ⋮ ▸ Bản quyền khi OpenCPN đang chạy: xem hạn, mua hoặc gia hạn rồi quay lại hải đồ. */
+    void showInfo(Lic l) {
+        trialScreen = l.type == 1;
+        LinearLayout c = page();
+        long left = Math.max(0, (l.exp - System.currentTimeMillis() + 86399999L) / 86400000L);
+        TextView st = text((l.type == 1 ? "Đang dùng thử" : "Bản quyền còn hiệu lực") + ": còn " + left + " ngày (đến " + date(l.exp) + ")", 16, l.type == 1 ? TEAL : GREEN, true);
+        st.setPadding(0, dp(16), 0, dp(4)); c.addView(st);
+        c.addView(button("Quay lại hải đồ", NAVY, v -> finish()));
+        TextView h = text(l.type == 1 ? "Mua bản quyền" : "Gia hạn", 18, NAVY, true); h.setPadding(0, dp(22), 0, dp(2)); c.addView(h);
+        purchaseBlock(c, null, null);
+        c.addView(text("Phiên bản " + version(this) + ". OpenCPN là phần mềm mã nguồn mở (GPLv2), mã nguồn bản Việt: github.com/BiG-seaman/open-cpn-vi", 12, 0xFF5D6D7E, false));
+    }
+    static String version(Context c) { try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; } catch (Exception e) { return VER; } }
 
     boolean trialScreen;
     void showTrial(Lic l) {
@@ -387,7 +423,7 @@ public class LicenseActivity extends Activity {
         new Thread(() -> {
             Res r = callTrial();
             ui.post(() -> {
-                if (r.lic != null && r.lic.valid() && (r.lic.type == 2 || !trialScreen)) { save(r.code); Toast.makeText(this, (r.lic.type == 2 ? "Đã kích hoạt bản quyền đến " : "Dùng thử đến ") + date(r.lic.exp), Toast.LENGTH_LONG).show(); launchMain(); }
+                if (r.lic != null && r.lic.valid() && (r.lic.type == 2 || !trialScreen)) { save(r.code, r.time); Toast.makeText(this, (r.lic.type == 2 ? "Đã kích hoạt bản quyền đến " : "Dùng thử đến ") + date(r.lic.exp), Toast.LENGTH_LONG).show(); launchMain(); }
                 else if (r.lic != null && r.lic.valid()) busy("Chưa nhận được thanh toán. Máy vẫn đang dùng thử đến " + date(r.lic.exp) + ".");
                 else busy(r.err != null ? r.err : "Chưa có giấy phép mới cho máy này.");
             });
@@ -406,7 +442,7 @@ public class LicenseActivity extends Activity {
             } catch (Exception e) { msg = "Không kết nối được máy chủ. Kiểm tra mạng."; }
             final String fm = msg; final Lic fl = l; final String fc = code;
             ui.post(() -> {
-                if (fl != null && fl.valid()) { save(fc); Toast.makeText(this, "Kích hoạt thành công, dùng đến " + date(fl.exp), Toast.LENGTH_LONG).show(); launchMain(); }
+                if (fl != null && fl.valid()) { save(fc, serverTime); Toast.makeText(this, "Kích hoạt thành công, dùng đến " + date(fl.exp), Toast.LENGTH_LONG).show(); launchMain(); }
                 else busy(fm != null ? fm : "Mã đã hết hạn.");
             });
         }).start();

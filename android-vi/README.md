@@ -37,3 +37,12 @@ AndroidManifest cần thêm:
 ```
 
 `tests/ViTest.java`: kiểm thử Robolectric (cần lớp giả `MyQtActivity`, `AppController`, `QtLayout`).
+
+## Bản 1.6: rà soát giao diện (12/2026)
+
+- `AppMenu`: menu ⋮ dạng lưới 4 nhóm thay cho danh sách chữ; `Bridge` gom mọi lời gọi vào mã gốc OpenCPN.
+- Cột nút trên hải đồ: La bàn, Kho (đổi chữ khi đang tải hoặc có hải đồ mới), MOB (giữ 1 giây).
+- "Cài đặt nhanh" bỏ các mục không có tác dụng trong 5.14 (hướng, lưới, ghép hải đồ, nhìn trước, khung viền, đơn vị độ sâu, số độ sâu, nhãn phao, đèn): các giá trị này nay thuộc từng khung hải đồ. `prefs_navmode` và `prefs_displaycategory` phải còn trong XML vì mã gốc tìm chúng.
+- Bản quyền: mốc chống lùi đồng hồ lấy theo giờ máy chủ; ô nhập mã đọc được; mở lại được từ menu.
+- Tắt gửi thống kê / báo lỗi Firebase về dự án của tác giả gốc, bỏ quyền mã quảng cáo.
+- `tools/`: `patch_res.py` (tài nguyên, manifest), `patch_smali.py` (21 câu thông báo cứng trong classes.dex), `icons.py` (bộ biểu tượng).

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBoxPreference android:title="@string/vi_rh" android:key="grib_prefb_RelativeHumidityNumbers" android:summary="" android:defaultValue="false" />
+    <ListPreference android:entries="@array/GRIBPercentUnits" android:title="@string/vi_rh_unit" android:key="grib_prefs_RelativeHumidityUnits" android:defaultValue="0" android:entryValues="@array/GRIBPercentUnitsVal" />
+</PreferenceScreen>

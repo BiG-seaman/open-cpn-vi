@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ocpn="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/trackoff" android:id="@id/ocpn_action_track_toggle" android:visible="true" android:title="@string/vi_track_toggle" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/route" android:id="@id/ocpn_action_createroute" android:title="@string/ocpn_action_createroute" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/route_active" android:id="@id/ocpn_route_create_active" android:visible="false" android:title="@string/ocpn_action_endroute" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/text" android:id="@id/ocpn_action_encText" android:title="@string/ocpn_action_encText" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/text" android:id="@id/ocpn_action_encSoundings" android:title="@string/ocpn_action_encSoundings" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/text" android:id="@id/ocpn_action_encLights" android:title="@string/ocpn_action_encLights" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/tide" android:id="@id/ocpn_action_tides" android:title="@string/ocpn_action_tides" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/current" android:id="@id/ocpn_action_currents" android:title="@string/ocpn_action_currents" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/mob_btn" android:id="@id/ocpn_action_mob" android:title="@string/ocpn_action_mob" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/current" android:id="@id/ocpn_action_googlemaps" android:title="@string/ocpn_action_googlemaps" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/current" android:id="@id/ocpn_action_filemanager" android:title="@string/ocpn_action_filemanager" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/current" android:id="@id/ocpn_action_toggle_fullscreen" android:title="@string/ocpn_action_toggle_fullscreen" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/settings" android:id="@id/ocpn_action_settings_basic" android:title="@string/ocpn_action_settings_basic" ocpn:showAsAction="ifRoom" />
+    <item android:icon="@drawable/settings" android:id="@id/ocpn_action_email" android:title="Send logs" ocpn:showAsAction="ifRoom" />
+</menu>

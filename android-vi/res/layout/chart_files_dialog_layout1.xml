@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+      xmlns:android="http://schemas.android.com/apk/res/android">
+        <TextView android:textStyle="bold" android:id="@id/textView1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/vi_dir_title" android:layout_alignParentTop="true" />
+        <TextView android:id="@id/textView2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" android:layout_below="@id/textView1" android:layout_centerHorizontal="true" />
+        <Button android:id="@id/button_send" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="@string/vi_dir_add" android:layout_toRightOf="@id/button" android:layout_alignParentBottom="true" android:onClick="addDirectory" android:layout_marginStart="8.0dip" android:layout_toEndOf="@id/button" />
+        <ListView android:id="@id/chartdirlist" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:drawSelectorOnTop="false" android:choiceMode="singleChoice" android:layout_above="@id/button_send" android:layout_below="@id/textView2" />
+        <Button android:id="@id/buttonRemove" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="8.0dip" android:text="@string/vi_dir_remove" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" android:onClick="removeDirectory" android:layout_marginEnd="8.0dip" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</LinearLayout>
