@@ -9,11 +9,11 @@ package org.opencpn.vi;
  */
 final class RotFilter {
     static final double ZERO_IN = 3, ZERO_OUT = 4, STEP = 1.2;        // °/phút
-    private static final double BIAS_MAX = 12, STILL_STD = 15, STILL_TURN = 0.7;
+    private static final double BIAS_MAX = 12, STILL_STD = 15, STILL_TURN = 0.7, TURNED = 1.2;
     private static final int HIST = 15;
 
     private boolean have;
-    private double slow, fast, mean, var, bias, shown, calm;
+    private double slow, fast, mean, var, bias, shown, calm, learnt = HIST;
     private final double[] hdg = new double[HIST], past = new double[HIST]; private int hn; private double ht;
     private double sinceShow;
 
@@ -27,11 +27,14 @@ final class RotFilter {
         // hướng la bàn 15 giây gần nhất: tàu quay chậm đều thì hướng đổi, máy để yên thì không
         ht += dt;
         if (ht >= 1) { ht = 0; past[hn % HIST] = bias; hdg[hn++ % HIST] = heading; }
-        boolean steady = false, was = calm > 0;
-        if (hn >= HIST && !Double.isNaN(heading)) { double old = hdg[hn % HIST]; steady = !Double.isNaN(old) && Math.abs(CompassView.delta(heading, old)) < STILL_TURN; }
-        calm = steady && Math.sqrt(var) < STILL_STD && Math.abs(mean) < BIAS_MAX ? calm + dt : 0;
-        if (was && !steady && hn >= HIST) bias = past[hn % HIST];      // hóa ra tàu đang quay chậm: bỏ phần vừa học nhầm trong 15 giây qua
-        if (calm > 2) bias += (Math.max(-BIAS_MAX, Math.min(BIAS_MAX, mean)) - bias) * (1 - Math.exp(-dt / 4));
+        double turned = Double.NaN;
+        if (hn >= HIST && !Double.isNaN(heading)) turned = Math.abs(CompassView.delta(heading, hdg[hn % HIST]));
+        calm = turned < STILL_TURN && Math.sqrt(var) < STILL_STD && Math.abs(mean) < BIAS_MAX ? calm + dt : 0;
+        learnt += dt;
+        if (learnt < HIST && (turned > TURNED || Math.abs(mean) >= BIAS_MAX)) {      // hóa ra tàu đang quay: bỏ phần vừa học nhầm trong 15 giây qua
+            bias = past[hn % HIST]; java.util.Arrays.fill(past, bias); learnt = HIST;
+        }
+        if (calm > 2) { learnt = 0; bias += (Math.max(-BIAS_MAX, Math.min(BIAS_MAX, mean)) - bias) * (1 - Math.exp(-dt / (calm < 20 ? 4 : 30))); }     // học nhanh lúc đầu, sau đó chỉ bám rất chậm
 
         double v = r - bias;
         fast += (v - fast) * (1 - Math.exp(-dt / 1.2));
@@ -45,5 +48,5 @@ final class RotFilter {
         else if (Math.abs(slow - shown) >= Math.max(STEP, a * 0.06)) { shown = Math.rint(slow); sinceShow = 0; }
     }
     double value() { return shown; }
-    void reset() { have = false; slow = fast = mean = var = calm = shown = ht = sinceShow = 0; hn = 0; }     // giữ lại bias đã học
+    void reset() { have = false; slow = fast = mean = var = calm = shown = ht = sinceShow = 0; hn = 0; learnt = HIST; java.util.Arrays.fill(past, bias); }     // giữ lại bias đã học
 }

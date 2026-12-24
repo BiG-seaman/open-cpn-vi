@@ -254,5 +254,7 @@ public class ViTest {
       android.content.res.TypedArray t=new ContextThemeWrapper(RuntimeEnvironment.getApplication(),pm.getActivityInfo(new ComponentName(RuntimeEnvironment.getApplication(),n),0).theme).obtainStyledAttributes(new int[]{android.R.attr.windowIsTranslucent,android.R.attr.windowBackground}); assertTrue(n,t.getBoolean(0,false)); android.graphics.drawable.Drawable b=t.getDrawable(1); assertTrue(n+" nền phải đặc",b instanceof android.graphics.drawable.ColorDrawable&&((android.graphics.drawable.ColorDrawable)b).getAlpha()==255); checked++; }
     assertEquals(5,checked);
   }
+  /** Lỗi bản 1.7: vài giây đầu của cú quay bị học nhầm thành độ trôi rồi trừ mất. */
+  @Test public void rot_turn_not_learnt() { for(double turn:new double[]{-20,-15,-12,12,15,20}) for(double b:new double[]{-0.07,0,0.07}) for(int s=0;s<5;s++){ RotFilter f=new RotFilter(); Random R=new Random(s); double h=100; for(int i=0;i<50*150;i++){ double t=i<50*60?0:turn; h+=t/3000; f.add(t+(b+0.08*R.nextGaussian())*60,5,CompassView.norm(h+0.2*R.nextGaussian()),0.02); } assertEquals("quay "+turn+" trôi "+b,turn,f.value(),2); } }
   @Test public void rot_still_phone() { RotFilter f=new RotFilter(); Random R=new Random(1); int ch=0; double last=0; for(int i=0;i<50*120;i++){ double r=(0.08*R.nextGaussian()+0.05)*60; f.add(r,5,100+0.1*R.nextGaussian(),0.02); if(f.value()!=last){ch++;last=f.value();} } assertEquals(0,last,0); assertTrue("đổi số "+ch,ch<=4); }
 }

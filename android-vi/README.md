@@ -61,3 +61,7 @@ AndroidManifest: `ViOverDark` cho ChartStoreActivity và LicenseInfoActivity; `V
 <style name="ViOverDark" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@color/vi_navy</item></style> <!-- vi_navy = #0B2233 -->
 <style name="ViOverHolo" parent="@android:style/Theme.Holo"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/black</item></style>
 ```
+
+### 1.7.1
+
+- `RotFilter`: bản 1.7 có thể học nhầm vài giây đầu của cú quay (12–20 °/phút) thành độ trôi con quay nên ROT hiện sai tới 7 °/phút. Nay phát hiện quay (hướng đổi > 1,2° trong 15 giây hoặc trung bình ≥ 12 °/phút) thì trả lại độ trôi của 15 giây trước; đã học ổn định thì chỉ bám chậm (30 giây).
