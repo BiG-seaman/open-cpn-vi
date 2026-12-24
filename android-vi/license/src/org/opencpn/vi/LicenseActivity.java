@@ -81,7 +81,7 @@ public class LicenseActivity extends Activity {
         sp = getSharedPreferences("ocpn_vi_license", MODE_PRIVATE);
         id = machineId(this);
         Lic l = current();
-        info = getIntent().getBooleanExtra("info", false);
+        info = this instanceof LicenseInfoActivity;
         if (info && l != null) { showInfo(l); return; }      // mở từ menu: xem hạn, gia hạn
         if (l != null) {               // còn hạn: làm mới giấy phép ngầm
             refreshInBackground();

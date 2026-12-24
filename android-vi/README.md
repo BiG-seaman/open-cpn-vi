@@ -46,3 +46,18 @@ AndroidManifest cần thêm:
 - Bản quyền: mốc chống lùi đồng hồ lấy theo giờ máy chủ; ô nhập mã đọc được; mở lại được từ menu.
 - Tắt gửi thống kê / báo lỗi Firebase về dự án của tác giả gốc, bỏ quyền mã quảng cáo.
 - `tools/`: `patch_res.py` (tài nguyên, manifest), `patch_smali.py` (21 câu thông báo cứng trong classes.dex), `icons.py` (bộ biểu tượng).
+
+## Bản 1.7 (24/12/2026)
+
+- **Link thư mục tổng**: `DriveFolder` đọc trang danh sách công khai của Google Drive (đệ quy thư mục con), `ChartStoreActivity` tải tệp chưa có / tất cả / chọn tệp; mỗi link một thư mục riêng trong kho; trang lỗi của Drive không lọt vào kho.
+- **Màn hình đen khi quay lại**: `libgorp.so` 5.14.2 không còn vẽ lại lúc onResume. Các màn hình phụ dùng kiểu `ViOver*` (`windowIsTranslucent`, nền đặc) nên hải đồ phía sau không bị hủy bề mặt; quay về từ ứng dụng khác thì `Bridge.repaint` ra lệnh vẽ lại.
+- **ROT nhảy khi máy để yên**: `RotFilter` học độ trôi con quay lúc đứng yên, lọc chậm, vùng chết 4 °/phút.
+
+AndroidManifest: `ViOverDark` cho ChartStoreActivity và LicenseInfoActivity; `ViOver` cho OCPNSettingsActivity, FileChooser, FileChooserActivity, hai màn hình tùy chọn GRIB, FileManagerActivity; `ViOverHolo` cho OCPNGRIBActivity.
+
+```xml
+<activity android:name="org.opencpn.vi.LicenseInfoActivity" android:exported="false" android:label="@string/app_name" android:theme="@style/ViOverDark" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"/>
+<style name="ViOver" parent="@style/MyThemeNew"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">?android:colorBackground</item></style>
+<style name="ViOverDark" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@color/vi_navy</item></style> <!-- vi_navy = #0B2233 -->
+<style name="ViOverHolo" parent="@android:style/Theme.Holo"><item name="android:windowIsTranslucent">true</item><item name="android:windowBackground">@android:color/black</item></style>
+```

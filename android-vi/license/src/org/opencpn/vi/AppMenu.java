@@ -78,7 +78,7 @@ class AppMenu {
         group("Ứng dụng");
         tile("settings", "Cài đặt nhanh", TILE, () -> post("Settings_basic"));
         tile("folder", "Quản lý tệp", TILE, () -> { if (!br.fileManager()) toast("Không mở được Quản lý tệp."); });
-        tile("key", "Bản quyền", TILE, () -> act.startActivity(new Intent(act, LicenseActivity.class).putExtra("info", true)));
+        tile("key", "Bản quyền", TILE, () -> act.startActivity(new Intent(act, LicenseInfoActivity.class)));
         tile("exit", "Thoát", TILE, this::exit);
         fill();
         TextView tip = text("Cài đặt đầy đủ (kết nối AIS, GPS, tàu, đơn vị): nút bánh răng trên thanh công cụ hải đồ.", 12.5f, SOFT, false);

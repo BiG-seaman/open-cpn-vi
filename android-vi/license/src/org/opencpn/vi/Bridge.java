@@ -56,6 +56,19 @@ final class Bridge {
             return true;
         } catch (Throwable t) { Log.e(ViInit.TAG, "action " + name, t); return false; }
     }
+    /**
+     * Vẽ lại hải đồ sau khi quay về từ màn hình khác. libgorp.so của bản 5.14.2 không còn tự làm việc này lúc onResume
+     * (mã nguồn thì có: ID_CMD_INVALIDATE), nên bề mặt OpenGL vừa tạo lại có thể đen cho tới lần vẽ kế tiếp.
+     */
+    void repaint(boolean relayout) {
+        try {
+            ClassLoader l = act.getClassLoader();
+            l.loadClass("org.qtproject.qt5.android.QtNative").getMethod("updateWindow").invoke(null);
+            Object json = l.loadClass("org.opencpn.JSONHelpers").getMethod("makeEvent", int.class, String.class).invoke(null, 0, "ID_CMD_NULL_REFRESH");
+            l.loadClass("org.opencpn.NativeBridgeManager").getMethod("postJsonEvent", String.class).invoke(null, json);
+            if (relayout) { Object h = app().getClass().getMethod("getHostEnvironment").invoke(app()); h.getClass().getMethod("scheduleLayoutUpdate").invoke(h); }
+        } catch (Throwable t) { Log.e(ViInit.TAG, "repaint", t); }
+    }
     boolean fullscreen() {
         try { Object h = app().getClass().getMethod("getHostEnvironment").invoke(app()); h.getClass().getMethod("toggleFullscreen").invoke(h); return true; }
         catch (Throwable t) { Log.e(ViInit.TAG, "fullscreen", t); return false; }

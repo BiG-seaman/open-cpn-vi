@@ -68,8 +68,8 @@ public class ViTest {
     for(int i=0;i<5;i++){ ss.sendSensorEventToListeners(SensorEventBuilder.newBuilder().setSensor(sm.getDefaultSensor(11)).setValues(new float[]{0,0,(float)Math.sin(-az/2),(float)Math.cos(az/2)}).build());
       ss.sendSensorEventToListeners(SensorEventBuilder.newBuilder().setSensor(sm.getDefaultSensor(9)).setValues(new float[]{0,0,9.81f}).build()); }
     assertEquals(90,n.heading(),0.5);
-    for(int i=0;i<400;i++){ SystemClock.setCurrentTimeMillis(SystemClock.uptimeMillis()+20); ss.sendSensorEventToListeners(SensorEventBuilder.newBuilder().setSensor(sm.getDefaultSensor(4)).setValues(new float[]{0,0,(float)-Math.toRadians(0.2)}).build()); }
-    assertEquals("quay phải 0,2°/s = 12°/phút",12,n.rot(),0.5); n.stop();
+    for(int i=0;i<1500;i++){ SystemClock.setCurrentTimeMillis(SystemClock.uptimeMillis()+20); ss.sendSensorEventToListeners(SensorEventBuilder.newBuilder().setTimestamp((i+1)*20_000_000L).setSensor(sm.getDefaultSensor(4)).setValues(new float[]{0,0,(float)-Math.toRadians(0.2)}).build()); }
+    assertEquals("quay phải 0,2°/s = 12°/phút",12,n.rot(),1.5); n.stop();
   }
   @Test public void rose_like_original() throws Exception {
     CompassView v=new CompassView(RuntimeEnvironment.getApplication()); v.hdg=253.7; v.cog=250; v.sog=5.8; v.rot=12; v.fromPhone=true;
@@ -146,7 +146,7 @@ public class ViTest {
     for(String[] x:m){ menuOpen(); ev().clear(); tile(x[0]).performClick(); idle(100); assertEquals(x[0],1,ev().size()); String e=ev().get(0); new org.json.JSONObject(e); assertTrue(e,e.contains("\"menuAction\"")&&e.contains("\""+x[1]+"\"")); assertFalse(ShadowDialog.getLatestDialog().isShowing()); }
     state(a.app.menu,"routeActiveState",true); state(a.app.menu,"trackActive",true); menuOpen(); ev().clear(); tile("Kết thúc tuyến").performClick(); idle(50); assertTrue(ev().get(0).contains("route_finish")); menuOpen(); assertNotNull(tile("Dừng ghi vệt"));
     lay(dlg(),decor.getWidth(),decor.getHeight()); shot(dlg(),"menu_active"); tile("Google Maps").performClick(); idle(50); assertTrue(shadowOf(a).getNextStartedActivity().getDataString().startsWith("geo:20.860000,106.720000?z="));
-    menuOpen(); tile("Bản quyền").performClick(); idle(50); Intent li=shadowOf(a).getNextStartedActivity(); assertEquals(LicenseActivity.class.getName(),li.getComponent().getClassName()); assertTrue(li.getBooleanExtra("info",false));
+    menuOpen(); tile("Bản quyền").performClick(); idle(50); Intent li=shadowOf(a).getNextStartedActivity(); assertEquals(LicenseInfoActivity.class.getName(),li.getComponent().getClassName());
     menuOpen(); tile("Quản lý tệp").performClick(); idle(50); assertTrue(shadowOf(a).getNextStartedActivity().getComponent().getClassName().endsWith("FileManagerActivity"));
     menuOpen(); tile("Kho hải đồ").performClick(); idle(50); assertEquals(ChartStoreActivity.class.getName(),shadowOf(a).getNextStartedActivity().getComponent().getClassName());
     menuOpen(); tile("Thoát").performClick(); idle(50); ((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-1).performClick(); idle(50); assertTrue(a.app.closed);
@@ -172,7 +172,7 @@ public class ViTest {
   @Test public void real_settings_conn() throws Exception { settings("org.opencpn.OCPNSettingsFragmentConnections","set_conn"); }
   @Test public void real_settings_vector() throws Exception { settings("org.opencpn.OCPNSettingsActivity$ChartsVectorSettings","set_vector"); }
   @Test public void license_clock_and_info() throws Exception {
-    ActivityController<LicenseActivity> c=Robolectric.buildActivity(LicenseActivity.class,new Intent().putExtra("info",true)); LicenseActivity l=c.get(); l.sp=RuntimeEnvironment.getApplication().getSharedPreferences("t",0); l.id="A12345678901"; l.info=true;
+    ActivityController<LicenseActivity> c=Robolectric.buildActivity(LicenseActivity.class,new Intent()); LicenseActivity l=c.get(); l.sp=RuntimeEnvironment.getApplication().getSharedPreferences("t",0); l.id="A12345678901"; l.info=true;
     long now=System.currentTimeMillis(); l.sp.edit().putLong("seen",now+400L*86400000).commit(); l.save("X",now); assertEquals("giờ máy chủ sửa được mốc sai",now,l.sp.getLong("seen",0)); l.save("X",0); assertTrue(l.sp.getLong("seen",0)>=now);
     LicenseActivity.Lic k=new LicenseActivity.Lic(); k.type=2; k.exp=now+200L*86400000; l.showInfo(k); View d=l.getWindow().getDecorView(); lay(d,1179,2553); l.keyBox.setText("HD-7K2M-QX4T-9A"); shot(d,"lic_info"); assertNotEquals("chữ phải khác màu nền",Color.WHITE,l.keyBox.getCurrentTextColor());
   }
@@ -183,4 +183,76 @@ public class ViTest {
     v.dispatchApplyWindowInsets(new WindowInsets.Builder().setInsets(WindowInsets.Type.statusBars(),android.graphics.Insets.of(0,120,0,0)).setInsets(WindowInsets.Type.navigationBars(),android.graphics.Insets.of(0,0,0,60)).build());
     assertEquals(120,v.getPaddingTop()); assertEquals(60,v.getPaddingBottom());
   }
+
+  // ---------- link thư mục tổng ----------
+  static String entry(String id,String href,String name){ return "<div class=\"flip-entry\" id=\"entry-"+id+"\" tabindex=\"0\" role=\"link\"><div class=\"flip-entry-info\"><a href=\""+href+"\" target=\"_blank\"><div class=\"flip-entry-visual\"></div><div class=\"flip-entry-title\">"+name+"</div></a></div><div class=\"flip-entry-last-modified\"><div>17 thg 11</div></div></div>"; }
+  static String dir(String id,String n){ return entry(id,"https://drive.google.com/drive/folders/"+id,n); }
+  static String fil(String id,String n){ return entry(id,"https://drive.google.com/file/d/"+id+"/view?usp=drive_web",n); }
+  static String page(String t,String... e){ return "<html><head><title>"+t+"</title></head><body><div class=\"flip-entries\">"+String.join("",e)+"</div></body></html>"; }
+  static final String ROOT="1RootRootRootRoot01", A="1FolderAAAAAAAAAA01", B="1FolderBBBBBBBBBB01", PRIV="1PrivatePrivate0001";
+  static Map<String,String> drive(){ Map<String,String> m=new HashMap<>();
+    m.put(ROOT,page("Hải đồ &amp; Biển",dir(A,"Vịnh Bắc Bộ"),dir(B,"Vịnh Thái Lan"),dir(PRIV,"Riêng"),fil("1FileRootZip000001","TongQuat.zip"),fil("1FileReadme0000001","huong dan.pdf"),dir(ROOT,"vòng lặp")));
+    m.put(A,page("A",fil("1FileA00000000001","00_Overview.mbtiles"),fil("1FileA00000000002","Hai Phong.kap"),fil("1FileA00000000003","Hai Phong.kap"),fil("1FileRar000000001","CM93.rar")));
+    m.put(B,page("B",fil("1FileB00000000001","00_Overview.mbtiles"))); return m; }
+  static void stub(){ Map<String,String> m=drive(); ChartStoreActivity.net=u->{ String id=DriveFolder.id(u); if(!m.containsKey(id)) throw new FileNotFoundException(u); return m.get(id); }; ChartStoreActivity.sizer=u->u.contains("1FileRootZip")?3_000_000L:20_000_000L; }
+  @Test public void drive_folder_scan() throws Exception {
+    stub(); assertEquals(ROOT,DriveFolder.id("https://drive.google.com/drive/u/0/folders/"+ROOT+"?usp=sharing")); assertEquals(ROOT,DriveFolder.id("https://drive.google.com/drive/folders/"+ROOT+"?resourcekey=0-abc&usp=x")); assertEquals("0-abc",DriveFolder.key("https://drive.google.com/drive/folders/"+ROOT+"?resourcekey=0-abc&usp=x"));
+    assertNull(DriveFolder.id("https://drive.google.com/file/d/1FileA00000000001/view")); assertNull(DriveFolder.id("https://example.com/folders/abcdefghijkl"));
+    DriveFolder.Result r=DriveFolder.scan("https://drive.google.com/drive/folders/"+ROOT,ChartStoreActivity.net,null); List<String> p=new ArrayList<>(); for(DriveFolder.F f:r.files) p.add(f.path);
+    assertEquals(Arrays.asList("TongQuat.zip","Vịnh Bắc Bộ/00_Overview.mbtiles","Vịnh Bắc Bộ/Hai Phong.kap","Vịnh Bắc Bộ/Hai Phong (2).kap","Vịnh Thái Lan/00_Overview.mbtiles"),p);
+    assertEquals("Hải đồ & Biển",r.title); assertEquals(2,r.skipped); assertEquals(1,r.unreadable); assertEquals(3,r.folders);
+  }
+  static final byte[] SQL="SQLite format 3\0abcdefgh".getBytes();
+  @Test @Config(shadows=ViTest.Lic.class) public void folder_link_download_missing_and_all() throws Exception {
+    stub(); ShadowStatFs.registerStats(ChartConf.storeDir(base()).getAbsolutePath(),20_000_000,10_000_000,10_000_000);
+    ActivityController<ChartStoreActivity> c=Robolectric.buildActivity(ChartStoreActivity.class).setup(); ChartStoreActivity s=c.get(); idle(100); View d=s.getWindow().getDecorView(); DownloadManager dm=(DownloadManager)s.getSystemService(Context.DOWNLOAD_SERVICE);
+    // dán cả câu có link, để trống tên
+    ((ClipboardManager)s.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("","Xem: https://drive.google.com/drive/folders/"+ROOT+"?usp=drive_link"));
+    find(d,TextView.class,"+ Thêm link").performClick(); idle(50); AlertDialog ad=(AlertDialog)ShadowDialog.getLatestDialog(); ad.getButton(-1).performClick();
+    waitFor(()->s.scanning.isEmpty()&&s.links().length()==1&&s.links().getJSONObject(0).optLong("at")>0);
+    List<ChartStoreActivity.Item> f=ChartStoreActivity.items(s.links().getJSONObject(0)); assertEquals(5,f.size()); assertEquals("Hải đồ & Biển/Vịnh Bắc Bộ/00_Overview.mbtiles",f.get(1).file()); assertEquals("Vịnh Bắc Bộ",f.get(1).note);
+    assertNotNull(find(d,TextView.class,"5 tệp · 79 MB · đã có 0")); assertNotNull(find(d,TextView.class,"⬇ Tải tệp chưa có (5)")); assertNotNull(find(d,TextView.class,"⬇ Tải tất cả (5)"));
+    // tải tệp chưa có
+    find(d,TextView.class,"⬇ Tải tệp chưa có (5)").performClick(); idle(50); ((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-1).performClick(); idle(1100); assertEquals(5,shadowOf(dm).getRequestCount());
+    assertTrue(s.progText.getText().toString(),s.progText.getText().toString().startsWith("Xong 0/5 tệp"));
+    find(d,TextView.class,"⬇ Tải tất cả (5)").performClick(); idle(50); assertEquals("đang tải thì không xếp hàng lần hai",5,shadowOf(dm).getRequestCount());
+    // 3 tệp xong, 1 tệp bị Drive trả trang web, 1 tệp lỗi mạng
+    File t=new File(ChartConf.storeDir(base()),".tai"); t.mkdirs(); org.json.JSONObject dl=s.state("dl");
+    String[] id={"drv_1FileRootZip000001","drv_1FileA00000000001","drv_1FileA00000000002","drv_1FileA00000000003","drv_1FileB00000000001"};
+    zip(new File(t,dl.getJSONObject(id[0]).getString("tmp")),"x.kap"); Files.write(new File(t,dl.getJSONObject(id[1]).getString("tmp")).toPath(),SQL); Files.write(new File(t,dl.getJSONObject(id[2]).getString("tmp")).toPath(),"!BSB/NA=x".getBytes()); Files.write(new File(t,dl.getJSONObject(id[4]).getString("tmp")).toPath(),"<!DOCTYPE html><html>Quota exceeded".getBytes());
+    for(int i=0;i<5;i++) shadowOf(shadowOf(dm).getRequest(dl.getJSONObject(id[i]).getLong("dl"))).setStatus(i==3?DownloadManager.STATUS_FAILED:DownloadManager.STATUS_SUCCESSFUL);
+    waitFor(()->s.state("dl").length()==0);
+    File k=new File(ChartConf.storeDir(base()),"Hải đồ & Biển"); assertTrue(new File(k,"TongQuat/x.kap").exists()); assertTrue(new File(k,"Vịnh Bắc Bộ/00_Overview.mbtiles").exists()); assertTrue(new File(k,"Vịnh Bắc Bộ/Hai Phong.kap").exists()); assertFalse("trang web không được lọt vào kho",new File(k,"Vịnh Thái Lan/00_Overview.mbtiles").exists());
+    assertEquals(0,t.list().length); assertTrue(ChartConf.isDirty(base())); assertNotNull(find(d,TextView.class,"đã có 3")); assertNotNull(find(d,TextView.class,"⬇ Tải tệp chưa có (2)"));
+    View e=ShadowDialog.getLatestDialog().getWindow().getDecorView(); assertNotNull("gom 2 lỗi vào một hộp",find(e,TextView.class,"Google Drive chưa cho tải")); lay(d,d.getWidth(),d.getHeight()); shot(d,"folder"); shot((View)s.linkBox.getParent(),"folder_card"); find(e,TextView.class,"Đóng");
+    // tệp mới trên Drive: quét lại thấy ngay, dung lượng cũ không hỏi lại
+    Map<String,String> m=drive(); m.put(B,page("B",fil("1FileB00000000001","00_Overview.mbtiles"),fil("1FileB00000000002","Moi.mbtiles"))); ChartStoreActivity.net=u->m.getOrDefault(DriveFolder.id(u),"flip-entries"); int[] asked={0}; ChartStoreActivity.sizer=u->{asked[0]++;return 1000L;};
+    find(d,TextView.class,"↻ Quét lại").performClick(); waitFor(()->s.scanning.isEmpty()&&ChartStoreActivity.items(s.links().getJSONObject(0)).size()==6); assertEquals(1,asked[0]); assertNotNull(find(d,TextView.class,"⬇ Tải tệp chưa có (3)"));
+    // mất mạng khi quét lại: giữ danh sách cũ
+    ChartStoreActivity.net=u->{throw new IOException("mất mạng");}; find(d,TextView.class,"↻ Quét lại").performClick(); waitFor(()->s.scanning.isEmpty()); assertEquals(6,ChartStoreActivity.items(s.links().getJSONObject(0)).size());
+    // tải tất cả: gồm cả tệp đã có, hỏi rõ
+    int before=shadowOf(dm).getRequestCount(); find(d,TextView.class,"⬇ Tải tất cả (6)").performClick(); idle(50); View q=ShadowDialog.getLatestDialog().getWindow().getDecorView(); assertNotNull(find(q,TextView.class,"3 tệp đã có sẽ được tải lại")); ((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-1).performClick(); idle(1100); assertEquals(before+6,shadowOf(dm).getRequestCount()); assertTrue("bản cũ còn nguyên tới khi bản mới xong",new File(k,"Vịnh Bắc Bộ/Hai Phong.kap").exists());
+    shot(d,"folder_progress"); c.pause().stop().destroy(); ChartStoreActivity.net=ChartStoreActivity::page; ChartStoreActivity.sizer=ChartStoreActivity::remoteSize;
+  }
+  @Test @Config(shadows=ViTest.Lic.class) public void folder_link_errors_and_space() throws Exception {
+    stub(); ShadowStatFs.registerStats(ChartConf.storeDir(base()).getAbsolutePath(),20_000,10_000,10_000); ActivityController<ChartStoreActivity> c=Robolectric.buildActivity(ChartStoreActivity.class).setup(); ChartStoreActivity s=c.get(); idle(100); View d=s.getWindow().getDecorView();
+    s.add("https://drive.google.com/drive/folders/1KhongChiaSe000001",""); waitFor(()->s.scanning.isEmpty()); assertNotNull(find(ShadowDialog.getLatestDialog().getWindow().getDecorView(),TextView.class,"Bất kỳ ai có đường liên kết"));
+    s.removeLink(s.links().getJSONObject(0).getString("id")); s.add("https://drive.google.com/drive/folders/"+ROOT,"Kho A"); waitFor(()->s.scanning.isEmpty()); s.add("https://drive.google.com/drive/folders/"+ROOT+"?x=1",""); waitFor(()->s.scanning.isEmpty()); assertEquals("không thêm trùng",1,s.links().length());
+    find(d,TextView.class,"⬇ Tải tệp chưa có (5)").performClick(); idle(50); assertNotNull(find(ShadowDialog.getLatestDialog().getWindow().getDecorView(),TextView.class,"Không đủ bộ nhớ")); assertEquals(0,shadowOf((DownloadManager)s.getSystemService(Context.DOWNLOAD_SERVICE)).getRequestCount());
+    ChartStoreActivity.net=ChartStoreActivity::page; ChartStoreActivity.sizer=ChartStoreActivity::remoteSize;
+  }
+  // ---------- màn hình đen khi quay lại ----------
+  @Test public void repaint_after_return() throws Exception {
+    ready(); int u=org.qtproject.qt5.android.QtNative.updates; idle(1500); assertEquals("bình thường thì không vẽ thừa",u,org.qtproject.qt5.android.QtNative.updates); assertEquals(0,ev().size());
+    ac.pause().stop(); idle(3000); ev().clear(); ac.start().resume(); idle(1500); int n=0; for(String e:ev()) if(e.contains("ID_CMD_NULL_REFRESH")) n++; assertEquals(2,n); assertEquals(u+2,org.qtproject.qt5.android.QtNative.updates);
+    ev().clear(); idle(5000); assertEquals("vẽ lại xong thì thôi",0,ev().size());
+    ac.pause(); ac.resume(); idle(100); ac.pause(); ev().clear(); idle(2000); assertEquals("rời màn hình thì hủy lệnh vẽ",0,ev().size());
+  }
+  @Test public void screens_over_chart_keep_surface() throws Exception {
+    android.content.pm.PackageManager pm=RuntimeEnvironment.getApplication().getPackageManager(); int checked=0;
+    for(String n:new String[]{"org.opencpn.vi.ChartStoreActivity","org.opencpn.vi.LicenseInfoActivity","org.opencpn.OCPNSettingsActivity","org.opencpn.OCPNGRIBActivity","bms.ocpnfilemanager.activity.FileManagerActivity"}){
+      android.content.res.TypedArray t=new ContextThemeWrapper(RuntimeEnvironment.getApplication(),pm.getActivityInfo(new ComponentName(RuntimeEnvironment.getApplication(),n),0).theme).obtainStyledAttributes(new int[]{android.R.attr.windowIsTranslucent,android.R.attr.windowBackground}); assertTrue(n,t.getBoolean(0,false)); android.graphics.drawable.Drawable b=t.getDrawable(1); assertTrue(n+" nền phải đặc",b instanceof android.graphics.drawable.ColorDrawable&&((android.graphics.drawable.ColorDrawable)b).getAlpha()==255); checked++; }
+    assertEquals(5,checked);
+  }
+  @Test public void rot_still_phone() { RotFilter f=new RotFilter(); Random R=new Random(1); int ch=0; double last=0; for(int i=0;i<50*120;i++){ double r=(0.08*R.nextGaussian()+0.05)*60; f.add(r,5,100+0.1*R.nextGaussian(),0.02); if(f.value()!=last){ch++;last=f.value();} } assertEquals(0,last,0); assertTrue("đổi số "+ch,ch<=4); }
 }

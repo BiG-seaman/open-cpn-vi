@@ -43,7 +43,7 @@ public class ViInit extends ContentProvider {
                 try { if (nav == null) nav = new NavOverlay(a); nav.resume(); } catch (Throwable t) { Log.e(TAG, "overlay", t); }
             }
             @Override public void onActivityPaused(Activity a) { if (is(a) && nav != null) try { nav.pause(); } catch (Throwable t) { Log.e(TAG, "overlay", t); } }
-            @Override public void onActivityStopped(Activity a) {}
+            @Override public void onActivityStopped(Activity a) { if (is(a) && nav != null) nav.left(true); }
             @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
             @Override public void onActivityDestroyed(Activity a) { if (is(a)) { qt = new WeakReference<>(null); nav = null; } }
         });

@@ -43,7 +43,7 @@ class CompassView extends View {
         return String.format(Locale.US, "%05.1f°", v);
     }
     static String fmtRot(double r) {
-        return "ROT " + (r >= 0.3 ? "▸ +" : r <= -0.3 ? "◂ " : "") + String.format(Locale.US, Math.abs(r) < 10 ? "%.1f" : "%.0f", r) + "°";
+        return "ROT " + (r >= 0.5 ? "▸ +" : r <= -0.5 ? "◂ " : "") + String.format(Locale.US, "%.0f", r) + "°";
     }
 
     /** Hướng đang dùng: mũi tàu (HDG), không có thì lấy hướng đi (COG). */

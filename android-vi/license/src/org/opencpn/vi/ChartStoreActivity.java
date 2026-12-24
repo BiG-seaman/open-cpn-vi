@@ -42,6 +42,7 @@ import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,12 +52,20 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
@@ -74,10 +83,10 @@ public class ChartStoreActivity extends Activity {
 
     /** Một tệp trong kho. */
     static class Item {
-        final String id, name, note, url; final long size;
-        Item(JSONObject o) { id = o.optString("id"); name = o.optString("name"); note = o.optString("note"); url = o.optString("url"); size = o.optLong("size", -1); }
+        final String id, name, note, url, path; final long size;
+        Item(JSONObject o) { path = o.optString("path"); id = o.optString("id"); name = o.optString("name"); note = o.optString("note"); url = o.optString("url"); size = o.optLong("size", -1); }
         boolean zip() { return file().toLowerCase(Locale.ROOT).endsWith(".zip"); }
-        String file() { String s = Uri.parse(url).getLastPathSegment(); return safe(s == null ? id : s); }
+        String file() { if (!path.isEmpty()) return path; String s = Uri.parse(url).getLastPathSegment(); return safe(s == null ? id : s); }
     }
 
     SharedPreferences sp;
@@ -104,6 +113,8 @@ public class ChartStoreActivity extends Activity {
         loadCatalog();
         build();
         fetchCatalog();
+        JSONArray l = links();              // tự quét lại thư mục đã quá 12 giờ để thấy tệp mới
+        for (int i = 0; i < l.length(); i++) if (folder(l.optJSONObject(i)) && Math.abs(System.currentTimeMillis() - l.optJSONObject(i).optLong("at")) > 12 * 3600000L) scan(l.optJSONObject(i), true);
     }
     @Override protected void onResume() { super.onResume(); if (dir != null) { refresh(); ui.removeCallbacks(poll); ui.post(poll); } }
     @Override protected void onPause() { super.onPause(); ui.removeCallbacks(poll); }
@@ -129,8 +140,12 @@ public class ChartStoreActivity extends Activity {
         }).start();
     }
     static List<Item> items(JSONObject cat) {
-        List<Item> r = new ArrayList<>(); JSONArray f = cat.optJSONArray("files");
-        for (int i = 0; f != null && i < f.length(); i++) r.add(new Item(f.optJSONObject(i)));
+        List<Item> r = new ArrayList<>(); JSONArray f = cat.optJSONArray("files"); String d = cat.optString("dir");
+        for (int i = 0; f != null && i < f.length(); i++) {
+            JSONObject o = f.optJSONObject(i); String p = o.optString("path"); int cut = p.lastIndexOf('/');
+            if (!p.isEmpty()) try { o = new JSONObject(o.toString()).put("path", d + "/" + p).put("note", cut > 0 ? p.substring(0, cut) : ""); } catch (JSONException ignored) {}
+            r.add(new Item(o));
+        }
         return r;
     }
 
@@ -190,7 +205,7 @@ public class ChartStoreActivity extends Activity {
         k.addView(text("Hải đồ dựng từ OpenStreetMap, dùng tham khảo. Không thay thế hải đồ hàng hải chính thức.", 12.5f, SOFT, false), lp(-1, -2, 0, 0, dp(8)));
 
         LinearLayout l = card(root, "Link của tôi");
-        l.addView(text("Google Drive (chia sẻ \"Bất kỳ ai có đường liên kết\"), Dropbox hoặc link tải trực tiếp. Tệp .mbtiles, .kap hoặc .zip.", 12.5f, SOFT, false));
+        l.addView(text("Dán link thư mục Google Drive (chia sẻ \"Bất kỳ ai có đường liên kết\"): app tự quét mọi hải đồ bên trong, kể cả thư mục con. Link một tệp cũng dùng được.", 12.5f, SOFT, false));
         l.addView(btn("+ Thêm link", BTN, this::addLink), lp(-1, -2, 0, 0, dp(8)));
         linkBox = col(); l.addView(linkBox);
 
@@ -213,6 +228,7 @@ public class ChartStoreActivity extends Activity {
         linkBox.removeAllViews();
         JSONArray links = links();
         for (int i = 0; i < links.length(); i++) {
+            if (folder(links.optJSONObject(i))) { linkBox.addView(folderCard(links.optJSONObject(i)), lp(-1, -2, 0, 0, dp(12))); continue; }
             Item it = new Item(links.optJSONObject(i));
             LinearLayout r = row(), t = col();
             t.addView(text((have(it.id) ? "✅ " : "") + it.name, 15, TEXT, true));
@@ -261,7 +277,7 @@ public class ChartStoreActivity extends Activity {
         Set<Item> sel = new LinkedHashSet<>(); List<CheckBox> boxes = new ArrayList<>();
         TextView sum = text("", 14.5f, TEXT, false), go = btn("", BLUE, () -> {
             List<Item> l = new ArrayList<>(); for (Item f : files) if (sel.contains(f)) l.add(f);
-            d.dismiss(); for (Item f : l) enqueue(f, f.url, f.file(), f.size);
+            d.dismiss(); for (Item f : l) queue(f, f.url, f.file(), f.size); started();
         });
         Runnable upd = () -> {
             long need = 0; for (Item f : sel) need += Math.max(0, f.size) * (f.zip() ? 2 : 1);
@@ -312,25 +328,150 @@ public class ChartStoreActivity extends Activity {
     void addLink() {
         LinearLayout b = col(); b.setPadding(dp(20), dp(8), dp(20), 0);
         EditText n = new EditText(this), u = new EditText(this);
-        n.setHint("Tên vùng (vd: Quảng Ninh)"); n.setSingleLine(true); u.setHint("https://…"); u.setSingleLine(true);
+        n.setHint("Tên (bỏ trống: lấy tên thư mục)"); n.setSingleLine(true); u.setHint("https://drive.google.com/drive/folders/…"); u.setSingleLine(true);
         u.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         ClipData cd = ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).getPrimaryClip();
-        if (cd != null && cd.getItemCount() > 0 && cd.getItemAt(0).getText() != null && cd.getItemAt(0).getText().toString().trim().startsWith("http")) u.setText(cd.getItemAt(0).getText().toString().trim());
-        b.addView(n); b.addView(u);
+        if (cd != null && cd.getItemCount() > 0 && cd.getItemAt(0).getText() != null && cd.getItemAt(0).getText().toString().contains("http")) u.setText(firstUrl(cd.getItemAt(0).getText().toString()));
+        b.addView(u); b.addView(n);
         new AlertDialog.Builder(this).setTitle("Thêm link hải đồ").setView(b).setNegativeButton("Hủy", null).setPositiveButton("Lưu", (d, w) -> {
-            String url = u.getText().toString().trim(), name = n.getText().toString().trim();
+            String url = firstUrl(u.getText().toString()), name = n.getText().toString().trim();
             if (!url.matches("https?://\\S+")) { toast("Link phải bắt đầu bằng http:// hoặc https://"); return; }
-            if (url.contains("/folders/")) { toast("Đây là link thư mục. Hãy dán link của từng tệp."); return; }
-            JSONArray a = links();
-            try { a.put(new JSONObject().put("id", "link_" + System.currentTimeMillis()).put("name", name.isEmpty() ? "Hải đồ " + (a.length() + 1) : name).put("url", url)); } catch (JSONException ignored) {}
-            sp.edit().putString("links", a.toString()).apply(); refresh();
+            add(url, name);
         }).show();
+    }
+    static String firstUrl(String s) { Matcher m = Pattern.compile("https?://\\S+").matcher(s); return m.find() ? m.group() : s.trim(); }
+    void add(String url, String name) {
+        JSONArray a = links(); String fid = DriveFolder.id(url);
+        for (int i = 0; fid != null && i < a.length(); i++) if (fid.equals(DriveFolder.id(a.optJSONObject(i).optString("url")))) { toast("Thư mục này đã có trong danh sách, đang quét lại."); scan(a.optJSONObject(i), false); return; }
+        JSONObject l = new JSONObject();
+        try { l.put("id", "link_" + System.currentTimeMillis()).put("name", name.isEmpty() && fid == null ? "Hải đồ " + (a.length() + 1) : name).put("url", url); } catch (JSONException ignored) {}
+        a.put(l); saveLinks(a); refresh();
+        if (fid != null) scan(l, false);
     }
     void removeLink(String id) {
         JSONArray a = links(), b = new JSONArray();
         for (int i = 0; i < a.length(); i++) if (!id.equals(a.optJSONObject(i).optString("id"))) b.put(a.optJSONObject(i));
-        sp.edit().putString("links", b.toString()).apply(); refresh();
+        saveLinks(b); refresh();
     }
+    void saveLinks(JSONArray a) { sp.edit().putString("links", a.toString()).apply(); }
+
+    // ---------- link thư mục tổng ----------
+    static boolean folder(JSONObject l) { return DriveFolder.id(l.optString("url")) != null; }
+    /** id link → dòng trạng thái đang quét. Chỉ dùng trên luồng giao diện. */
+    final Map<String, String> scanning = new HashMap<>();
+
+    /** Quét lại mọi thư mục con, giữ dung lượng đã biết. quiet: tự quét lúc mở Kho, lỗi mạng thì thôi, vẫn dùng danh sách cũ. */
+    void scan(JSONObject link, boolean quiet) {
+        String id = link.optString("id"), url = link.optString("url");
+        if (scanning.containsKey(id)) return;
+        scanning.put(id, "Đang quét thư mục…"); refresh();
+        Map<String, Long> old = new HashMap<>(); for (Item x : items(link)) if (x.size > 0) old.put(x.id, x.size);
+        new Thread(() -> {
+            String err = null; DriveFolder.Result r = null; JSONArray files = new JSONArray();
+            try {
+                r = DriveFolder.scan(url, net, (d, f) -> say(id, "Đang quét… " + d + " thư mục, " + f + " tệp hải đồ"));
+                Map<String, Long> sizes = sizes(id, r.files, old);
+                for (DriveFolder.F f : r.files) files.put(new JSONObject().put("id", "drv_" + f.id).put("name", f.name).put("path", f.path).put("url", f.url).put("size", sizes.getOrDefault("drv_" + f.id, -1L)));
+            } catch (FileNotFoundException e) { err = "Không đọc được thư mục. Trên Google Drive bấm Chia sẻ ▸ Quyền truy cập chung ▸ Bất kỳ ai có đường liên kết, rồi bấm Quét lại.";
+            } catch (Exception e) { err = "Không quét được thư mục. Kiểm tra mạng rồi bấm Quét lại."; }
+            String fe = err; DriveFolder.Result fr = r;
+            ui.post(() -> {
+                scanning.remove(id);
+                if (fe == null) store(id, fr, files);
+                if (isDestroyed()) return;
+                refresh(); if (fe != null && !quiet) alert(fe);
+            });
+        }).start();
+    }
+    private void say(String id, String s) { ui.post(() -> { if (scanning.containsKey(id) && !isDestroyed()) { scanning.put(id, s); TextView t = linkBox.findViewWithTag(id); if (t != null) t.setText(s); } }); }
+    private void store(String id, DriveFolder.Result r, JSONArray files) {
+        JSONArray a = links();
+        for (int i = 0; i < a.length(); i++) { JSONObject l = a.optJSONObject(i); if (!id.equals(l.optString("id"))) continue;
+            try {
+                if (l.optString("name").isEmpty()) l.put("name", r.title.isEmpty() ? "Thư mục " + (i + 1) : r.title);
+                if (l.optString("dir").isEmpty()) l.put("dir", freeDir(a, safe(l.optString("name"))));
+                l.put("files", files).put("at", System.currentTimeMillis()).put("skip", r.skipped).put("closed", r.unreadable);
+            } catch (JSONException ignored) {}
+        }
+        saveLinks(a);
+    }
+    /** Mỗi link một thư mục riêng trong kho: hai link có tệp trùng tên không ghi đè nhau. */
+    private String freeDir(JSONArray links, String want) {
+        Set<String> used = new HashSet<>(); for (int i = 0; i < links.length(); i++) used.add(links.optJSONObject(i).optString("dir").toLowerCase(Locale.ROOT));
+        String d = want; for (int i = 2; used.contains(d.toLowerCase(Locale.ROOT)) || new File(dir, d).exists(); i++) d = want + " " + i;
+        return d;
+    }
+    static DriveFolder.Net net = ChartStoreActivity::page;                 // đổi được khi kiểm thử
+    static Function<String, Long> sizer = ChartStoreActivity::remoteSize;
+    static long remoteSize(String url) {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            c.setConnectTimeout(15000); c.setReadTimeout(20000); c.setRequestProperty("Range", "bytes=0-0");
+            String r = c.getResponseCode() == 206 ? c.getHeaderField("Content-Range") : null; c.disconnect();
+            if (r != null && r.matches(".*/\\d+")) return Long.parseLong(r.substring(r.lastIndexOf('/') + 1));
+        } catch (Exception ignored) {}
+        return -1;
+    }
+    static String page(String url) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(15000); c.setReadTimeout(30000); c.setRequestProperty("User-Agent", "Mozilla/5.0");
+        try {
+            int code = c.getResponseCode();
+            if (code == 401 || code == 403 || code == 404) throw new FileNotFoundException(url);
+            if (code != 200) throw new IOException("HTTP " + code);
+            try (InputStream in = c.getInputStream()) { return readAll(in); }
+        } finally { c.disconnect(); }
+    }
+    /** Trang danh sách không ghi dung lượng: hỏi 1 byte đầu của từng tệp, 6 tệp một lúc. */
+    private Map<String, Long> sizes(String link, List<DriveFolder.F> files, Map<String, Long> known) throws InterruptedException {
+        Map<String, Long> out = new ConcurrentHashMap<>(known); ExecutorService ex = Executors.newFixedThreadPool(6); AtomicInteger n = new AtomicInteger();
+        for (DriveFolder.F f : files) if (!out.containsKey("drv_" + f.id)) ex.execute(() -> {
+            long z = sizer.apply(f.url); if (z >= 0) out.put("drv_" + f.id, z);
+            say(link, "Đang hỏi dung lượng… " + n.incrementAndGet() + "/" + files.size() + " tệp");
+        });
+        ex.shutdown(); ex.awaitTermination(5, TimeUnit.MINUTES); ex.shutdownNow();
+        return out;
+    }
+
+    View folderCard(JSONObject l) {
+        String id = l.optString("id"), name = l.optString("name").isEmpty() ? "Thư mục mới" : l.optString("name"), busy = scanning.get(id);
+        List<Item> f = items(l), miss = new ArrayList<>(); long sum = 0; boolean unknown = false;
+        for (Item x : f) { if (!have(x.id)) miss.add(x); if (x.size > 0) sum += x.size; else unknown = true; }
+        LinearLayout c = col(); c.setBackground(round(BOX, 12)); c.setPadding(dp(12), dp(10), dp(12), dp(12));
+        c.addView(text("📁 " + name, 16, TEXT, true));
+        String st = busy != null ? busy : l.optLong("at") == 0 ? "Chưa quét được. Bấm Quét lại."
+            : f.isEmpty() ? "Không có tệp hải đồ nào (.mbtiles, .kap, .zip, .000)."
+            : f.size() + " tệp · " + (unknown ? "hơn " : "") + human(sum) + " · đã có " + (f.size() - miss.size());
+        if (busy == null && l.optInt("skip") > 0) st += "\nBỏ qua " + l.optInt("skip") + " tệp không phải hải đồ OpenCPN đọc được.";
+        if (busy == null && l.optInt("closed") > 0) st += "\n" + l.optInt("closed") + " thư mục con chưa chia sẻ công khai nên không đọc được.";
+        TextView t = text(st, 13, SOFT, false); t.setTag(id); c.addView(t, lp(-1, -2, 0, 0, dp(3)));
+        if (!f.isEmpty()) {
+            LinearLayout r = row(); r.setBaselineAligned(false); c.addView(r, lp(-1, -2, 0, 0, dp(10)));
+            r.addView(miss.isEmpty() ? btn("✅ Đã có đủ", BTN, () -> toast("Mọi tệp trong thư mục đã có trên máy."))
+                : btn("⬇ Tải tệp chưa có (" + miss.size() + ")", BLUE, () -> downloadAll(name, miss, false)), lp(0, -1, 1.25f, 0, 0));
+            r.addView(btn("⬇ Tải tất cả (" + f.size() + ")", BTN, () -> downloadAll(name, f, true)), lp(0, -1, 1, dp(8), 0));
+        }
+        LinearLayout q = row(); c.addView(q, lp(-1, -2, 0, 0, dp(8)));
+        if (!f.isEmpty()) q.addView(btn("Chọn tệp", BTN, () -> pick(name, f)), lp(0, -2, 1, 0, 0));
+        q.addView(btn("↻ Quét lại", BTN, () -> scan(l, false)), lp(0, -2, 1, f.isEmpty() ? 0 : dp(8), 0));
+        TextView x = btn("✕", BTN, () -> ask("Bỏ thư mục \"" + name + "\" khỏi danh sách? Hải đồ đã tải vẫn giữ nguyên.", "Bỏ link", () -> removeLink(id)));
+        x.setContentDescription("Bỏ link " + name); q.addView(x, lp(dp(48), -2, 0, dp(8), 0));
+        return c;
+    }
+
+    void downloadAll(String name, List<Item> files, boolean all) {
+        List<Item> todo = new ArrayList<>(); long down = 0, need = 0; int again = 0, unknown = 0;
+        for (Item f : files) { if (busy(f.id)) continue; todo.add(f); if (have(f.id)) again++; if (f.size < 0) unknown++; down += Math.max(0, f.size); need += Math.max(0, f.size) * (f.zip() ? 2 : 1); }
+        if (todo.isEmpty()) { toast("Các tệp này đang tải."); return; }
+        if (need + MARGIN > free()) {
+            alert("Không đủ bộ nhớ: cần khoảng " + human(need + MARGIN) + ", máy còn trống " + human(free()) + ".\n\nBấm \"Chọn tệp\" để tải từng vùng cần dùng.");
+            return;
+        }
+        ask("Tải " + todo.size() + " tệp" + (down > 0 ? " (" + human(down) + ")" : "") + (all ? "" : " chưa có") + " trong \"" + name + "\"?"
+            + (again > 0 ? "\n" + again + " tệp đã có sẽ được tải lại từ đầu." : "") + (unknown > 0 ? "\n" + unknown + " tệp chưa rõ dung lượng." : "")
+            + "\nMáy còn trống " + human(free()) + ". Nên dùng Wi-Fi.", "Tải", () -> { for (Item f : todo) queue(f, f.url, f.file(), f.size); started(); });
+    }
+
     static String directUrl(String url) {
         if (url.contains("drive.google.com")) {
             Matcher m = Pattern.compile("(?:/d/|[?&]id=)([\\w-]{20,})").matcher(url);
@@ -380,46 +521,66 @@ public class ChartStoreActivity extends Activity {
 
     // ---------- tải ----------
     /** Tệp tải để ở .tai (ẩn với danh sách), xong mới chuyển vào kho: OpenCPN không bao giờ thấy tệp dở dang. */
-    void enqueue(Item it, String url, String file, long size) {
+    void enqueue(Item it, String url, String file, long size) { queue(it, url, file, size); started(); }
+    void started() { refresh(); ui.removeCallbacks(poll); ui.post(poll); }
+    void queue(Item it, String url, String file, long size) {
         if (busy(it.id)) return;
         try {
-            String tmp = it.id + "_" + file;
+            if (state("dl").length() == 0) sp.edit().putInt("bn", 0).putLong("bb", 0).apply();       // lượt tải mới
+            String tmp = it.id + "_" + file.substring(file.lastIndexOf('/') + 1);
             delete(new File(dir, ".tai/" + tmp));
             DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url)).setTitle("Kho hải đồ").setDescription(it.name)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
                 .setDestinationInExternalFilesDir(this, null, ChartConf.SUB + "/.tai/" + tmp);
             put("dl", it.id, new JSONObject().put("dl", dm.enqueue(r)).put("name", it.name).put("file", file).put("tmp", tmp).put("size", size));
-        } catch (Exception e) { alert("Không bắt đầu tải được: " + e.getMessage()); }
-        refresh(); ui.removeCallbacks(poll); ui.post(poll);
+            sp.edit().putInt("bn", sp.getInt("bn", 0) + 1).putLong("bb", sp.getLong("bb", 0) + Math.max(0, size)).apply();
+        } catch (Exception e) { problem("Không bắt đầu tải được \"" + it.name + "\": " + e.getMessage()); }
     }
+    /** Tải hàng trăm tệp mà lỗi thì gom vào một hộp thoại, không bật từng cái. */
+    void problem(String s) {
+        if (isFinishing() || isDestroyed()) return;
+        if (errBox == null || !errBox.isShowing()) { errs.clear(); errBox = new AlertDialog.Builder(this).setTitle("Có tệp bị lỗi").setMessage("").setPositiveButton("Đóng", null).create(); errBox.show(); }
+        errs.add(s); int n = errs.size();
+        errBox.setMessage(String.join("\n\n", errs.subList(0, Math.min(6, n))) + (n > 6 ? "\n\n… và " + (n - 6) + " tệp khác. Bấm \"Tải tệp chưa có\" để tải lại." : ""));
+    }
+    private AlertDialog errBox; private final List<String> errs = new ArrayList<>();
 
     void poll() {
-        JSONObject all = state("dl"); long got = 0, tot = 0; int n = 0; StringBuilder s = new StringBuilder();
+        JSONObject all = state("dl"); long left = 0; int n = 0, wait = 0; boolean blind = false; List<String> run = new ArrayList<>();
         List<String> ids = new ArrayList<>(); for (Iterator<String> i = all.keys(); i.hasNext(); ) ids.add(i.next());
+        // một câu hỏi cho mọi tệp: hỏi từng tệp mỗi giây sẽ giật khi có cả trăm tệp
+        long[] q = new long[ids.size()]; for (int i = 0; i < q.length; i++) { JSONObject o = all.optJSONObject(ids.get(i)); q[i] = o == null ? -1 : o.optLong("dl"); }
+        Map<Long, long[]> st = new HashMap<>();
+        if (q.length > 0) try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(q))) {
+            while (c != null && c.moveToNext()) st.put(c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_ID)), new long[]{c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)),
+                c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)), c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)), c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))});
+        }
+        boolean changed = false;
         for (String id : ids) {
             JSONObject o = all.optJSONObject(id); if (o == null) { put("dl", id, null); continue; }
             String name = o.optString("name"); n++;
-            if (unpacking.contains(id)) { s.append("• ").append(name).append(": đang đưa vào kho…\n"); continue; }
-            int st = -1, why = 0; long g = 0, t = o.optLong("size", -1);
-            try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(o.optLong("dl")))) {
-                if (c != null && c.moveToFirst()) {
-                    st = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)); why = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON));
-                    g = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
-                    long x = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)); if (x > 0) t = x;
-                }
+            if (unpacking.contains(id)) { run.add("• " + name + ": đang đưa vào kho…"); continue; }
+            long[] x = st.get(o.optLong("dl"));
+            if (x != null && x[0] == DownloadManager.STATUS_SUCCESSFUL) { finishFile(id, o); run.add("• " + name + ": đang đưa vào kho…"); continue; }
+            if (x == null || x[0] == DownloadManager.STATUS_FAILED) {
+                put("dl", id, null); n--; changed = true;
+                if (x != null) { dm.remove(o.optLong("dl")); problem("Tải \"" + name + "\" bị lỗi: " + reason((int) x[1])); }
+                continue;
             }
-            if (st == DownloadManager.STATUS_SUCCESSFUL) { finishFile(id, o); s.append("• ").append(name).append(": đang đưa vào kho…\n"); continue; }
-            if (st == DownloadManager.STATUS_FAILED || st == -1) {
-                put("dl", id, null); n--;
-                if (st == DownloadManager.STATUS_FAILED) { dm.remove(o.optLong("dl")); alert("Tải \"" + name + "\" bị lỗi: " + reason(why)); }
-                refresh(); continue;
-            }
-            got += g; if (t > 0) tot += t;
-            s.append("• ").append(name).append(": ").append(human(g)).append(t > 0 ? " / " + human(t) : "")
-             .append(st == DownloadManager.STATUS_PAUSED ? " (chờ mạng)" : st == DownloadManager.STATUS_PENDING ? " (chờ tới lượt)" : "").append('\n');
+            long g = Math.max(0, x[2]), t = x[3] > 0 ? x[3] : o.optLong("size", -1);
+            if (t > 0) left += Math.max(0, t - g); else blind = true;
+            if (x[0] == DownloadManager.STATUS_PENDING) { wait++; continue; }
+            run.add("• " + name + ": " + human(g) + (t > 0 ? " / " + human(t) : "") + (x[0] == DownloadManager.STATUS_PAUSED ? " (chờ mạng)" : ""));
         }
+        if (changed) refresh();
+        int bn = Math.max(n, sp.getInt("bn", 0)); long bb = sp.getLong("bb", 0);
         progBox.setVisibility(n > 0 ? View.VISIBLE : View.GONE);
-        prog.setIndeterminate(tot <= 0); if (tot > 0) prog.setProgress((int) Math.min(1000, got * 1000 / tot));
+        prog.setIndeterminate(bb <= 0 || blind); if (bb > 0 && !blind) prog.setProgress((int) Math.max(0, Math.min(1000, (bb - left) * 1000 / bb)));
+        StringBuilder s = new StringBuilder();
+        if (bn > 1) s.append("Xong ").append(bn - n).append("/").append(bn).append(" tệp").append(left > 0 ? ", còn " + human(left) : "").append('\n');
+        for (int i = 0; i < Math.min(5, run.size()); i++) s.append(run.get(i)).append('\n');
+        if (run.size() > 5) s.append("• và ").append(run.size() - 5).append(" tệp khác đang tải\n");
+        if (wait > 0) s.append("• ").append(wait).append(" tệp chờ tới lượt");
         progText.setText(s.toString().trim());
         if (n > 0) { ui.removeCallbacks(poll); ui.postDelayed(poll, 1000); }
     }
@@ -432,16 +593,17 @@ public class ChartStoreActivity extends Activity {
     void finishFile(String id, JSONObject o) {
         if (!unpacking.add(id)) return;
         File tmp = new File(dir, ".tai/" + o.optString("tmp")); String file = o.optString("file");
-        new Thread(() -> {
+        unpacker.execute(() -> {
             String err = null, out = file;
             try {
+                sniff(tmp, file);
                 if (file.toLowerCase(Locale.ROOT).endsWith(".zip")) {
                     out = file.substring(0, file.length() - 4);
                     File part = new File(dir, ".tai/" + id + "_x"), dst = new File(dir, out);
                     delete(part);
                     if (unzip(tmp, part) == 0) throw new IOException("tệp zip không có hải đồ (.kap, .mbtiles, ENC, CM93)");
-                    delete(dst); if (!part.renameTo(dst)) throw new IOException("không ghi được vào kho");
-                } else { File dst = new File(dir, out); delete(dst); if (!tmp.renameTo(dst)) throw new IOException("không ghi được vào kho"); }
+                    delete(dst); dst.getParentFile().mkdirs(); if (!part.renameTo(dst)) throw new IOException("không ghi được vào kho");
+                } else { File dst = new File(dir, out); delete(dst); dst.getParentFile().mkdirs(); if (!tmp.renameTo(dst)) throw new IOException("không ghi được vào kho"); }
             } catch (Exception e) { err = e.getMessage(); delete(new File(dir, ".tai/" + id + "_x")); }
             delete(tmp);
             String fe = err, fo = out;
@@ -449,10 +611,19 @@ public class ChartStoreActivity extends Activity {
                 unpacking.remove(id); put("dl", id, null);
                 if (fe == null) { put("done", id, fo); ChartConf.markDirty(base); }
                 if (isDestroyed()) return;
-                if (fe != null) alert("Không đưa được \"" + o.optString("name") + "\" vào kho: " + fe);
-                refresh(); ui.removeCallbacks(poll); ui.post(poll);
+                if (fe != null) problem("Không đưa được \"" + o.optString("name") + "\" vào kho: " + fe);
+                started();
             });
-        }).start();
+        });
+    }
+    /** Từng tệp một: giải nén song song nhiều tệp zip làm máy đơ. */
+    private static final ExecutorService unpacker = Executors.newSingleThreadExecutor();
+    /** Drive trả về trang web thay cho tệp khi tệp chưa chia sẻ hoặc bị tải quá nhiều; không để trang đó lọt vào kho. */
+    static void sniff(File f, String name) throws IOException {
+        byte[] b = new byte[64]; int n; try (InputStream in = new FileInputStream(f)) { n = in.read(b); }
+        String h = new String(b, 0, Math.max(0, n), StandardCharsets.ISO_8859_1).trim().toLowerCase(Locale.ROOT);
+        if (h.startsWith("<!doctype") || h.startsWith("<html")) throw new IOException("Google Drive chưa cho tải (tệp chưa chia sẻ, hoặc bị giới hạn vì tải nhiều). Thử lại sau vài giờ.");
+        if (name.toLowerCase(Locale.ROOT).endsWith(".mbtiles") && !h.startsWith("sqlite format 3")) throw new IOException("tệp .mbtiles hỏng hoặc tải thiếu");
     }
     /** @return số tệp hải đồ đã giải nén. */
     static int unzip(File zip, File to) throws IOException {

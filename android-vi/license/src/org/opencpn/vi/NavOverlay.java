@@ -90,8 +90,15 @@ class NavOverlay {
         ViewGroup decor = (ViewGroup) act.getWindow().getDecorView();
         if (host.getParent() == null) decor.addView(host, new FrameLayout.LayoutParams(-1, -1));
         h.removeCallbacks(tick); h.post(tick);
+        if (!away) return;                                       // lần mở đầu: OpenCPN tự vẽ
+        h.postDelayed(paint, 250); h.postDelayed(paintAll, 900);
     }
-    void pause() { h.removeCallbacks(tick); nav.stop(); shown = false; host.setVisibility(View.GONE); }
+    /** @param stopped màn hình khác đã che kín hải đồ (bề mặt vẽ bị hủy), không chỉ tạm dừng. */
+    void left(boolean stopped) { away = true; gone |= stopped; }
+    private boolean away, gone;
+    private final Runnable paint = () -> bridge().repaint(false), paintAll = () -> { bridge().repaint(gone); gone = false; };
+    private Bridge bridge() { return br; }
+    void pause() { left(false); h.removeCallbacks(tick); h.removeCallbacks(paint); h.removeCallbacks(paintAll); nav.stop(); shown = false; host.setVisibility(View.GONE); }
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {

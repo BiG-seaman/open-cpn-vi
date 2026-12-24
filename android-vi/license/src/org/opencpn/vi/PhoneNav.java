@@ -27,9 +27,11 @@ class PhoneNav implements SensorEventListener, LocationListener {
     private boolean running, gpsOn;
 
     private final float[] R = new float[9], g = new float[3];
-    private double hSin, hCos, rot;
-    private boolean hHave, gHave, rotHave, upright;
-    private long hT, gyroT, fixT;
+    private final RotFilter rf = new RotFilter();
+    private double hSin, hCos, shake;
+    private final double[] w0 = new double[3];
+    private boolean hHave, gHave, upright;
+    private long hT, gyroT, gyroNs, fixT;
     private float decl; private long declT;
     private double sog = Double.NaN, cog = Double.NaN;
     private Sensor grav;
@@ -45,13 +47,13 @@ class PhoneNav implements SensorEventListener, LocationListener {
 
     void start() {
         if (!running && sm != null) {
-            running = true; hHave = gHave = rotHave = false;
+            running = true; hHave = gHave = false; gyroT = gyroNs = 0; rf.reset();
             Sensor rv = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
             if (rv == null) rv = sm.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR);
             grav = sm.getDefaultSensor(Sensor.TYPE_GRAVITY);
             if (grav == null) grav = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
             for (Sensor s : new Sensor[]{rv, grav, sm.getDefaultSensor(Sensor.TYPE_GYROSCOPE)})
-                if (s != null) sm.registerListener(this, s, SensorManager.SENSOR_DELAY_UI);
+                if (s != null) sm.registerListener(this, s, s.getType() == Sensor.TYPE_GYROSCOPE ? SensorManager.SENSOR_DELAY_GAME : SensorManager.SENSOR_DELAY_UI);
         }
         startGps();
     }
@@ -71,7 +73,7 @@ class PhoneNav implements SensorEventListener, LocationListener {
     /** Hướng thật (°) của cạnh trên màn hình, NaN nếu không có cảm biến. */
     double heading() { return hHave && fresh(hT, 2000) ? CompassView.norm(Math.toDegrees(Math.atan2(hSin, hCos)) + decl) : Double.NaN; }
     /** °/phút, dương = quay sang phải. */
-    double rot() { return rotHave && fresh(gyroT, 2000) ? rot : Double.NaN; }
+    double rot() { return fresh(gyroT, 2000) ? rf.value() : Double.NaN; }
     double sog() { return fresh(fixT, 10000) ? sog : Double.NaN; }
     double cog() { return fresh(fixT, 10000) ? cog : Double.NaN; }
 
@@ -107,10 +109,11 @@ class PhoneNav implements SensorEventListener, LocationListener {
             double n = Math.sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2]);
             if (n < 3) return;
             double r = -Math.toDegrees((e.values[0] * g[0] + e.values[1] * g[1] + e.values[2] * g[2]) / n) * 60;
-            long now = now();
-            double a = 1 - Math.exp(-(gyroT == 0 ? 0.02 : Math.min(0.5, (now - gyroT) / 1000.0)) / 1.5);
-            gyroT = now;
-            if (!rotHave) { rot = r; rotHave = true; } else rot += (r - rot) * a;
+            double dt = gyroNs == 0 ? 0.02 : (e.timestamp - gyroNs) / 1e9, d = 0;
+            for (int i = 0; i < 3; i++) { double w = Math.toDegrees(e.values[i]) * 60; if (gyroNs == 0) w0[i] = w; d += (w - w0[i]) * (w - w0[i]); w0[i] += (w - w0[i]) * 0.05; }
+            shake = Math.sqrt(d / 3);
+            gyroNs = e.timestamp; gyroT = now();
+            rf.add(r, shake, heading(), dt);
         }
     }
 
@@ -127,7 +130,7 @@ class PhoneNav implements SensorEventListener, LocationListener {
         if (upright ? hz > 0.62 : hz < 0.45) upright = !upright;
         double az = upright ? Math.atan2(-R[2], -R[5]) : Math.atan2(wx, wy), s = Math.sin(az), c = Math.cos(az);
         if (!hHave) { hSin = s; hCos = c; hHave = true; }
-        else { hSin += (s - hSin) * 0.3; hCos += (c - hCos) * 0.3; }
+        else { double k = Math.abs(s - hSin) + Math.abs(c - hCos) > 0.06 ? 0.3 : 0.07; hSin += (s - hSin) * k; hCos += (c - hCos) * k; }     // gần đứng yên thì lọc kỹ hơn
         hT = now();
     }
     @Override public void onAccuracyChanged(Sensor s, int a) {}
