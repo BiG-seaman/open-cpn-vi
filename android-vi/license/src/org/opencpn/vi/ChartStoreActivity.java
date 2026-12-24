@@ -60,6 +60,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -153,7 +154,7 @@ public class ChartStoreActivity extends Activity {
     JSONObject state(String key) { try { return new JSONObject(sp.getString(key, "{}")); } catch (JSONException e) { return new JSONObject(); } }
     void put(String key, String id, Object v) { JSONObject o = state(key); try { if (v == null) o.remove(id); else o.put(id, v); } catch (JSONException ignored) {} sp.edit().putString(key, o.toString()).apply(); }
     /** "done": id → tên tệp/thư mục trong kho. Tệp bị xóa ngoài app thì coi như chưa có. */
-    boolean have(String id) { String f = state("done").optString(id); return !f.isEmpty() && new File(dir, f).exists(); }
+    boolean have(String id) { String f = state("done").optString(id); return !f.isEmpty() && !ChartConf.at(dir, f).isEmpty(); }
     boolean busy(String id) { return state("dl").has(id) || unpacking.contains(id); }
 
     // ---------- giao diện ----------
@@ -240,27 +241,31 @@ public class ChartStoreActivity extends Activity {
             linkBox.addView(r, lp(-1, -2, 0, 0, dp(10)));
         }
         localBox.removeAllViews();
-        File[] fs = dir.listFiles((d, n) -> !n.startsWith("."));
+        Map<String, List<File>> fs = new TreeMap<>();
+        for (File d : new File[]{dir, new File(dir, ChartConf.SHOW)}) { File[] k = d.listFiles((x, m) -> !m.startsWith(".")); if (k != null) for (File f : k) if (!f.getName().equals("basemap")) fs.computeIfAbsent(f.getName(), x -> new ArrayList<>()).add(f); }
         Set<String> loading = new HashSet<>(); JSONObject dl = state("dl");
-        for (Iterator<String> it = dl.keys(); it.hasNext(); ) { JSONObject d = dl.optJSONObject(it.next()); if (d != null) loading.add(d.optString("file")); }
+        for (Iterator<String> it = dl.keys(); it.hasNext(); ) { JSONObject d = dl.optJSONObject(it.next()); if (d != null) loading.add(ChartConf.ascii(d.optString("file"))); }
         int n = 0;
-        if (fs != null) { Arrays.sort(fs); for (File f : fs) {
-            if (loading.contains(f.getName())) continue;
+        for (Map.Entry<String, List<File>> en : fs.entrySet()) { String f = en.getKey(); List<File> all = en.getValue(); long z = 0; for (File x : all) z += size(x);
+            if (loading.contains(f)) continue;
             n++;
             LinearLayout r = row(), t = col();
-            t.addView(text(title(f.getName()), 15, TEXT, true)); t.addView(text(human(size(f)), 12.5f, SOFT, false));
+            t.addView(text(title(f), 15, TEXT, true)); t.addView(text(human(z), 12.5f, SOFT, false));
             r.addView(t, lp(0, -2, 1, 0, 0));
-            r.addView(btn("Xóa", RED, () -> ask("Xóa \"" + title(f.getName()) + "\" khỏi máy? Muốn dùng lại phải tải lại.", "Xóa", () -> { delete(f); ChartConf.markDirty(base); refresh(); })), lp(-2, -2, 0, dp(8), 0));
+            r.addView(btn("Xóa", RED, () -> ask("Xóa \"" + title(f) + "\" khỏi máy? Muốn dùng lại phải tải lại.", "Xóa", () -> { for (File x : all) delete(x); ChartConf.markDirty(base); refresh(); })), lp(-2, -2, 0, dp(8), 0));
             localBox.addView(r, lp(-1, -2, 0, 0, dp(10)));
-        } }
+        }
         localBox.addView(text((n == 0 ? "Chưa tải hải đồ nào từ kho. " : "") + "Bộ nhớ máy còn trống: " + human(free()), 12.5f, SOFT, false), lp(-1, -2, 0, 0, dp(8)));
     }
 
     /** Tên dễ hiểu của tệp đã tải (tra ngược từ danh mục và link). */
     String title(String file) {
         JSONObject done = state("done"); String id = null;
-        for (Iterator<String> it = done.keys(); it.hasNext(); ) { String k = it.next(); if (file.equals(done.optString(k))) id = k; }
-        if (id == null) return file;
+        for (Iterator<String> it = done.keys(); it.hasNext(); ) { String k = it.next(); if (file.equals(ChartConf.ascii(done.optString(k)))) id = k; }
+        if (id == null) {
+            JSONArray l = links(); for (int i = 0; i < l.length(); i++) { String d = l.optJSONObject(i).optString("dir"); if (!d.isEmpty() && file.equals(ChartConf.ascii(d))) return d; }
+            return file;
+        }
         for (int i = 0; i < cats.length(); i++) for (Item x : items(cats.optJSONObject(i))) if (x.id.equals(id)) return x.name;
         JSONArray l = links(); for (int i = 0; i < l.length(); i++) { Item x = new Item(l.optJSONObject(i)); if (x.id.equals(id)) return x.name; }
         return file;
@@ -397,8 +402,8 @@ public class ChartStoreActivity extends Activity {
     }
     /** Mỗi link một thư mục riêng trong kho: hai link có tệp trùng tên không ghi đè nhau. */
     private String freeDir(JSONArray links, String want) {
-        Set<String> used = new HashSet<>(); for (int i = 0; i < links.length(); i++) used.add(links.optJSONObject(i).optString("dir").toLowerCase(Locale.ROOT));
-        String d = want; for (int i = 2; used.contains(d.toLowerCase(Locale.ROOT)) || new File(dir, d).exists(); i++) d = want + " " + i;
+        Set<String> used = new HashSet<>(); for (int i = 0; i < links.length(); i++) used.add(ChartConf.ascii(links.optJSONObject(i).optString("dir")).toLowerCase(Locale.ROOT));
+        String d = want; for (int i = 2; used.contains(ChartConf.ascii(d).toLowerCase(Locale.ROOT)) || !ChartConf.at(dir, d).isEmpty(); i++) d = want + " " + i;
         return d;
     }
     static DriveFolder.Net net = ChartStoreActivity::page;                 // đổi được khi kiểm thử
@@ -545,6 +550,7 @@ public class ChartStoreActivity extends Activity {
     }
     private AlertDialog errBox; private final List<String> errs = new ArrayList<>();
 
+    private boolean wasBusy;
     void poll() {
         JSONObject all = state("dl"); long left = 0; int n = 0, wait = 0; boolean blind = false; List<String> run = new ArrayList<>();
         List<String> ids = new ArrayList<>(); for (Iterator<String> i = all.keys(); i.hasNext(); ) ids.add(i.next());
@@ -583,6 +589,8 @@ public class ChartStoreActivity extends Activity {
         if (wait > 0) s.append("• ").append(wait).append(" tệp chờ tới lượt");
         progText.setText(s.toString().trim());
         if (n > 0) { ui.removeCallbacks(poll); ui.postDelayed(poll, 1000); }
+        else if (wasBusy && ChartConf.isDirty(base) && !isFinishing() && (errBox == null || !errBox.isShowing())) ask("Đã tải xong. Hải đồ mới chỉ hiện sau khi khởi động lại OpenCPN.\n\nLúc mở lại, OpenCPN báo cần cập nhật cơ sở dữ liệu hải đồ: bấm OK và chờ quét xong. Nếu đang dẫn đường thì nên làm khi tàu đã ổn định.", "Khởi động lại ngay", this::restart);
+        wasBusy = n > 0;
     }
     static String reason(int r) {
         if (r == 401 || r == 403 || r == 404) return "không tìm thấy tệp hoặc tệp chưa được chia sẻ (" + r + ").";
@@ -599,11 +607,12 @@ public class ChartStoreActivity extends Activity {
                 sniff(tmp, file);
                 if (file.toLowerCase(Locale.ROOT).endsWith(".zip")) {
                     out = file.substring(0, file.length() - 4);
-                    File part = new File(dir, ".tai/" + id + "_x"), dst = new File(dir, out);
+                    File part = new File(dir, ".tai/" + id + "_x"), dst = new File(dir, ChartConf.ascii(out));
                     delete(part);
                     if (unzip(tmp, part) == 0) throw new IOException("tệp zip không có hải đồ (.kap, .mbtiles, ENC, CM93)");
-                    delete(dst); dst.getParentFile().mkdirs(); if (!part.renameTo(dst)) throw new IOException("không ghi được vào kho");
-                } else { File dst = new File(dir, out); delete(dst); dst.getParentFile().mkdirs(); if (!tmp.renameTo(dst)) throw new IOException("không ghi được vào kho"); }
+                    for (File f : ChartConf.at(dir, out)) delete(f); dst.getParentFile().mkdirs(); if (!part.renameTo(dst)) throw new IOException("không ghi được vào kho");
+                    ChartConf.arrange(dir, dst); dst.delete();
+                } else { for (File f : ChartConf.at(dir, out)) delete(f); File dst = new File(dir, ChartConf.local(out)); dst.getParentFile().mkdirs(); if (!tmp.renameTo(dst)) throw new IOException("không ghi được vào kho"); }
             } catch (Exception e) { err = e.getMessage(); delete(new File(dir, ".tai/" + id + "_x")); }
             delete(tmp);
             String fe = err, fo = out;

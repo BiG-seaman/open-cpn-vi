@@ -106,7 +106,7 @@ public class ViTest {
     // khởi động lại OpenCPN: cấu hình được thêm thư mục, chartlist.dat bị xóa
     Files.write(new File(base(),"opencpn.conf").toPath(),"[Settings]\nOpenGL=0\n[ChartDirectories]\nChartDir1=/sdcard/Charts^abc\n[Zoom]\nA=1\n".getBytes()); new File(base(),"chartlist.dat").createNewFile();
     assertTrue(ChartConf.apply(base())); String conf=new String(Files.readAllBytes(new File(base(),"opencpn.conf").toPath()));
-    assertEquals("[Settings]\nOpenGL=0\n[ChartDirectories]\nChartDir1=/sdcard/Charts^abc\nChartDir2="+new File(base(),"Charts/KhoHaiDo").getAbsolutePath()+"^\n[Zoom]\nA=1\n",conf);
+    assertEquals("[Settings]\nTileBasemapZoomFactor=16\nOpenGL=0\n[ChartDirectories]\nChartDir1=/sdcard/Charts^abc\nChartDir2="+new File(base(),"Charts/KhoHaiDo").getAbsolutePath()+"^\n[Zoom]\nA=1\n",conf);
     assertFalse(new File(base(),"chartlist.dat").exists()); assertFalse(ChartConf.isDirty(base()));
     // lần sau: không thêm trùng
     ChartConf.markDirty(base()); new File(base(),"chartlist.dat").createNewFile(); assertTrue(ChartConf.apply(base())); assertEquals(conf,new String(Files.readAllBytes(new File(base(),"opencpn.conf").toPath()))); assertFalse(new File(base(),"chartlist.dat").exists());
@@ -222,7 +222,7 @@ public class ViTest {
     zip(new File(t,dl.getJSONObject(id[0]).getString("tmp")),"x.kap"); Files.write(new File(t,dl.getJSONObject(id[1]).getString("tmp")).toPath(),SQL); Files.write(new File(t,dl.getJSONObject(id[2]).getString("tmp")).toPath(),"!BSB/NA=x".getBytes()); Files.write(new File(t,dl.getJSONObject(id[4]).getString("tmp")).toPath(),"<!DOCTYPE html><html>Quota exceeded".getBytes());
     for(int i=0;i<5;i++) shadowOf(shadowOf(dm).getRequest(dl.getJSONObject(id[i]).getLong("dl"))).setStatus(i==3?DownloadManager.STATUS_FAILED:DownloadManager.STATUS_SUCCESSFUL);
     waitFor(()->s.state("dl").length()==0);
-    File k=new File(ChartConf.storeDir(base()),"Hải đồ & Biển"); assertTrue(new File(k,"TongQuat/x.kap").exists()); assertTrue(new File(k,"Vịnh Bắc Bộ/00_Overview.mbtiles").exists()); assertTrue(new File(k,"Vịnh Bắc Bộ/Hai Phong.kap").exists()); assertFalse("trang web không được lọt vào kho",new File(k,"Vịnh Thái Lan/00_Overview.mbtiles").exists());
+    File k=new File(ChartConf.storeDir(base()),"Hai do & Bien"); assertTrue(new File(k,"TongQuat/x.kap").exists()); assertTrue(new File(ChartConf.storeDir(base()),"basemap/Hai do & Bien/Vinh Bac Bo/Hai do & Bien - Vinh Bac Bo - 00_Overview.mbtiles").exists()); assertTrue(new File(k,"Vinh Bac Bo/Hai Phong.kap").exists()); assertNotNull(find(d,TextView.class,"Hải đồ & Biển")); assertFalse("trang web không được lọt vào kho",new File(k,"Vịnh Thái Lan/00_Overview.mbtiles").exists());
     assertEquals(0,t.list().length); assertTrue(ChartConf.isDirty(base())); assertNotNull(find(d,TextView.class,"đã có 3")); assertNotNull(find(d,TextView.class,"⬇ Tải tệp chưa có (2)"));
     View e=ShadowDialog.getLatestDialog().getWindow().getDecorView(); assertNotNull("gom 2 lỗi vào một hộp",find(e,TextView.class,"Google Drive chưa cho tải")); lay(d,d.getWidth(),d.getHeight()); shot(d,"folder"); shot((View)s.linkBox.getParent(),"folder_card"); find(e,TextView.class,"Đóng");
     // tệp mới trên Drive: quét lại thấy ngay, dung lượng cũ không hỏi lại
@@ -231,7 +231,7 @@ public class ViTest {
     // mất mạng khi quét lại: giữ danh sách cũ
     ChartStoreActivity.net=u->{throw new IOException("mất mạng");}; find(d,TextView.class,"↻ Quét lại").performClick(); waitFor(()->s.scanning.isEmpty()); assertEquals(6,ChartStoreActivity.items(s.links().getJSONObject(0)).size());
     // tải tất cả: gồm cả tệp đã có, hỏi rõ
-    int before=shadowOf(dm).getRequestCount(); find(d,TextView.class,"⬇ Tải tất cả (6)").performClick(); idle(50); View q=ShadowDialog.getLatestDialog().getWindow().getDecorView(); assertNotNull(find(q,TextView.class,"3 tệp đã có sẽ được tải lại")); ((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-1).performClick(); idle(1100); assertEquals(before+6,shadowOf(dm).getRequestCount()); assertTrue("bản cũ còn nguyên tới khi bản mới xong",new File(k,"Vịnh Bắc Bộ/Hai Phong.kap").exists());
+    int before=shadowOf(dm).getRequestCount(); find(d,TextView.class,"⬇ Tải tất cả (6)").performClick(); idle(50); View q=ShadowDialog.getLatestDialog().getWindow().getDecorView(); assertNotNull(find(q,TextView.class,"3 tệp đã có sẽ được tải lại")); ((AlertDialog)ShadowDialog.getLatestDialog()).getButton(-1).performClick(); idle(1100); assertEquals(before+6,shadowOf(dm).getRequestCount()); assertTrue("bản cũ còn nguyên tới khi bản mới xong",new File(k,"Vinh Bac Bo/Hai Phong.kap").exists());
     shot(d,"folder_progress"); c.pause().stop().destroy(); ChartStoreActivity.net=ChartStoreActivity::page; ChartStoreActivity.sizer=ChartStoreActivity::remoteSize;
   }
   @Test @Config(shadows=ViTest.Lic.class) public void folder_link_errors_and_space() throws Exception {
@@ -256,5 +256,20 @@ public class ViTest {
   }
   /** Lỗi bản 1.7: vài giây đầu của cú quay bị học nhầm thành độ trôi rồi trừ mất. */
   @Test public void rot_turn_not_learnt() { for(double turn:new double[]{-20,-15,-12,12,15,20}) for(double b:new double[]{-0.07,0,0.07}) for(int s=0;s<5;s++){ RotFilter f=new RotFilter(); Random R=new Random(s); double h=100; for(int i=0;i<50*150;i++){ double t=i<50*60?0:turn; h+=t/3000; f.add(t+(b+0.08*R.nextGaussian())*60,5,CompassView.norm(h+0.2*R.nextGaussian()),0.02); } assertEquals("quay "+turn+" trôi "+b,turn,f.value(),2); } }
+  /** Lỗi 1.7.1: tải về rồi mà OpenCPN không hiện (.mbtiles ngoài thư mục basemap bị ẩn, tệp trùng tên bị bỏ, đường dẫn có dấu). */
+  @Test public void charts_visible_to_opencpn() throws Exception {
+    File nf=new File("/home/claude/drvtest/names.txt"); Assume.assumeTrue("cần danh sách tên tệp thật, mỗi dòng một đường dẫn",nf.exists()); List<String> real=Files.readAllLines(nf.toPath()); Set<String> names=new HashSet<>(); int n=0;
+    for(String l:real){ String p="2026/"+l, q=ChartConf.local(p); assertTrue(q,q.matches("\\p{ASCII}+")); assertEquals("chạy lại không đổi",q,ChartConf.local(q)); if(!p.endsWith(".mbtiles")) continue; n++;
+      assertTrue(q.startsWith("basemap/")); assertTrue("trùng tên "+q,names.add(new File(q).getName().toLowerCase())); }
+    assertEquals(224,n);
+    // máy đã tải bằng bản cũ: chuyển chỗ, không mất tệp, Kho vẫn biết là đã có
+    File st=ChartConf.storeDir(base()); String[] old={"2026/hải đồ nội địa/00_Overview_Z4-10.mbtiles","2026/hải đồ châu á/00_Overview_Z4-10.mbtiles","GEBCO/a.mbtiles","VN_OSM_L8_01/x.kap","le.mbtiles","ENC/US5.000","ENC/US5.001"};
+    for(String o:old){ File f=new File(st,o); f.getParentFile().mkdirs(); Files.write(f.toPath(),o.getBytes("UTF-8")); }
+    Files.write(new File(base(),"opencpn.conf").toPath(),"[Settings]\nA=1\n".getBytes()); new File(base(),"chartlist.dat").createNewFile();
+    assertTrue("lần mở đầu sau khi nâng cấp phải tự sắp lại",ChartConf.apply(base())); assertFalse(new File(base(),"chartlist.dat").exists());
+    for(String o:old){ List<File> f=ChartConf.at(st,o); assertEquals(o,1,f.size()); assertEquals(o,new String(Files.readAllBytes(f.get(0).toPath()),"UTF-8")); assertEquals(o.endsWith(".mbtiles"),f.get(0).getParent().contains("basemap")); }
+    assertFalse(new File(st,"2026").exists()); assertEquals("zip chỉ có mbtiles: vẫn biết đã có",1,ChartConf.at(st,"GEBCO").size()); assertFalse("lần sau không làm lại",ChartConf.apply(base()));
+    Files.write(new File(base(),"opencpn.conf").toPath(),"[Settings]\nTileBasemapZoomFactor=8\n".getBytes()); ChartConf.markDirty(base()); ChartConf.apply(base()); assertTrue(new String(Files.readAllBytes(new File(base(),"opencpn.conf").toPath())).contains("Factor=8\n"));
+  }
   @Test public void rot_still_phone() { RotFilter f=new RotFilter(); Random R=new Random(1); int ch=0; double last=0; for(int i=0;i<50*120;i++){ double r=(0.08*R.nextGaussian()+0.05)*60; f.add(r,5,100+0.1*R.nextGaussian(),0.02); if(f.value()!=last){ch++;last=f.value();} } assertEquals(0,last,0); assertTrue("đổi số "+ch,ch<=4); }
 }

@@ -65,3 +65,11 @@ AndroidManifest: `ViOverDark` cho ChartStoreActivity và LicenseInfoActivity; `V
 ### 1.7.1
 
 - `RotFilter`: bản 1.7 có thể học nhầm vài giây đầu của cú quay (12–20 °/phút) thành độ trôi con quay nên ROT hiện sai tới 7 °/phút. Nay phát hiện quay (hướng đổi > 1,2° trong 15 giây hoặc trung bình ≥ 12 °/phút) thì trả lại độ trôi của 15 giây trước; đã học ổn định thì chỉ bám chậm (30 giây).
+
+### 1.7.2 – hải đồ đã tải mà không hiện
+
+- OpenCPN 5.14 tự ẩn `.mbtiles` khi kho còn loại hải đồ khác, trừ tệp nằm dưới thư mục có chữ `basemap` (`ChartDB::OpenChartUsingCache`, `glChartCanvas::RenderSingleMBTileOverlay`). Kho nay đặt `.mbtiles` vào `Charts/KhoHaiDo/basemap/`.
+- `SearchDirAndAddCharts` bỏ tệp trùng tên dù khác thư mục: tên tệp được thêm tên thư mục phía trước.
+- Đường dẫn trong kho không dấu.
+- `TileBasemapZoomFactor=16` (mặc định 4) để phóng vào không bị trống khi chỉ có tệp tổng quát.
+- Tệp tải bằng bản cũ được đổi chỗ ở lần mở đầu tiên (`ChartConf.arrange`), không phải tải lại.
